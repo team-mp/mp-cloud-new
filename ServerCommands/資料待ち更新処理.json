@@ -43,6 +43,10 @@
             {
               "Name": "P_送付期限日",
               "DataValidationInfo": {}
+            },
+            {
+              "Name": "P_送付予定日未定フラグ",
+              "DataValidationInfo": {}
             }
           ],
           "OnlySendChangedData": true,
@@ -98,6 +102,21 @@
           "CheckDataValidation": true
         },
         {
+          "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+          "ParameterName": "V_リマインド予定日",
+          "ID": "c81caf96768444cfb46cba7a8d8bca21"
+        },
+        {
+          "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+          "ParameterName": "V_送付予定日",
+          "ID": "74a86162d91948afa9eb7991e411030a"
+        },
+        {
+          "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+          "ParameterName": "V_送付期限日",
+          "ID": "bde9e38dc39b4112849154db7a08840c"
+        },
+        {
           "$type": "Forguncy.Model.LoopCommand, ServerDesignerCommon",
           "LoopInfo": {
             "$type": "Forguncy.Model.CountLoopInfo, ServerDesignerCommon",
@@ -108,6 +127,194 @@
             "LoopItemParamName": "Item_資料待ち"
           },
           "CommandList": [
+            {
+              "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+              "ConditionAndCommandPairList": [
+                {
+                  "Condition": {
+                    "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+                    "SubConditions": [
+                      {
+                        "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                        "param": {
+                          "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                          "ParamObject": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=Item_資料待ち.P_送付期限日"
+                          }
+                        },
+                        "value": "%Null%",
+                        "compareType": 1
+                      },
+                      {
+                        "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                        "param": {
+                          "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                          "ParamObject": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=Item_資料待ち.P_送付期限日"
+                          }
+                        },
+                        "value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "=V_送付期限日"
+                        },
+                        "compareType": 1
+                      }
+                    ]
+                  },
+                  "CommandList": [
+                    {
+                      "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+                      "ServerCommandName": "営業日取得",
+                      "Parameters": [
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_指定日",
+                          "Value": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=Item_資料待ち.P_送付期限日"
+                          }
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_日数",
+                          "Value": "-1"
+                        }
+                      ],
+                      "ResultErrorCodeTo": {
+                        "SerializeProperty": "リターンコード"
+                      },
+                      "ResultMessageTo": {
+                        "SerializeProperty": "リターンメッセージ"
+                      },
+                      "ReturnPropertiesTo": [
+                        {
+                          "ResultPropertyName": "R_営業日",
+                          "ResultTo": {
+                            "SerializeProperty": "V_リマインド予定日"
+                          },
+                          "Remark": "営業日計算後の日付が返却される"
+                        }
+                      ],
+                      "RefreshAfterFinish": true,
+                      "CheckDataValidation": true
+                    }
+                  ],
+                  "ID": "d104dff2-d6d8-4a84-ad40-0b2e8679aece"
+                },
+                {
+                  "Condition": {
+                    "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+                    "SubConditions": [
+                      {
+                        "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                        "param": {
+                          "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                          "ParamObject": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=Item_資料待ち.P_送付予定日"
+                          }
+                        },
+                        "value": "%Null%",
+                        "compareType": 1
+                      },
+                      {
+                        "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                        "param": {
+                          "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                          "ParamObject": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=Item_資料待ち.P_送付予定日"
+                          }
+                        },
+                        "value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "=V_送付予定日"
+                        },
+                        "compareType": 1
+                      }
+                    ]
+                  },
+                  "CommandList": [
+                    {
+                      "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+                      "ServerCommandName": "営業日取得",
+                      "Parameters": [
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_指定日",
+                          "Value": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=Item_資料待ち.P_送付予定日"
+                          }
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_日数",
+                          "Value": "-1"
+                        }
+                      ],
+                      "ResultErrorCodeTo": {
+                        "SerializeProperty": "リターンコード"
+                      },
+                      "ResultMessageTo": {
+                        "SerializeProperty": "リターンメッセージ"
+                      },
+                      "ReturnPropertiesTo": [
+                        {
+                          "ResultPropertyName": "R_営業日",
+                          "ResultTo": {
+                            "SerializeProperty": "V_リマインド予定日"
+                          },
+                          "Remark": "営業日計算後の日付が返却される"
+                        }
+                      ],
+                      "RefreshAfterFinish": true,
+                      "CheckDataValidation": true
+                    }
+                  ],
+                  "ID": "f0d0f689-429a-4bc3-8dc9-183d82873b77"
+                },
+                {
+                  "Condition": {
+                    "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+                    "SubConditions": [
+                      {
+                        "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                        "param": {
+                          "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                          "ParamObject": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=Item_資料待ち.P_送付期限日"
+                          }
+                        },
+                        "value": "%Null%"
+                      },
+                      {
+                        "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                        "param": {
+                          "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                          "ParamObject": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=Item_資料待ち.P_送付予定日"
+                          }
+                        },
+                        "value": "%Null%"
+                      }
+                    ]
+                  },
+                  "CommandList": [
+                    {
+                      "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+                      "ParameterName": "V_リマインド予定日",
+                      "ID": "03549bb56aef41a792b3ab83d2c86839"
+                    }
+                  ],
+                  "ID": "b0b73917-b1b7-4319-a1ae-102a7d89ef3b"
+                }
+              ]
+            },
             {
               "$type": "Forguncy.Model.UpdateDataTableCommand, ServerDesignerCommon",
               "TableName": "t_object_wait_documents",
@@ -160,7 +367,7 @@
                   "BindingInfo": {
                     "TableName": "t_object_wait_documents",
                     "ColumnName": "scheduled_sending_date",
-                    "GUID": "63ea4cff-bff9-4e39-b4ea-22c86217515a"
+                    "GUID": "40d1fcb7-d07b-4ee1-ad17-079f18e1f1bc"
                   },
                   "Value": {
                     "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -171,7 +378,7 @@
                   "BindingInfo": {
                     "TableName": "t_object_wait_documents",
                     "ColumnName": "send_limite_date",
-                    "GUID": "d1e9e457-7e80-475f-9819-bace321ffcaf"
+                    "GUID": "e80c52ec-2d4f-42aa-a5b7-91024760be4a"
                   },
                   "Value": {
                     "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -181,8 +388,30 @@
                 {
                   "BindingInfo": {
                     "TableName": "t_object_wait_documents",
+                    "ColumnName": "remind_schedule_date",
+                    "GUID": "f11e49de-9c20-4cc7-8f7e-e76a279fcfe6"
+                  },
+                  "Value": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=V_リマインド予定日"
+                  }
+                },
+                {
+                  "BindingInfo": {
+                    "TableName": "t_object_wait_documents",
+                    "ColumnName": "send_date_undecided_flg",
+                    "GUID": "aa428f52-f15f-4701-ae33-f839ba607093"
+                  },
+                  "Value": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=Item_資料待ち.P_送付予定日未定フラグ"
+                  }
+                },
+                {
+                  "BindingInfo": {
+                    "TableName": "t_object_wait_documents",
                     "ColumnName": "last_updated_label",
-                    "GUID": "8da46e33-19ed-4ecf-ab84-6733d9ddea9d"
+                    "GUID": "e2428250-2771-42c3-bc7d-6a42d1822dd0"
                   },
                   "Value": {
                     "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -190,6 +419,24 @@
                   }
                 }
               ]
+            },
+            {
+              "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+              "ParameterName": "V_送付予定日",
+              "ParameterValue": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item_資料待ち.P_送付予定日"
+              },
+              "ID": "21c746d5f3ed4e5f800ac2a4f15b5416"
+            },
+            {
+              "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+              "ParameterName": "V_送付期限日",
+              "ParameterValue": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item_資料待ち.P_送付期限日"
+              },
+              "ID": "eeafb1ce0f3d4b588af836708014ab2f"
             }
           ]
         }

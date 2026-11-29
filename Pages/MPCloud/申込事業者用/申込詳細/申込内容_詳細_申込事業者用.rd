@@ -1,10 +1,10 @@
 {
   "PageType": 0,
   "ColumnCount": 138,
-  "RowCount": 85,
+  "RowCount": 87,
   "Formulas": {
     "24,97": "IF(CR25=0,\"\",CR25)",
-    "66,80": "IF(AND(元_保証確認区分>0,DZ6=1,EA6=1,CI67=0,CO67=0),1,0)",
+    "68,80": "IF(AND(元_保証確認区分>0,DZ6=1,EA6=1,CI69=0,CO69=0),1,0)",
     "23,122": "IF(DQ24=0,\"\",DQ24)",
     "23,120": "IFERROR(IF(DB24>0,ODATA(\"m_user?$select=mail_address&$filter=user_id eq \"&IF(ISBLANK(DB24),\"null\",DB24)),\"\"),\"\")",
     "22,122": "IF(DQ23=0,\"\",DQ23)",
@@ -13,7 +13,7 @@
     "21,120": "IFERROR(IF(DB22>0,ODATA(\"m_user?$select=mail_address&$filter=user_id eq \"&IF(ISBLANK(DB22),\"null\",DB22)),\"\"),\"\")",
     "20,122": "IF(DQ21=0,\"\",DQ21)",
     "15,122": "IF(DQ16=0,\"\",DQ16)",
-    "63,80": "IF(S64=1,1,IF(N66=1,2,IF(BA67=1,3,IF(BK67=1,4,IF(N68=1,5,IF(S65=1,6,\"\"))))))",
+    "65,80": "IF(S66=1,1,IF(N68=1,2,IF(BA69=1,3,IF(BK69=1,4,IF(N70=1,5,IF(S67=1,6,\"\"))))))",
     "15,120": "IFERROR(IF(DB16>0,ODATA(\"m_user?$select=mail_address&$filter=user_id eq \"&IF(ISBLANK(DB16),\"null\",DB16)),\"\"),\"\")",
     "15,97": "IF(CR16=0,\"\",CR16)",
     "15,95": "IFERROR(IF(CC16>0,ODATA(\"m_user?$select=mail_address&$filter=user_id eq \"&IF(ISBLANK(CC16),\"null\",CC16)),\"\"),\"\")",
@@ -22,8 +22,8 @@
     "22,97": "IF(CR23=0,\"\",CR23)",
     "22,95": "IFERROR(IF(CC23>0,ODATA(\"m_user?$select=mail_address&$filter=user_id eq \"&IF(ISBLANK(CC23),\"null\",CC23)),\"\"),\"\")",
     "21,97": "IF(CR22=0,\"\",CR22)",
-    "54,90": "ODATA(\"m_product?$select=housing_type&$filter=product_id eq \"&IF(ISBLANK(CC55),\"null\",CC55))",
-    "57,100": "COUNTIF(CC59,\"<>\")",
+    "56,90": "ODATA(\"m_product?$select=housing_type&$filter=product_id eq \"&IF(ISBLANK(CC57),\"null\",CC57))",
+    "59,100": "COUNTIF(CC61,\"<>\")",
     "21,95": "IFERROR(IF(CC22>0,ODATA(\"m_user?$select=mail_address&$filter=user_id eq \"&IF(ISBLANK(CC22),\"null\",CC22)),\"\"),\"\")",
     "20,97": "IF(CR21=0,\"\",CR21)",
     "20,120": "IFERROR(IF(DB21>0,ODATA(\"m_user?$select=mail_address&$filter=user_id eq \"&IF(ISBLANK(DB21),\"null\",DB21)),\"\"),\"\")",
@@ -48,7 +48,7 @@
   },
   "ArrayFormulas": {
     "24,126,1,2": "IFERROR(ODATA(\"m_customer_default?$select=warranty_period_specify_flg,specify_warranty_period&$filter=customer_id eq \"&IF(ISBLANK(CR12),\"null\",CR12)),\"\")",
-    "5,126,1,6": "IFERROR(ODATA(\"m_order_type?$select=groud_survey_flg,site_survey_flg,object_overview_display_flg,analyze_flg,warranty_flg,warranty_type_id&$filter=order_type_id eq \"&IF(ISBLANK(CC6),\"null\",CC6)),0)"
+    "5,126,1,7": "IFERROR(ODATA(\"m_order_type?$select=groud_survey_flg,site_survey_flg,object_overview_display_flg,analyze_flg,warranty_flg,warranty_type_id,design_ground_pressure_display_flg&$filter=order_type_id eq \"&IF(ISBLANK(CC6),\"null\",CC6)),0)"
   },
   "CustomNames": [
     {
@@ -85,7 +85,7 @@
     },
     {
       "Name": "元_受付商品ID",
-      "Formula": "申込内容_詳細_申込事業者用!$CH$55"
+      "Formula": "申込内容_詳細_申込事業者用!$CH$57"
     },
     {
       "Name": "元_住宅タイプ",
@@ -213,7 +213,7 @@
     },
     {
       "Name": "申込タイプ変更フラグ",
-      "Formula": "申込内容_詳細_申込事業者用!$CC$80"
+      "Formula": "申込内容_詳細_申込事業者用!$CC$82"
     },
     {
       "Name": "グループ表示制御ボタン",
@@ -221,7 +221,7 @@
     },
     {
       "Name": "物件更新ボタン",
-      "Formula": "申込内容_詳細_申込事業者用!$CU$80"
+      "Formula": "申込内容_詳細_申込事業者用!$CU$82"
     },
     {
       "Name": "編集モード",
@@ -229,7 +229,7 @@
     },
     {
       "Name": "元_保証確認区分",
-      "Formula": "申込内容_詳細_申込事業者用!$CI$64"
+      "Formula": "申込内容_詳細_申込事業者用!$CI$66"
     },
     {
       "Name": "変更追跡フラグリセットボタン",

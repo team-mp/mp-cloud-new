@@ -224,7 +224,7 @@
               "BindingInfo": {
                 "TableName": "t_object_survey",
                 "ColumnName": "survey_status_id",
-                "GUID": "4caa285c-f6bc-4e86-84b5-83b7ed1f359d"
+                "GUID": "41431f75-3a5e-4e5c-9abe-da353e9e52d4"
               },
               "Value": {
                 "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -235,7 +235,14 @@
               "BindingInfo": {
                 "TableName": "t_object_survey",
                 "ColumnName": "before_survey_status_id",
-                "GUID": "e7625766-5886-478e-9772-2fc1ed14cca8"
+                "GUID": "d3a7930a-aa20-4acb-9973-0f8dff85fad2"
+              }
+            },
+            {
+              "BindingInfo": {
+                "TableName": "t_object_survey",
+                "ColumnName": "survey_cancel_id",
+                "GUID": "68e1223e-e0db-47e1-bb98-79a8a68aecf7"
               }
             }
           ]
@@ -247,7 +254,7 @@
             "TableName": "t_object_survey_arrange",
             "BindingInfos": [
               {
-                "GUID": "9b253311-4683-4b84-86dd-b1b01258be7c",
+                "GUID": "a5defd15-96fa-4fa3-9cb9-7abae353af39",
                 "BindingInfo": {
                   "TableName": "t_object_survey_arrange",
                   "ColumnName": "survey_arrange_id",
@@ -256,7 +263,7 @@
                 "ColumnName": "調査手配ID"
               },
               {
-                "GUID": "fbc4fa38-dbcd-4460-a56f-c2101e6eb900",
+                "GUID": "110337b6-ca33-405b-9388-f586e0643a6c",
                 "BindingInfo": {
                   "TableName": "t_object_survey_arrange",
                   "ColumnName": "before_survey_arrange_status_id",
@@ -295,7 +302,7 @@
             },
             "NullFormulaValueQueryPolicy": 0
           },
-          "ID": "f2c7be800c52478ebbe747fad1756a07"
+          "ID": "f2bac59243424e1aaf6075af98dbaf8a"
         },
         {
           "$type": "Forguncy.Model.LoopCommand, ServerDesignerCommon",
@@ -330,7 +337,7 @@
                   "BindingInfo": {
                     "TableName": "t_object_survey_arrange",
                     "ColumnName": "survey_arrange_status_id",
-                    "GUID": "bd80f654-6e92-4027-8407-8240e3a283bb"
+                    "GUID": "68644def-763a-4518-9234-ed6d7a8bc7d4"
                   },
                   "Value": {
                     "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -341,10 +348,97 @@
                   "BindingInfo": {
                     "TableName": "t_object_survey_arrange",
                     "ColumnName": "before_survey_arrange_status_id",
-                    "GUID": "191b0833-4539-4423-8b39-9305b2935363"
+                    "GUID": "3c4806bf-59a8-4d07-bf68-1f5fa533e619"
                   }
                 }
               ]
+            }
+          ]
+        },
+        {
+          "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+          "ParameterName": "調査手配待ちST",
+          "TableValue": {
+            "TableName": "m_survey_arrange_status",
+            "TableValueType": 1,
+            "BindingInfos": [
+              {
+                "GUID": "2f957c41-a7ae-42f3-a6c8-85dbc178afad",
+                "BindingInfo": {
+                  "TableName": "m_survey_arrange_status",
+                  "ColumnName": "survey_arrange_status_id",
+                  "GUID": "736326ae-a5cb-401e-bf72-a01a67a3f938"
+                },
+                "ColumnName": "調査手配ステータスID"
+              }
+            ],
+            "SqlCondition": {
+              "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+              "ColumnBindingInfo": {
+                "TableName": "m_survey_arrange_status",
+                "ColumnName": "survey_arrange_wait_flg",
+                "GUID": "70c75a5a-69fc-4a69-bc42-c399c738430f"
+              },
+              "Value": "1"
+            }
+          },
+          "ID": "411a0da47095481587479b0b8678de67"
+        },
+        {
+          "$type": "Forguncy.Model.UpdateDataTableCommand, ServerDesignerCommon",
+          "TableName": "t_object_survey_arrange",
+          "ShowConfirm": false,
+          "RowsToUpdate": 1,
+          "RowsToUpdateCondition": {
+            "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+            "SubConditions": [
+              {
+                "$type": "ForguncyDataAccess.TextCESqlCondition, ForguncyDataAccess",
+                "CompareType": 8,
+                "ColumnBindingInfo": {
+                  "TableName": "t_object_survey_arrange",
+                  "ColumnName": "survey_id",
+                  "GUID": "68ea9783-fd6b-49b1-a762-fd3442561ac6"
+                },
+                "Value": {
+                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                  "SerializeProperty": "=P_調査IDs"
+                }
+              },
+              {
+                "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                "ColumnBindingInfo": {
+                  "TableName": "t_object_survey_arrange",
+                  "ColumnName": "survey_arrange_status_id",
+                  "GUID": "1379d21f-e298-420f-b605-c7e5c5d44081",
+                  "RelationBinding": {
+                    "RelatedTable": "m_survey_arrange_status",
+                    "RelatedColumn": "survey_arrange_status_id",
+                    "DisplayColumn": "arrange_pending_flg"
+                  }
+                },
+                "Value": "1"
+              }
+            ]
+          },
+          "UpdateBindingValues": [
+            {
+              "BindingInfo": {
+                "TableName": "t_object_survey_arrange",
+                "ColumnName": "survey_arrange_status_id",
+                "GUID": "266e4eec-807f-4e0f-9e9d-4e4e23efb7ff"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=調査手配待ちST.調査手配ステータスID"
+              }
+            },
+            {
+              "BindingInfo": {
+                "TableName": "t_object_survey_arrange",
+                "ColumnName": "before_survey_arrange_status_id",
+                "GUID": "60bbae7b-362f-408d-9ed0-aaafdeca5c6a"
+              }
             }
           ]
         },
@@ -355,7 +449,7 @@
             "TableName": "t_object_order",
             "BindingInfos": [
               {
-                "GUID": "8ea26072-f0d4-4600-a15e-cafbc6ecf5f1",
+                "GUID": "77f2d4ae-626e-4e14-8638-11c4271c4a02",
                 "BindingInfo": {
                   "TableName": "t_object_order",
                   "ColumnName": "object_order_id",
@@ -378,7 +472,7 @@
               }
             }
           },
-          "ID": "b29ec8f59c894ee7b1f08bb64d7eede6"
+          "ID": "72b7efce25414618bc6d541de15a70b4"
         },
         {
           "$type": "Forguncy.Model.LoopCommand, ServerDesignerCommon",
@@ -450,7 +544,7 @@
                       }
                     }
                   ],
-                  "ID": "c10d7ef0-7db0-4d6d-b8ee-9ce1699db995"
+                  "ID": "7f821d16-bcb8-49ea-9ffe-8d2f554e81fc"
                 }
               ]
             }
@@ -523,7 +617,7 @@
                           "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
                           "ParameterName": "V_連棟適用フラグ",
                           "ParameterValue": "1",
-                          "ID": "17eea5bb77354ae8a1c62a60bc2c784c"
+                          "ID": "adf8572ae46247cdaed9ea51f1fd1ab8"
                         },
                         {
                           "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
@@ -532,10 +626,10 @@
                             "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
                             "SerializeProperty": "=調査サマリ.申込KEYs"
                           },
-                          "ID": "466081f58f8b4798b1b7059616baa2a1"
+                          "ID": "f63f23fcee614b66b3b5737cb416846f"
                         }
                       ],
-                      "ID": "243d7eb3-dec0-4241-b25a-f4c709569b81"
+                      "ID": "73decf14-eb1e-45f8-acb8-560a3e51fd97"
                     }
                   ]
                 },
@@ -724,12 +818,12 @@
                           }
                         }
                       ],
-                      "ID": "36d8af79-9279-46d3-969e-badc9072a516"
+                      "ID": "d21ea397-7cc2-49ea-867d-61f9d60766cc"
                     }
                   ]
                 }
               ],
-              "ID": "98fe5602-dfe5-4322-9a0b-5bc4c246bdf3"
+              "ID": "8b216bbd-7211-4ace-bc53-4e1b6b79af1a"
             }
           ]
         }

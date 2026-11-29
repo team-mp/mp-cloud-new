@@ -1,0 +1,1581 @@
+{
+  "Name": "タスク_資料待ちリマインド通知",
+  "Enabled": true,
+  "Triggers": [
+    {
+      "$type": "Forguncy.SaveLoad.InvokeTriggerSaveData, ServerDesignerCommon",
+      "Parameters": [
+        {
+          "Name": "P_申込IDs",
+          "DataValidationInfo": {}
+        }
+      ],
+      "InvokeTriggerTestData": {
+        "UserName": "Administrator",
+        "RequestTimeout": 0
+      }
+    }
+  ],
+  "Commands": [
+    {
+      "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+      "ParameterName": "テンプレート_リマインド規定超過",
+      "TableValue": {
+        "TableName": "m_mail_template",
+        "TableValueType": 1,
+        "BindingInfos": [
+          {
+            "GUID": "58990d54-2ca0-48a7-8143-306298f55d13",
+            "BindingInfo": {
+              "TableName": "m_mail_template",
+              "ColumnName": "template_id",
+              "GUID": "5817cfd6-2212-49ef-9fb0-1af60bcea658"
+            },
+            "ColumnName": "テンプレートID"
+          }
+        ],
+        "SqlCondition": {
+          "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+          "ColumnBindingInfo": {
+            "TableName": "m_mail_template",
+            "ColumnName": "system_button_name",
+            "GUID": "9604d873-36dc-4f85-9e67-cea501f4d012"
+          },
+          "Value": "資料待ちリマインド未提出確認通知ボタン"
+        },
+        "NullFormulaValueQueryPolicy": 0
+      },
+      "ID": "8915b8a602f043e08fc0244049a6c4bb"
+    },
+    {
+      "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+      "ParameterName": "資料待ちサマリ",
+      "TableValue": {
+        "TableName": "t_object_wait_documents",
+        "BindingInfos": [
+          {
+            "GUID": "01ab28d5-a035-41ec-9a00-f03ce733d3f2",
+            "BindingInfo": {
+              "TableName": "t_object_wait_documents",
+              "ColumnName": "資料待ちIDs",
+              "GUID": "fe7d0891-21ed-4b17-b795-73559f73d693"
+            },
+            "ColumnName": "資料待ちIDs"
+          },
+          {
+            "GUID": "3c9720df-625b-45c0-9e35-3b0915324e76",
+            "BindingInfo": {
+              "TableName": "t_object_wait_documents",
+              "ColumnName": "資料リスト",
+              "GUID": "d6d2eb0e-cef4-47f7-8500-a043b9fce5ae"
+            },
+            "ColumnName": "資料リスト"
+          },
+          {
+            "GUID": "0e69416c-b6d4-4be4-ac99-29278c3c2fb8",
+            "BindingInfo": {
+              "TableName": "t_object_wait_documents",
+              "ColumnName": "remind_schedule_date",
+              "GUID": "43e1dda0-c0d3-4b5f-9978-00b6ce38e9da"
+            },
+            "ColumnName": "リマインド予定日"
+          },
+          {
+            "GUID": "52128ce4-5fe6-41d1-a6f8-a6de9c50eb8d",
+            "BindingInfo": {
+              "TableName": "t_object_wait_documents",
+              "ColumnName": "post_type_id",
+              "GUID": "09caf818-d80d-4db0-aa08-b4b6767cd2bb"
+            },
+            "ColumnName": "宛先区分"
+          },
+          {
+            "GUID": "9a79a1f4-0e0c-44ac-b606-dbc967d7914e",
+            "BindingInfo": {
+              "TableName": "t_object_wait_documents",
+              "ColumnName": "target_customer_id",
+              "GUID": "bf6047b8-25df-47a3-8912-5729ed83d389"
+            },
+            "ColumnName": "対象顧客ID"
+          },
+          {
+            "GUID": "880b8b1b-48e5-4d9a-996d-48f07dc36e1f",
+            "BindingInfo": {
+              "TableName": "t_object_wait_documents",
+              "ColumnName": "object_order_id",
+              "GUID": "3a948c62-6175-486d-bac6-c3f7ea22c2a2",
+              "RelationBinding": {
+                "RelatedTable": "t_object_order",
+                "RelatedColumn": "object_order_id",
+                "DisplayColumn": "最小申込ID"
+              }
+            },
+            "ColumnName": "最小申込ID"
+          },
+          {
+            "GUID": "f06e6890-4c29-4ba1-985d-addc381d765f",
+            "BindingInfo": {
+              "TableName": "t_object_wait_documents",
+              "ColumnName": "object_order_id",
+              "GUID": "c3b62cb4-1de5-4254-bc8d-0f24f4dbd4b5",
+              "RelationBinding": {
+                "RelatedTable": "t_object_order",
+                "RelatedColumn": "object_order_id",
+                "DisplayColumn": "申込KEYs"
+              }
+            },
+            "ColumnName": "申込KEYs"
+          },
+          {
+            "GUID": "21b8226f-9d7a-4620-af85-5145602e888a",
+            "BindingInfo": {
+              "TableName": "t_object_wait_documents",
+              "ColumnName": "最小資料待ちID",
+              "GUID": "1f998b3c-27be-48e9-b511-f0c03d1f0e6c"
+            },
+            "ColumnName": "最小資料待ちID"
+          },
+          {
+            "GUID": "fbfe3490-e459-42dc-98e9-fd904670d038",
+            "BindingInfo": {
+              "TableName": "t_object_wait_documents",
+              "ColumnName": "object_order_id",
+              "GUID": "23fab01c-76fc-4d08-9400-ff2f38d277f7",
+              "RelationBinding": {
+                "RelatedTable": "t_object_order",
+                "RelatedColumn": "object_order_id",
+                "DisplayColumn": "object_id",
+                "NextRelationBinding": {
+                  "RelatedTable": "t_object",
+                  "RelatedColumn": "object_id",
+                  "DisplayColumn": "物件IDs"
+                }
+              }
+            },
+            "ColumnName": "物件IDs"
+          },
+          {
+            "GUID": "d96c558e-791a-4b5c-abd8-7d019bc885c1",
+            "BindingInfo": {
+              "TableName": "t_object_wait_documents",
+              "ColumnName": "object_order_id",
+              "GUID": "d6a263bc-eb40-4001-b848-337dc825c2d1",
+              "RelationBinding": {
+                "RelatedTable": "t_object_order",
+                "RelatedColumn": "object_order_id",
+                "DisplayColumn": "latest_survey_id",
+                "NextRelationBinding": {
+                  "RelatedTable": "t_object_survey",
+                  "RelatedColumn": "survey_id",
+                  "DisplayColumn": "最小調査ID"
+                }
+              }
+            },
+            "ColumnName": "最小調査ID"
+          },
+          {
+            "GUID": "f46b8612-55da-4d24-b07f-34b6061d50aa",
+            "BindingInfo": {
+              "TableName": "t_object_wait_documents",
+              "ColumnName": "object_order_id",
+              "GUID": "96f64fde-42c2-4ae1-b7db-a8096c127958",
+              "RelationBinding": {
+                "RelatedTable": "t_object_order",
+                "RelatedColumn": "object_order_id",
+                "DisplayColumn": "latest_surveying_id",
+                "NextRelationBinding": {
+                  "RelatedTable": "t_object_surveying",
+                  "RelatedColumn": "surveying_id",
+                  "DisplayColumn": "最小測量ID"
+                }
+              }
+            },
+            "ColumnName": "最小測量ID"
+          },
+          {
+            "GUID": "8b4313aa-081c-4586-9432-fe098dc54479",
+            "BindingInfo": {
+              "TableName": "t_object_wait_documents",
+              "ColumnName": "object_order_id",
+              "GUID": "b04bb039-f47b-42cc-954f-9b6c94166815",
+              "RelationBinding": {
+                "RelatedTable": "t_object_order",
+                "RelatedColumn": "object_order_id",
+                "DisplayColumn": "object_id",
+                "NextRelationBinding": {
+                  "RelatedTable": "t_object",
+                  "RelatedColumn": "object_id",
+                  "DisplayColumn": "parent_object_id"
+                }
+              }
+            },
+            "ColumnName": "親物件ID"
+          }
+        ],
+        "SqlCondition": {
+          "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+          "SubConditions": [
+            {
+              "$type": "ForguncyDataAccess.TextCESqlCondition, ForguncyDataAccess",
+              "CompareType": 8,
+              "ColumnBindingInfo": {
+                "TableName": "t_object_wait_documents",
+                "ColumnName": "object_order_id",
+                "GUID": "acc05103-0a61-4c30-9606-a5fa61c66dd0"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=P_申込IDs"
+              }
+            },
+            {
+              "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+              "CompareType": 5,
+              "ColumnBindingInfo": {
+                "TableName": "t_object_wait_documents",
+                "ColumnName": "remind_schedule_date",
+                "GUID": "29d03ae9-35cd-4c95-a294-e420914b328e"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=TODAY()"
+              }
+            },
+            {
+              "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+              "ColumnBindingInfo": {
+                "TableName": "t_object_wait_documents",
+                "ColumnName": "receipt_flg",
+                "GUID": "db9835c5-6563-4981-8f41-950c8101ff72"
+              },
+              "Value": "0"
+            }
+          ]
+        }
+      },
+      "ID": "b423dcbbe520492f8abcdc3044d607a8"
+    },
+    {
+      "$type": "Forguncy.Model.LoopCommand, ServerDesignerCommon",
+      "LoopInfo": {
+        "$type": "Forguncy.Model.CountLoopInfo, ServerDesignerCommon",
+        "LoopCount": {
+          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+          "SerializeProperty": "=資料待ちサマリ"
+        },
+        "LoopItemParamName": "Item"
+      },
+      "CommandList": [
+        {
+          "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+          "ParameterName": "宛先区分マスタ",
+          "TableValue": {
+            "TableName": "m_post_type",
+            "TableValueType": 1,
+            "BindingInfos": [
+              {
+                "GUID": "8c807f12-06d2-4ee2-907a-370b1fcfeed1",
+                "BindingInfo": {
+                  "TableName": "m_post_type",
+                  "ColumnName": "applicant_company_flg",
+                  "GUID": "209de985-8319-4c65-8020-6768a2f17172"
+                },
+                "ColumnName": "申込事業者フラグ"
+              },
+              {
+                "GUID": "52a9c369-d554-40bb-9950-a0b0a6bb70fa",
+                "BindingInfo": {
+                  "TableName": "m_post_type",
+                  "ColumnName": "builder_flg",
+                  "GUID": "8415fe92-5f24-4330-bad0-187c8b660b23"
+                },
+                "ColumnName": "住宅事業者フラグ"
+              },
+              {
+                "GUID": "8abc12e5-a2f6-42e0-92cd-12cdc3a62bfa",
+                "BindingInfo": {
+                  "TableName": "m_post_type",
+                  "ColumnName": "survey_company_flg",
+                  "GUID": "d9987bd7-1073-4de8-b194-50a4f21a851a"
+                },
+                "ColumnName": "地盤調査会社フラグ"
+              },
+              {
+                "GUID": "1d6a2209-ae1b-447d-9884-b85f87e33a38",
+                "BindingInfo": {
+                  "TableName": "m_post_type",
+                  "ColumnName": "site_surveying_company_flg",
+                  "GUID": "89c5d1e7-6581-4b2c-b4bb-9408e94b40ef"
+                },
+                "ColumnName": "敷地測量会社フラグ"
+              },
+              {
+                "GUID": "0cdb1338-598d-49ff-80f9-21144197f007",
+                "BindingInfo": {
+                  "TableName": "m_post_type",
+                  "ColumnName": "gove_surveying_company_flg",
+                  "GUID": "05c6799c-eb26-41a2-9012-9839ef13c419"
+                },
+                "ColumnName": "役所調査会社フラグ"
+              },
+              {
+                "GUID": "692a4201-585f-4476-bd7e-0f03f8152a2f",
+                "BindingInfo": {
+                  "TableName": "m_post_type",
+                  "ColumnName": "compaction_company_flg",
+                  "GUID": "1885f4fe-e376-4225-9e26-c7b78f9cda63"
+                },
+                "ColumnName": "転圧会社フラグ"
+              },
+              {
+                "GUID": "4589e7db-2df6-4e49-88eb-520631f0c27e",
+                "BindingInfo": {
+                  "TableName": "m_post_type",
+                  "ColumnName": "construction_estimate_company_flg",
+                  "GUID": "03a59997-bcc8-404d-bdd3-ef8236f5a462"
+                },
+                "ColumnName": "工事見積会社フラグ"
+              },
+              {
+                "GUID": "c67cb679-62fb-421e-b5f6-0187747f8313",
+                "BindingInfo": {
+                  "TableName": "m_post_type",
+                  "ColumnName": "construction_company_flg",
+                  "GUID": "b1859a72-e050-47d8-a8e8-8b9a76245a4e"
+                },
+                "ColumnName": "工事会社フラグ"
+              }
+            ],
+            "SqlCondition": {
+              "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+              "ColumnBindingInfo": {
+                "TableName": "m_post_type",
+                "ColumnName": "post_type_id",
+                "GUID": "7ff0014a-8798-48b0-b657-abb3028d3af0"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item.宛先区分"
+              }
+            },
+            "NullFormulaValueQueryPolicy": 0
+          },
+          "ID": "7db8fb1248d1423b9c1f45a4f7b2733e"
+        },
+        {
+          "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+          "ConditionAndCommandPairList": [
+            {
+              "Condition": {
+                "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+                "SubConditions": [
+                  {
+                    "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                    "param": {
+                      "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                      "ParamObject": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=宛先区分マスタ.申込事業者フラグ"
+                      }
+                    },
+                    "value": "1"
+                  },
+                  {
+                    "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                    "param": {
+                      "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                      "ParamObject": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=宛先区分マスタ.住宅事業者フラグ"
+                      }
+                    },
+                    "value": "1"
+                  }
+                ],
+                "RelationType": 1
+              },
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+                  "ParameterName": "テンプレート",
+                  "TableValue": {
+                    "TableName": "m_mail_template",
+                    "TableValueType": 1,
+                    "BindingInfos": [
+                      {
+                        "GUID": "9993fea8-b62c-40b1-b9ff-8d2e398f0709",
+                        "BindingInfo": {
+                          "TableName": "m_mail_template",
+                          "ColumnName": "template_id",
+                          "GUID": "704d3a80-9dae-4702-a047-392120b6bbf2"
+                        },
+                        "ColumnName": "テンプレートID"
+                      }
+                    ],
+                    "SqlCondition": {
+                      "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                      "ColumnBindingInfo": {
+                        "TableName": "m_mail_template",
+                        "ColumnName": "system_button_name",
+                        "GUID": "dd1c7ca6-0d7c-4679-bb17-4325dc90d190"
+                      },
+                      "Value": "申込事業者宛資料待ちリマインドボタン"
+                    },
+                    "NullFormulaValueQueryPolicy": 0
+                  },
+                  "ID": "8a274537dfe14b2dbe0a281ee017272b"
+                }
+              ],
+              "ID": "7d9224db-ba53-47f6-af8d-b6af2c3e4f99"
+            },
+            {
+              "Condition": {
+                "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                "param": {
+                  "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                  "ParamObject": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=宛先区分マスタ.地盤調査会社フラグ"
+                  }
+                },
+                "value": "1"
+              },
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+                  "ParameterName": "テンプレート",
+                  "TableValue": {
+                    "TableName": "m_mail_template",
+                    "TableValueType": 1,
+                    "BindingInfos": [
+                      {
+                        "GUID": "ce62f7cd-1cdc-4044-808f-144f7da4f898",
+                        "BindingInfo": {
+                          "TableName": "m_mail_template",
+                          "ColumnName": "template_id",
+                          "GUID": "9d2172a0-8aa3-4daa-b234-6dc4bd6b99ed"
+                        },
+                        "ColumnName": "テンプレートID"
+                      }
+                    ],
+                    "SqlCondition": {
+                      "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                      "ColumnBindingInfo": {
+                        "TableName": "m_mail_template",
+                        "ColumnName": "system_button_name",
+                        "GUID": "31bb60dc-2431-4abe-931f-a7e895930d52"
+                      },
+                      "Value": "調査会社宛資料待ちリマインドボタン"
+                    },
+                    "NullFormulaValueQueryPolicy": 0
+                  },
+                  "ID": "68d98489376f4794b150ce777fb0a5b6"
+                }
+              ],
+              "ID": "62737cbd-4889-46e1-b790-c8bbde015bec"
+            },
+            {
+              "Condition": {
+                "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                "param": {
+                  "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                  "ParamObject": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=宛先区分マスタ.敷地測量会社フラグ"
+                  }
+                },
+                "value": "1"
+              },
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+                  "ParameterName": "テンプレート",
+                  "TableValue": {
+                    "TableName": "m_mail_template",
+                    "TableValueType": 1,
+                    "BindingInfos": [
+                      {
+                        "GUID": "788f6c9e-d676-442c-a603-3249ec0b1e8c",
+                        "BindingInfo": {
+                          "TableName": "m_mail_template",
+                          "ColumnName": "template_id",
+                          "GUID": "90248c89-1ad2-4b2b-b508-d4f291d71e46"
+                        },
+                        "ColumnName": "テンプレートID"
+                      }
+                    ],
+                    "SqlCondition": {
+                      "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                      "ColumnBindingInfo": {
+                        "TableName": "m_mail_template",
+                        "ColumnName": "system_button_name",
+                        "GUID": "6e6f7dd6-22d7-4b31-8746-0517a25f74fb"
+                      },
+                      "Value": "敷地測量会社宛資料待ちリマインドボタン"
+                    },
+                    "NullFormulaValueQueryPolicy": 0
+                  },
+                  "ID": "b30d06d0a2104c0d811a5487bd816ae8"
+                }
+              ],
+              "ID": "2b1a75b1-c41f-4260-9be4-2b3ba566d2af"
+            },
+            {
+              "Condition": {
+                "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                "param": {
+                  "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                  "ParamObject": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=宛先区分マスタ.役所調査会社フラグ"
+                  }
+                },
+                "value": "1"
+              },
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+                  "ParameterName": "テンプレート",
+                  "TableValue": {
+                    "TableName": "m_mail_template",
+                    "TableValueType": 1,
+                    "BindingInfos": [
+                      {
+                        "GUID": "1639df78-9a7e-4155-aa0b-d7fdfa801158",
+                        "BindingInfo": {
+                          "TableName": "m_mail_template",
+                          "ColumnName": "template_id",
+                          "GUID": "ea4def4b-df13-4b26-a98a-dfa89b08a9b0"
+                        },
+                        "ColumnName": "テンプレートID"
+                      }
+                    ],
+                    "SqlCondition": {
+                      "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                      "ColumnBindingInfo": {
+                        "TableName": "m_mail_template",
+                        "ColumnName": "system_button_name",
+                        "GUID": "fb293ce9-45d3-4d65-b785-dc749d2ba721"
+                      },
+                      "Value": "役所調査会社宛資料待ちリマインドボタン"
+                    },
+                    "NullFormulaValueQueryPolicy": 0
+                  },
+                  "ID": "ece69f6e9ae14c4a98dc0f3e9fb2c4a5"
+                }
+              ],
+              "ID": "43cf1bb5-fcdc-48a4-a280-681e269db906"
+            },
+            {
+              "Condition": {
+                "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                "param": {
+                  "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                  "ParamObject": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=宛先区分マスタ.転圧会社フラグ"
+                  }
+                },
+                "value": "1"
+              },
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+                  "ParameterName": "テンプレート",
+                  "TableValue": {
+                    "TableName": "m_mail_template",
+                    "TableValueType": 1,
+                    "BindingInfos": [
+                      {
+                        "GUID": "c7ac5adf-5735-47af-98e1-4be3e9f9c3dc",
+                        "BindingInfo": {
+                          "TableName": "m_mail_template",
+                          "ColumnName": "template_id",
+                          "GUID": "e04f8d85-e149-41c2-9d82-2638f71db31a"
+                        },
+                        "ColumnName": "テンプレートID"
+                      }
+                    ],
+                    "SqlCondition": {
+                      "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                      "ColumnBindingInfo": {
+                        "TableName": "m_mail_template",
+                        "ColumnName": "system_button_name",
+                        "GUID": "1f1eeecc-8194-4a78-9400-18765b29b73d"
+                      },
+                      "Value": "転圧会社宛資料待ちリマインドボタン"
+                    },
+                    "NullFormulaValueQueryPolicy": 0
+                  },
+                  "ID": "61ccec0ccfc64be28e1bf0c057d9e5f1"
+                }
+              ],
+              "ID": "5b63114a-04f9-4e74-bf7c-7b80c6109ce8"
+            },
+            {
+              "Condition": {
+                "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+                "SubConditions": [
+                  {
+                    "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                    "param": {
+                      "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                      "ParamObject": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=宛先区分マスタ.工事見積会社フラグ"
+                      }
+                    },
+                    "value": "1"
+                  },
+                  {
+                    "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                    "param": {
+                      "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                      "ParamObject": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=宛先区分マスタ.工事会社フラグ"
+                      }
+                    },
+                    "value": "1"
+                  }
+                ],
+                "RelationType": 1
+              },
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+                  "ParameterName": "テンプレート",
+                  "TableValue": {
+                    "TableName": "m_mail_template",
+                    "TableValueType": 1,
+                    "BindingInfos": [
+                      {
+                        "GUID": "9d3329e1-1604-4a75-8cf4-cd4bdb192afc",
+                        "BindingInfo": {
+                          "TableName": "m_mail_template",
+                          "ColumnName": "template_id",
+                          "GUID": "154a4d1d-ca32-4d12-b67b-86d5e702df41"
+                        },
+                        "ColumnName": "テンプレートID"
+                      }
+                    ],
+                    "SqlCondition": {
+                      "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                      "ColumnBindingInfo": {
+                        "TableName": "m_mail_template",
+                        "ColumnName": "system_button_name",
+                        "GUID": "95849d44-01f7-40d2-acca-56377bd9c108"
+                      },
+                      "Value": "工事会社宛資料待ちリマインドボタン"
+                    },
+                    "NullFormulaValueQueryPolicy": 0
+                  },
+                  "ID": "8c462a85d0474c1b950f940f39738bb0"
+                }
+              ],
+              "ID": "dc1ac846-3a3d-4c71-85bd-7a02c740c989"
+            },
+            {
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.ReturnCommand, ServerDesignerCommon",
+                  "ErrorCode": "100",
+                  "Message": "宛先区分が見つかりませんでした"
+                }
+              ],
+              "ID": "03ed77e7-f705-4c92-a83a-3af56da10bc5"
+            }
+          ]
+        },
+        {
+          "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+          "ServerCommandName": "連棟物件名取得",
+          "Parameters": [
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_物件IDs",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item.物件IDs"
+              }
+            }
+          ],
+          "ResultErrorCodeTo": {
+            "SerializeProperty": "リターンコード"
+          },
+          "ResultMessageTo": {
+            "SerializeProperty": "リターンメッセージ"
+          },
+          "ReturnPropertiesTo": [
+            {
+              "ResultPropertyName": "R_連棟物件名",
+              "ResultTo": {
+                "SerializeProperty": "R_連棟物件名"
+              }
+            },
+            {
+              "ResultPropertyName": "R_連棟物件リスト",
+              "ResultTo": {
+                "SerializeProperty": "R_連棟物件リスト"
+              }
+            },
+            {
+              "ResultPropertyName": "R_連棟物件数",
+              "ResultTo": {
+                "SerializeProperty": "R_連棟物件数"
+              }
+            }
+          ],
+          "RefreshAfterFinish": true,
+          "CheckDataValidation": true
+        },
+        {
+          "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+          "ConditionAndCommandPairList": [
+            {
+              "Condition": {
+                "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                "param": {
+                  "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                  "ParamObject": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=リターンコード"
+                  }
+                },
+                "value": "0",
+                "compareType": 1
+              },
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.ReturnCommand, ServerDesignerCommon",
+                  "ErrorCode": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=リターンコード"
+                  },
+                  "Message": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=リターンメッセージ"
+                  }
+                }
+              ],
+              "ID": "3f85fc67-fc61-4d9c-8359-88d06a5fa2bd"
+            }
+          ]
+        },
+        {
+          "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+          "ServerCommandName": "メール生成＆送信処理",
+          "Parameters": [
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_テンプレートID",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=テンプレート.テンプレートID"
+              }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_送信元区分",
+              "Value": "1"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_リンクタブID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_リンク連絡ID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_指定ユーザーID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_通知先ユーザーIDs"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_通知先ID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_資料待ちID",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item.最小資料待ちID"
+              }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_連絡ID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_申込ID",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item.最小申込ID"
+              }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_調査ID",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item.最小調査ID"
+              }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_調査手配ID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_測量ID",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item.最小測量ID"
+              }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_解析ID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_転圧ID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_工事見積ID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_工事ID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_保証ID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_外販ID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_申込KEYs",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item.申込KEYs"
+              }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_調査IDs"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_調査手配IDs"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_調査承諾期限日"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_調査承諾期限時刻"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_タスクID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_問合せID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_保証依頼ID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_アップロードファイル名"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_催促資料名",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item.資料リスト"
+              }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_連絡事項"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_連棟物件名",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=R_連棟物件名"
+              }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_連棟物件リスト",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=R_連棟物件リスト"
+              }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_連棟物件数",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=R_連棟物件数"
+              }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_請求年月"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_請求先名"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_請求先担当者名"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_添付ファイル"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_送信ユーザーID"
+            }
+          ],
+          "ResultErrorCodeTo": {
+            "SerializeProperty": "リターンコード"
+          },
+          "ResultMessageTo": {
+            "SerializeProperty": "リターンメッセージ"
+          },
+          "RefreshAfterFinish": true,
+          "CheckDataValidation": true
+        },
+        {
+          "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+          "ConditionAndCommandPairList": [
+            {
+              "Condition": {
+                "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                "param": {
+                  "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                  "ParamObject": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=リターンコード"
+                  }
+                },
+                "value": "0",
+                "compareType": 1
+              },
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.ReturnCommand, ServerDesignerCommon",
+                  "ErrorCode": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=リターンコード"
+                  },
+                  "Message": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=リターンメッセージ"
+                  }
+                }
+              ],
+              "ID": "a4488d72-c70d-4de9-a530-0008b5b24889"
+            }
+          ]
+        },
+        {
+          "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+          "ParameterName": "資料待ち",
+          "TableValue": {
+            "TableName": "t_object_wait_documents",
+            "BindingInfos": [
+              {
+                "GUID": "aaabf0db-9024-4368-9f41-73d7c8595b1a",
+                "BindingInfo": {
+                  "TableName": "t_object_wait_documents",
+                  "ColumnName": "資料待ちIDs",
+                  "GUID": "d8b85690-82b5-4d60-83ce-9ff623ce0a5f"
+                },
+                "ColumnName": "資料待ちIDs"
+              },
+              {
+                "GUID": "df7ba43a-c3d4-4b12-a0d4-c93001febffa",
+                "BindingInfo": {
+                  "TableName": "t_object_wait_documents",
+                  "ColumnName": "wait_document_reminder_count",
+                  "GUID": "3e84845f-c080-4894-aeca-97d9c418ecea"
+                },
+                "ColumnName": "資料待ち催促カウント"
+              }
+            ],
+            "SqlCondition": {
+              "$type": "ForguncyDataAccess.TextCESqlCondition, ForguncyDataAccess",
+              "CompareType": 8,
+              "ColumnBindingInfo": {
+                "TableName": "t_object_wait_documents",
+                "ColumnName": "wait_document_id",
+                "GUID": "1094941e-1513-43ec-93f0-ddd0e2c70f4d"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item.資料待ちIDs"
+              }
+            }
+          },
+          "ID": "b4497430022c46e9b2ae5ed0f536cd73"
+        },
+        {
+          "$type": "Forguncy.Model.LoopCommand, ServerDesignerCommon",
+          "LoopInfo": {
+            "$type": "Forguncy.Model.CountLoopInfo, ServerDesignerCommon",
+            "LoopCount": {
+              "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+              "SerializeProperty": "=資料待ち"
+            },
+            "LoopItemParamName": "Item_資料待ち"
+          },
+          "CommandList": [
+            {
+              "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+              "ParameterName": "V_資料待ち催促カウント",
+              "ParameterValue": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item_資料待ち.資料待ち催促カウント+1"
+              },
+              "ID": "1b183432ebca41d3ad350b2fa6d5bd3c"
+            },
+            {
+              "$type": "Forguncy.Model.UpdateDataTableCommand, ServerDesignerCommon",
+              "TableName": "t_object_wait_documents",
+              "ShowConfirm": false,
+              "RowsToUpdate": 1,
+              "RowsToUpdateCondition": {
+                "$type": "ForguncyDataAccess.TextCESqlCondition, ForguncyDataAccess",
+                "CompareType": 8,
+                "ColumnBindingInfo": {
+                  "TableName": "t_object_wait_documents",
+                  "ColumnName": "wait_document_id",
+                  "GUID": "67561889-4ede-433c-98d9-c4a9c67e0f76"
+                },
+                "Value": {
+                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                  "SerializeProperty": "=Item_資料待ち.資料待ちIDs"
+                }
+              },
+              "UpdateBindingValues": [
+                {
+                  "BindingInfo": {
+                    "TableName": "t_object_wait_documents",
+                    "ColumnName": "wait_document_reminder_count",
+                    "GUID": "e25c4c33-2576-4e61-b753-2b7e18d881f9"
+                  },
+                  "Value": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=V_資料待ち催促カウント"
+                  }
+                },
+                {
+                  "BindingInfo": {
+                    "TableName": "t_object_wait_documents",
+                    "ColumnName": "latest_prompt_date",
+                    "GUID": "e6f65c4c-7bce-4a9e-a2ae-ab164d8e27ad"
+                  },
+                  "Value": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=TODAY()"
+                  }
+                }
+              ]
+            },
+            {
+              "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+              "ConditionAndCommandPairList": [
+                {
+                  "Condition": {
+                    "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                    "param": {
+                      "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                      "ParamObject": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=V_資料待ち催促カウント"
+                      }
+                    },
+                    "value": "3",
+                    "compareType": 3
+                  },
+                  "CommandList": [
+                    {
+                      "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+                      "ServerCommandName": "メール生成＆送信処理",
+                      "Parameters": [
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_テンプレートID",
+                          "Value": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=テンプレート_リマインド規定超過.テンプレートID"
+                          }
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_送信元区分",
+                          "Value": "1"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_リンクタブID"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_リンク連絡ID"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_指定ユーザーID"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_通知先ユーザーIDs"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_通知先ID"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_資料待ちID",
+                          "Value": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=Item.最小資料待ちID"
+                          }
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_連絡ID"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_申込ID",
+                          "Value": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=Item.最小申込ID"
+                          }
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_調査ID",
+                          "Value": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=Item.最小調査ID"
+                          }
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_調査手配ID"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_測量ID",
+                          "Value": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=Item.最小測量ID"
+                          }
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_解析ID"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_転圧ID"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_工事見積ID"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_工事ID"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_保証ID"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_外販ID"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_申込KEYs",
+                          "Value": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=Item.申込KEYs"
+                          }
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_調査IDs"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_調査手配IDs"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_調査承諾期限日"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_調査承諾期限時刻"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_タスクID"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_問合せID"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_保証依頼ID"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_アップロードファイル名"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_催促資料名",
+                          "Value": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=Item.資料リスト"
+                          }
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_連絡事項"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_連棟物件名",
+                          "Value": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=R_連棟物件名"
+                          }
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_連棟物件リスト",
+                          "Value": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=R_連棟物件リスト"
+                          }
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_連棟物件数",
+                          "Value": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=R_連棟物件数"
+                          }
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_請求年月"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_請求先名"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_請求先担当者名"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_添付ファイル"
+                        },
+                        {
+                          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                          "ParamName": "P_送信ユーザーID"
+                        }
+                      ],
+                      "ResultErrorCodeTo": {
+                        "SerializeProperty": "リターンコード"
+                      },
+                      "ResultMessageTo": {
+                        "SerializeProperty": "リターンメッセージ"
+                      },
+                      "RefreshAfterFinish": true,
+                      "CheckDataValidation": true
+                    },
+                    {
+                      "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+                      "ConditionAndCommandPairList": [
+                        {
+                          "Condition": {
+                            "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                            "param": {
+                              "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                              "ParamObject": {
+                                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                "SerializeProperty": "=リターンコード"
+                              }
+                            },
+                            "value": "0",
+                            "compareType": 1
+                          },
+                          "CommandList": [
+                            {
+                              "$type": "Forguncy.Model.ReturnCommand, ServerDesignerCommon",
+                              "ErrorCode": {
+                                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                "SerializeProperty": "=リターンコード"
+                              },
+                              "Message": {
+                                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                                "SerializeProperty": "=リターンメッセージ"
+                              }
+                            }
+                          ],
+                          "ID": "2fe419ce-b8f4-4984-97b4-3a75e62003b1"
+                        }
+                      ]
+                    }
+                  ],
+                  "ID": "cd375d86-b71c-4dd5-b769-6fa457643978"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+          "ParameterName": "V_連絡事項",
+          "ParameterValue": {
+            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+            "SerializeProperty": "=\"【資料待ちリマインド】\"&CHAR(10)&\"資料待ちリマインドメールを自動通知しました。\"&CHAR(10)&\"※詳細は、メールタブをご確認ください。\""
+          },
+          "ID": "e0b4c3ce60784b93a41715a175a6b612"
+        },
+        {
+          "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+          "ParameterName": "V_連棟適用フラグ",
+          "ParameterValue": {
+            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+            "SerializeProperty": "=IF(LEN(Item.申込KEYs)-LEN(SUBSTITUTE(Item.申込KEYs,\",\",\"\"))+1>1,1,0)"
+          },
+          "ID": "3bca2ad2ed9443eda45d79784a843c9c"
+        },
+        {
+          "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+          "ServerCommandName": "連絡事項登録処理",
+          "Parameters": [
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_連絡ID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_申込ID",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item.最小申込ID"
+              }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_元連絡ID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_連絡グループID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_タブID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_内容",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=V_連絡事項"
+              }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_リッチテキスト"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_外部公開フラグ",
+              "Value": "0"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_メール通知フラグ",
+              "Value": "0"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_送信元区分"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_指定ユーザーID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_通知先ユーザーIDs"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_タスク設定フラグ",
+              "Value": "0"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_タスクID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_処理済フラグ"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_期限日"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_作業ユーザーID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_ユーザーグループKEYs"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_リマインド設定フラグ"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_本社公開フラグ",
+              "Value": "1"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_連棟適用フラグ",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=V_連棟適用フラグ"
+              }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_申込KEYs",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item.申込KEYs"
+              }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_問合せID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_再解析依頼ID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_保証依頼ID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_設計審査依頼ID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_施工審査依頼ID"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_依頼タイプ"
+            }
+          ],
+          "ResultErrorCodeTo": {
+            "SerializeProperty": "リターンコード"
+          },
+          "ResultMessageTo": {
+            "SerializeProperty": "リターンメッセージ"
+          },
+          "ReturnPropertiesTo": [
+            {
+              "ResultPropertyName": "R_連絡ID"
+            },
+            {
+              "ResultPropertyName": "R_タスクID"
+            }
+          ],
+          "RefreshAfterFinish": true,
+          "CheckDataValidation": true
+        },
+        {
+          "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+          "ConditionAndCommandPairList": [
+            {
+              "Condition": {
+                "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                "param": {
+                  "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                  "ParamObject": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=リターンコード"
+                  }
+                },
+                "value": "0",
+                "compareType": 1
+              },
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.ReturnCommand, ServerDesignerCommon",
+                  "ErrorCode": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=リターンコード"
+                  },
+                  "Message": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=リターンメッセージ"
+                  }
+                }
+              ],
+              "ID": "779534d3-ed05-4b0f-9c1c-db68a5c446fc"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

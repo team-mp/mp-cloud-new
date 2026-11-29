@@ -1,5 +1,5 @@
 {
   "PageType": 2,
-  "ColumnCount": 110,
+  "ColumnCount": 140,
   "RowCount": 2
 }

@@ -1,22 +1,23 @@
 {
   "PageType": 0,
-  "ColumnCount": 94,
-  "RowCount": 28,
+  "ColumnCount": 103,
+  "RowCount": 29,
   "Formulas": {
-    "1,69": "IFERROR(VLOOKUP(Y11,CJ7:CK14,2,FALSE),0)",
-    "6,88": "BC2",
-    "11,88": "BC18",
-    "8,88": "BC9",
-    "10,88": "BD14",
-    "12,88": "BC21",
-    "9,88": "BC12",
-    "7,88": "BC6",
-    "11,78": "TEXTJOINIF(\",\",TRUE,BR7,1,BV7)"
+    "11,89": "TEXTJOINIF(\",\",TRUE,BW7,1,CE7)",
+    "8,97": "BH9",
+    "11,97": "BH18",
+    "7,97": "BH6",
+    "12,97": "BH21",
+    "10,97": "BH15",
+    "9,97": "BH12",
+    "1,74": "IFERROR(VLOOKUP(Y11,CS7:CT14,2,FALSE),0)",
+    "11,83": "TEXTJOINIF(\",\",TRUE,BW7,1,CA7)",
+    "6,97": "BH2"
   },
   "CustomNames": [
     {
       "Name": "登録ボタン",
-      "Formula": "資料待ち登録!$AW$25"
+      "Formula": "資料待ち登録!$BB$27"
     }
   ]
 }

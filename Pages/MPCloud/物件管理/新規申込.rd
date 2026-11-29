@@ -1,7 +1,7 @@
 {
   "PageType": 0,
   "ColumnCount": 162,
-  "RowCount": 237,
+  "RowCount": 239,
   "Formulas": {
     "4,138": "IFERROR(IF(AE8>0,ODATA(\"m_user?$select=mail_address&$filter=user_id eq \"&IF(ISBLANK(AE8),\"null\",AE8)),\"\"),\"\")",
     "14,143": "TEXTJOIN(\",\",TRUE,EN12,EN11,ER11)",
@@ -12,11 +12,11 @@
     "11,143": "IFERROR(参照顧客ID,\"\")",
     "10,143": "IFERROR(参照管理顧客IDs,\"\")",
     "156,106": "IF(CP158=\"\",\"\",IF(EB158=0,EZ158,IF(AND(EB158=1,EI158=1),EZ158,IF(OR(AND(EE158=1,ED158>CP158),AND(EE158=2,ED158>=CP158)),IF(EL158=1,EG158,0),EG158+((ROUNDUP((CP158-ED158)/EF158,0)+IF(AND(EE158=1,MOD((CP158-ED158),EF158)=0),1,0))*EZ158)))))",
-    "223,125": "\"新規物件の登録を受付いたしました。\"&CHAR(10)&\"弊社クラウドサービスよりお申込みいただき、誠にありがとうございます。\"&CHAR(10)&\"資料のご送付確認後に対応させていただきます。\"",
+    "225,125": "\"新規物件の登録を受付いたしました。\"&CHAR(10)&\"弊社クラウドサービスよりお申込みいただき、誠にありがとうございます。\"&CHAR(10)&\"資料のご送付確認後に対応させていただきます。\"",
     "9,143": "IFERROR(参照管理グループIDs,\"\")",
     "157,155": "IFERROR(IF(EW158<>\"\",EW158,EK158),\"\")",
     "8,143": "IFERROR(参照顧客既定グループID,\"\")",
-    "225,18": "IF(EE201=0,\"\",EE201)",
+    "227,18": "IF(EE201=0,\"\",EE201)",
     "26,139": "IF(EI27=0,\"\",EI27)",
     "42,128": "IF(申込タイプID=\"\",0,申込タイプID)",
     "21,30": "IF(DZ32=0,\"\",DZ32)",
@@ -34,7 +34,7 @@
     "25,138": "IFERROR(IF(AE32>0,ODATA(\"m_user?$select=mail_address&$filter=user_id eq \"&IF(ISBLANK(AE32),\"null\",AE32)),\"\"),\"\")",
     "27,139": "IF(EI28=0,\"\",EI28)",
     "177,63": "IF(AND(S90=2,BA172=1),DY114,1)*DZ181+DV171",
-    "113,148": "SUM(EU108)",
+    "113,148": "SUM(EW108)",
     "24,132": "申込タイプ追加フラグ",
     "87,125": "SUMIF(DV139,1,EL139)",
     "5,139": "IF(EI6=0,\"\",EI6)",
@@ -72,7 +72,7 @@
     "157,154": "IFERROR(IF(EV158<>\"\",EV158,EJ158),\"\")",
     "72,127": "IFERROR(IF(AND(DV73=1,OR(EB12=1,EI36=1)),1,0),0)",
     "134,127": "LEN(添付ファイル)-LEN(SUBSTITUTE(添付ファイル,\"|\",\"\"))",
-    "113,140": "IF(S90=2,COUNTIF(EP108,\"<>\"&受付商品ID),0)",
+    "113,143": "IF(S90=2,COUNTIF(ER108,\"<>\"&受付商品ID),0)",
     "42,131": "IF(AE18>0,IFERROR(ODATA(\"m_customer_settings?$select=aida_flow_flg&$filter=customer_id eq \"&IF(ISBLANK(AE18),\"null\",AE18)),0),\"\")",
     "185,71": "IF(AC186=1,\"以降\",\"～\")",
     "87,135": "COUNTIF(DV139,1)",
@@ -86,7 +86,7 @@
     "42,125": "IF(S45=\"\",0,S45)",
     "21,129": "IF(DZ18<>\"\",ODATA(\"m_order_type?$select=order_type_calss_id&$filter=order_type_id eq \"&IF(ISBLANK(DZ18),\"null\",DZ18)),\"\")",
     "95,133": "IF(AND(DV36>0,DW36>0),0,1)",
-    "219,125": "\"新規物件の登録を受付いたしました。\"&CHAR(10)&\"弊社クラウドサービスよりお申込みいただき、誠にありがとうございます。\"&CHAR(10)&EA93",
+    "221,125": "\"新規物件の登録を受付いたしました。\"&CHAR(10)&\"弊社クラウドサービスよりお申込みいただき、誠にありがとうございます。\"&CHAR(10)&EA93",
     "10,139": "IF(EI11=0,\"\",EI11)",
     "10,138": "IFERROR(IF(CQ14>0,ODATA(\"m_user?$select=mail_address&$filter=user_id eq \"&IF(ISBLANK(CQ14),\"null\",CQ14)),\"\"),\"\")",
     "41,154": "TEXTJOIN(\",\",TRUE,EU43)",
@@ -94,7 +94,7 @@
     "6,139": "IF(EI7=0,\"\",EI7)",
     "17,132": "IF(EN6=1,1000000,0)",
     "138,133": "IF(EE139<>\"\",EE139,\"\")",
-    "113,137": "COUNTIF(EK108,\"\")",
+    "113,137": "COUNTIFS(EL108,0,EK108,\"\")",
     "30,132": "追加申込タイプ分類ID",
     "72,129": "IFERROR(IF(AND(DV93=0,EC93=1,ED93=1),1,0),0)",
     "101,127": "IF(RIGHT(AE92,2)=\"様邸\",1,0)",
@@ -106,10 +106,10 @@
     "160,155": "IFERROR(IF(EW161<>\"\",EW161,EK161),\"\")",
     "177,31": "IF(S90=2,ES114,DV88)",
     "148,129": "SUM(DV150)",
-    "215,125": "\"※17時までのご依頼の場合、2営業日中（土日祝は休業）の\"&IF(EE93=1,\"判定\",IF(EF93=1,\"審査\",\"\"))&\"となります。納期内にて優先対応いたします。\"",
+    "217,125": "\"※17時までのご依頼の場合、2営業日中（土日祝は休業）の\"&IF(EE93=1,\"判定\",IF(EF93=1,\"審査\",\"\"))&\"となります。納期内にて優先対応いたします。\"",
     "162,106": "IF(CP164=\"\",\"\",IF(EB164=0,EZ164,IF(AND(EB164=1,EI164=1),EZ164,IF(OR(AND(EE164=1,ED164>CP164),AND(EE164=2,ED164>=CP164)),IF(EL164=1,EG164,0),EG164+((ROUNDUP((CP164-ED164)/EF164,0)+IF(AND(EE164=1,MOD((CP164-ED164),EF164)=0),1,0))*EZ164)))))",
     "117,125": "BI101-AM101+1",
-    "227,125": "\"申込タイプの追加を受付いたしました。\"&CHAR(10)&\"弊社クラウドサービスよりお申込みいただき、誠にありがとうございます。\"&CHAR(10)&EA93",
+    "229,125": "\"申込タイプの追加を受付いたしました。\"&CHAR(10)&\"弊社クラウドサービスよりお申込みいただき、誠にありがとうございます。\"&CHAR(10)&EA93",
     "122,125": "COUNTIF(DV108,\"<>\")",
     "41,146": "TEXTJOIN(\",\",TRUE,EM43)",
     "162,100": "EH164",
@@ -124,11 +124,11 @@
     "67,133": "IF(EB68=1,IF(AA69=1,1,IF(S71=1,2,IF(BH72=1,3,IF(BR72=1,4,IF(S73=1,5,IF(AA70=1,6,\"\")))))),)",
     "67,131": "IF(AND(EC93=1,ED93=1,DX65=0,DZ65=0),1,0)",
     "113,134": "COUNTIF(EI108,\"\")",
-    "113,125": "COUNTIF(EN108,\"<>\")",
+    "113,125": "COUNTIF(EP108,\"<>\")",
     "200,134": "IFERROR(ODATA(\"v_customer_order_type?$select=特記事項&$filter=顧客ID eq \"&IF(ISBLANK(AE18),\"null\",AE18)&\" and グループID eq \"&IF(ISBLANK(AE4),\"null\",AE4)&\" and 申込タイプID eq \"&IF(ISBLANK(申込タイプID),\"null\",申込タイプID)),\"\")",
     "95,129": "IF(DV36>0,DV36,\"\")",
-    "21,142": "TEXTJOIN(\",\",TRUE,EG22,EJ22)",
-    "21,139": "IF(EA32<>\"\",EA32,\"\")",
+    "24,146": "IF(EA32<>\"\",EA32,\"\")",
+    "24,149": "TEXTJOIN(\",\",TRUE,EN25,EQ25)",
     "72,125": "IFERROR(IF(AND(DV93=1,EC93=1,ED93=1),1,0),0)",
     "101,125": "IF(AND(OR(IFERROR(FIND(\"様邸\",AE92),0)>0,RIGHT(TRIM(AE92),1)=\"様\"),CD92=1),1,0)",
     "159,100": "EH161",
@@ -137,7 +137,8 @@
     "175,142": "IF(ED176=\"\",\"\",IF(EB176=0,EA176,IF(AND(EB176=1,EC176=1),EA176,IF(OR(AND(EG176=1,EF176>ED176),AND(EG176=2,EF176>=ED176)),IF(EJ176=1,EI176+EN176+EO176,0),EI176+EN176+EO176+((ROUNDUP((ED176-EF176)/EH176,0)+IF(AND(EG176=1,MOD((ED176-EF176),EH176)=0),1,0))*EA176)))))",
     "175,133": "IF(EE176<>\"\",EE176,\"\")",
     "186,128": "IF(VALUE(DY12)=1,DW12,AE18)",
-    "95,131": "IF(DW36>0,DW36,\"\")"
+    "95,131": "IF(DW36>0,DW36,\"\")",
+    "113,140": "COUNTIFS(EL108,1,EM108,\"\")"
   },
   "ArrayFormulas": {
     "160,130,1,14": "IF(DY161>0,IFERROR(ODATA(\"m_product?$select=product_name,quantity_need_flg,default_quantity,quantity_minimum,over_or_surpass,quantity_calc,base_price,quantity_unit,amount_fix_flg,special_note,standard_price,lessthan_basic_price_flg,billing_product_name,quantity_upper_limit&$filter=product_id eq \"&IF(ISBLANK(DY161),\"null\",DY161)),\"\"),\"\")",
@@ -145,7 +146,7 @@
     "35,142,1,3": "IF(AG154>0,IFERROR(ODATA(\"m_customer_outrule?$select=site_area_product_id,difference_height_product_id,object_number_product_id&$filter=customer_id eq \"&IF(ISBLANK(AG154),\"null\",AG154)),\"\"))",
     "163,150,1,3": "IF(DY164>0,IFERROR(ODATA(\"v_customer_product?$select=商品名,商品注釈,販売単価&$filter=顧客ID eq \"&IF(ISBLANK(AE18),\"null\",AE18)&\" and グループID eq \"&IF(ISBLANK(AE4),\"null\",AE4)&\" and 申込タイプID eq \"&IF(ISBLANK(EA50),\"null\",EA50)&\" and 商品ID eq \"&IF(ISBLANK(DY164),\"null\",DY164)),\"\"),\"\")",
     "157,150,1,3": "IF(DY158>0,IFERROR(ODATA(\"v_customer_product?$select=商品名,商品注釈,販売単価&$filter=顧客ID eq \"&IF(ISBLANK(AE18),\"null\",AE18)&\" and グループID eq \"&IF(ISBLANK(AE4),\"null\",AE4)&\" and 申込タイプID eq \"&IF(ISBLANK(EA50),\"null\",EA50)&\" and 商品ID eq \"&IF(ISBLANK(DY158),\"null\",DY158)),\"\"),\"\")",
-    "92,125,1,14": "IFERROR(IF(申込タイプID>0,ODATA(\"m_order_type?$select=groud_survey_flg,site_survey_flg,object_overview_display_flg,multiple_permission_flg,order_document_ids,reception_message,initial_survey_type_id,analyze_flg,warranty_flg,analysis_starting_flg,design_review_flg,surveying_info_disply_flg,drawing_compare_display_flg,warranty_type_id&$filter=order_type_id eq \"&IF(ISBLANK(申込タイプID),\"null\",申込タイプID)),\"\"),\"\")",
+    "92,125,1,16": "IFERROR(IF(申込タイプID>0,ODATA(\"m_order_type?$select=groud_survey_flg,site_survey_flg,object_overview_display_flg,multiple_permission_flg,order_document_ids,reception_message,initial_survey_type_id,analyze_flg,warranty_flg,analysis_starting_flg,design_review_flg,surveying_info_disply_flg,drawing_compare_display_flg,warranty_type_id,design_ground_pressure_display_flg,preferred_survey_company_display_flg&$filter=order_type_id eq \"&IF(ISBLANK(申込タイプID),\"null\",申込タイプID)),\"\"),\"\")",
     "157,130,1,14": "IF(DY158>0,IFERROR(ODATA(\"m_product?$select=product_name,quantity_need_flg,default_quantity,quantity_minimum,over_or_surpass,quantity_calc,base_price,quantity_unit,amount_fix_flg,special_note,standard_price,lessthan_basic_price_flg,billing_product_name,quantity_upper_limit&$filter=product_id eq \"&IF(ISBLANK(DY158),\"null\",DY158)),\"\"),\"\")",
     "163,130,1,14": "IF(DY164>0,IFERROR(ODATA(\"m_product?$select=product_name,quantity_need_flg,default_quantity,quantity_minimum,over_or_surpass,quantity_calc,base_price,quantity_unit,amount_fix_flg,special_note,standard_price,lessthan_basic_price_flg,billing_product_name,quantity_upper_limit&$filter=product_id eq \"&IF(ISBLANK(DY164),\"null\",DY164)),\"\"),\"\")",
     "160,150,1,3": "IF(DY161>0,IFERROR(ODATA(\"v_customer_product?$select=商品名,商品注釈,販売単価&$filter=顧客ID eq \"&IF(ISBLANK(AE18),\"null\",AE18)&\" and グループID eq \"&IF(ISBLANK(AE4),\"null\",AE4)&\" and 申込タイプID eq \"&IF(ISBLANK(EA50),\"null\",EA50)&\" and 商品ID eq \"&IF(ISBLANK(DY161),\"null\",DY161)),\"\"),\"\")",
@@ -240,19 +241,19 @@
     },
     {
       "Name": "登録ボタン",
-      "Formula": "新規申込!$DV$234"
+      "Formula": "新規申込!$DV$236"
     },
     {
       "Name": "登録継続フラグ",
-      "Formula": "新規申込!$EF$234"
+      "Formula": "新規申込!$EF$236"
     },
     {
       "Name": "登録実行フラグ",
-      "Formula": "新規申込!$EH$234"
+      "Formula": "新規申込!$EH$236"
     },
     {
       "Name": "入力数量チェックボタン",
-      "Formula": "新規申込!$DZ$234"
+      "Formula": "新規申込!$DZ$236"
     },
     {
       "Name": "販売単価",
@@ -284,7 +285,7 @@
     },
     {
       "Name": "連棟物件チェックボタン",
-      "Formula": "新規申込!$EC$234"
+      "Formula": "新規申込!$EC$236"
     },
     {
       "Name": "数量上限値",
@@ -293,6 +294,10 @@
     {
       "Name": "見積納期表示制御ボタン",
       "Formula": "新規申込!$DV$77"
+    },
+    {
+      "Name": "設計接地圧表示フラグ",
+      "Formula": "新規申込!$EJ$93"
     }
   ]
 }

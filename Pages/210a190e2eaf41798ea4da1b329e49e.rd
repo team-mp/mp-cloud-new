@@ -1,9 +1,9 @@
 {
   "PageType": 2,
-  "ColumnCount": 196,
-  "RowCount": 16,
+  "ColumnCount": 220,
+  "RowCount": 18,
   "Formulas": {
-    "9,31": "IF(AND(VALUE(DI10)=1,EX5<>\"\"),\"調査辞退日時：\"&EX5,\"\")",
-    "10,31": "IF(AND(VALUE(DO10)=1,FE5<>\"\"),\"手配取下日時：\"&FE5,\"\")"
+    "11,31": "IF(AND(VALUE(DI12)=1,EX5<>\"\"),\"調査辞退日時：\"&EX5,\"\")",
+    "12,31": "IF(AND(VALUE(DO12)=1,FE5<>\"\"),\"手配取下日時：\"&FE5,\"\")"
   }
 }

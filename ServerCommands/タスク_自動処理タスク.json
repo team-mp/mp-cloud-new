@@ -1,0 +1,311 @@
+{
+  "Name": "タスク_自動処理タスク",
+  "Enabled": true,
+  "Triggers": [
+    {
+      "$type": "Forguncy.SaveLoad.InvokeTriggerSaveData, ServerDesignerCommon",
+      "InvokeTriggerTestData": {
+        "UserName": "Administrator",
+        "RequestTimeout": 0
+      }
+    }
+  ],
+  "Commands": [
+    {
+      "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+      "ParameterName": "自動処理タスク",
+      "TableValue": {
+        "TableName": "t_autojob_task",
+        "BindingInfos": [
+          {
+            "GUID": "9ed21af3-4fa9-41fe-a7b5-7b2bbe0c255c",
+            "BindingInfo": {
+              "TableName": "t_autojob_task",
+              "ColumnName": "autojob_id",
+              "GUID": "1594b40b-0819-4820-a276-e2ecc3ab618c"
+            },
+            "ColumnName": "自動処理ID"
+          },
+          {
+            "GUID": "b924ffcb-8836-45a8-b2a2-cbbe876f493a",
+            "BindingInfo": {
+              "TableName": "t_autojob_task",
+              "ColumnName": "autojob_entry_user_id",
+              "GUID": "b3b5ba87-8b47-43d8-b03d-1f4ff3723a04"
+            },
+            "ColumnName": "自動処理登録ユーザーID"
+          },
+          {
+            "GUID": "98c9d8c9-c56d-45a5-8d6b-c1dca8fe5866",
+            "BindingInfo": {
+              "TableName": "t_autojob_task",
+              "ColumnName": "task_id",
+              "GUID": "fac462c7-b062-4a99-a858-a24eb6983443",
+              "RelationBinding": {
+                "RelatedTable": "m_autojob_task",
+                "RelatedColumn": "task_id",
+                "DisplayColumn": "wait_document_submit_confirm_flg"
+              }
+            },
+            "ColumnName": "資料待ち提出確認フラグ"
+          },
+          {
+            "GUID": "845db408-db33-478a-9502-142334d6eec7",
+            "BindingInfo": {
+              "TableName": "t_autojob_task",
+              "ColumnName": "task_id",
+              "GUID": "d9aca18c-99df-4e0a-995d-d9bdef8164d1",
+              "RelationBinding": {
+                "RelatedTable": "m_autojob_task",
+                "RelatedColumn": "task_id",
+                "DisplayColumn": "wait_document_remind_flg"
+              }
+            },
+            "ColumnName": "資料待ちリマインドフラグ"
+          },
+          {
+            "GUID": "9f8cce74-d371-465c-96e1-7fa38e98b7b8",
+            "BindingInfo": {
+              "TableName": "t_autojob_task",
+              "ColumnName": "object_order_ids",
+              "GUID": "f02bda37-52e1-44dd-8196-2538e24e5b2a"
+            },
+            "ColumnName": "申込IDs"
+          }
+        ],
+        "SqlCondition": {
+          "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+          "ColumnBindingInfo": {
+            "TableName": "t_autojob_task",
+            "ColumnName": "autojob_error_id",
+            "GUID": "1b2c5751-bb1e-4a41-84f5-a01ae096319d"
+          },
+          "Value": "%Null%"
+        },
+        "OrderBySqlCondition": {
+          "OrderByColumns": [
+            {
+              "ColumnBindingInfo": {
+                "TableName": "t_autojob_task",
+                "ColumnName": "autojob_id",
+                "GUID": "79e39fbc-f7c7-4ae3-bb5f-8b5db8b1e66d"
+              },
+              "Order": 0
+            }
+          ]
+        }
+      },
+      "ID": "67b55e826bf84781addfd90ec64e1cbb"
+    },
+    {
+      "$type": "Forguncy.Model.LoopCommand, ServerDesignerCommon",
+      "LoopInfo": {
+        "$type": "Forguncy.Model.CountLoopInfo, ServerDesignerCommon",
+        "LoopCount": {
+          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+          "SerializeProperty": "=自動処理タスク"
+        },
+        "LoopItemParamName": "Item"
+      },
+      "CommandList": [
+        {
+          "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+          "ConditionAndCommandPairList": [
+            {
+              "Condition": {
+                "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                "param": {
+                  "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                  "ParamObject": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=Item.資料待ち提出確認フラグ"
+                  }
+                },
+                "value": "1"
+              },
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+                  "ServerCommandName": "タスク_新規申込資料催促通知",
+                  "Parameters": [
+                    {
+                      "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                      "ParamName": "P_申込IDs",
+                      "Value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=Item.申込IDs"
+                      }
+                    },
+                    {
+                      "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                      "ParamName": "P_送信ユーザーID",
+                      "Value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=Item.自動処理登録ユーザーID"
+                      }
+                    }
+                  ],
+                  "ResultErrorCodeTo": {
+                    "SerializeProperty": "リターンコード"
+                  },
+                  "ResultMessageTo": {
+                    "SerializeProperty": "リターンメッセージ"
+                  },
+                  "RefreshAfterFinish": true,
+                  "CheckDataValidation": true
+                }
+              ],
+              "ID": "58512306-3a42-4904-b127-cfb14b82e89c"
+            },
+            {
+              "Condition": {
+                "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                "param": {
+                  "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                  "ParamObject": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=Item.資料待ちリマインドフラグ"
+                  }
+                },
+                "value": "1"
+              },
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+                  "ServerCommandName": "タスク_資料待ちリマインド通知",
+                  "Parameters": [
+                    {
+                      "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                      "ParamName": "P_申込IDs",
+                      "Value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=Item.申込IDs"
+                      }
+                    }
+                  ],
+                  "ResultErrorCodeTo": {
+                    "SerializeProperty": "リターンコード"
+                  },
+                  "ResultMessageTo": {
+                    "SerializeProperty": "リターンメッセージ"
+                  },
+                  "RefreshAfterFinish": true,
+                  "CheckDataValidation": true
+                }
+              ],
+              "ID": "9797f502-5a12-416c-bfac-1a8a8d87dd14"
+            }
+          ]
+        },
+        {
+          "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+          "ConditionAndCommandPairList": [
+            {
+              "Condition": {
+                "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                "param": {
+                  "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                  "ParamObject": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=リターンコード"
+                  }
+                },
+                "value": "0"
+              },
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.UpdateDataTableCommand, ServerDesignerCommon",
+                  "TableName": "t_autojob_task",
+                  "UpdateType": "delete",
+                  "ShowConfirm": true,
+                  "ConfirmText": "本当に削除してもよろしいですか？",
+                  "RowsToUpdate": 1,
+                  "RowsToUpdateCondition": {
+                    "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                    "ColumnBindingInfo": {
+                      "TableName": "t_autojob_task",
+                      "ColumnName": "autojob_id",
+                      "GUID": "0ad3c784-8b47-4c02-baeb-e6c9383bf09b"
+                    },
+                    "Value": {
+                      "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                      "SerializeProperty": "=Item.自動処理ID"
+                    }
+                  }
+                }
+              ],
+              "ID": "3935714a-ad7c-4683-8f7e-6427f40db4f0"
+            },
+            {
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.UpdateDataTableCommand, ServerDesignerCommon",
+                  "TableName": "t_autojob_error",
+                  "UpdateType": "add",
+                  "ShowConfirm": false,
+                  "UpdateBindingValues": [
+                    {
+                      "BindingInfo": {
+                        "TableName": "t_autojob_error",
+                        "ColumnName": "error_content",
+                        "GUID": "35ae598e-e51d-4e33-86db-eb49a5670049"
+                      },
+                      "Value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=リターンメッセージ"
+                      }
+                    },
+                    {
+                      "BindingInfo": {
+                        "TableName": "t_autojob_error",
+                        "ColumnName": "error_datetime",
+                        "GUID": "a4b3e107-616e-400d-8bb4-1c5d301542eb"
+                      },
+                      "Value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=NOW()"
+                      }
+                    }
+                  ],
+                  "ParamNameToSaveNewRowValue": "New自動処理エラー"
+                },
+                {
+                  "$type": "Forguncy.Model.UpdateDataTableCommand, ServerDesignerCommon",
+                  "TableName": "t_autojob_task",
+                  "ShowConfirm": false,
+                  "RowsToUpdate": 1,
+                  "RowsToUpdateCondition": {
+                    "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                    "ColumnBindingInfo": {
+                      "TableName": "t_autojob_task",
+                      "ColumnName": "autojob_id",
+                      "GUID": "5f0ae683-6e6d-4ea0-ba52-e2e82b8ee4c1"
+                    },
+                    "Value": {
+                      "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                      "SerializeProperty": "=Item.自動処理ID"
+                    }
+                  },
+                  "UpdateBindingValues": [
+                    {
+                      "BindingInfo": {
+                        "TableName": "t_autojob_task",
+                        "ColumnName": "autojob_error_id",
+                        "GUID": "167223c5-533f-42ea-b0d5-c4a213213e77"
+                      },
+                      "Value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=New自動処理エラー.自動処理エラーID"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "ID": "b075ff2c-9727-4c43-a497-6b07c13ff5cb"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "Name": "資料待ち送付日未定一括更新処理",
+  "Enabled": true,
+  "Triggers": [
+    {
+      "$type": "Forguncy.SaveLoad.PostRequestTriggerSaveData, ServerDesignerCommon",
+      "Permission": {
+        "PermissionData": {
+          "$type": "Forguncy.RbacPermission.Core.Impl.ServerCommand.ServerCommandPermissionData, Forguncy.RbacPermission.Core",
+          "permissionResource": {
+            "$type": "Forguncy.RbacPermission.Core.Impl.ServerCommand.ServerCommandPermissionResource, Forguncy.RbacPermission.Core"
+          },
+          "permissionBindings": [
+            {
+              "$type": "Forguncy.RbacPermission.Core.Impl.ServerCommand.ServerCommandPermissionBinding, Forguncy.RbacPermission.Core",
+              "roleNames": [
+                "FGC_LoginUser"
+              ]
+            }
+          ]
+        }
+      },
+      "Parameters": [
+        {
+          "OnlySendChangedData": true,
+          "PrimaryKeys": [
+            "資料待ちID"
+          ],
+          "Name": "P_資料待ちIDs",
+          "DataValidationInfo": {}
+        }
+      ]
+    }
+  ],
+  "Commands": [
+    {
+      "$type": "Forguncy.Model.ServerTransactionCommand, ServerDesignerCommon",
+      "CommandList": [
+        {
+          "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+          "ServerCommandName": "登録更新ラベル取得",
+          "Parameters": [
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_ユーザーID"
+            }
+          ],
+          "ResultErrorCodeTo": {
+            "SerializeProperty": "リターンコード"
+          },
+          "ResultMessageTo": {
+            "SerializeProperty": "リターンメッセージ"
+          },
+          "ReturnPropertiesTo": [
+            {
+              "ResultPropertyName": "R_ラベル名",
+              "ResultTo": {
+                "SerializeProperty": "ラベル名"
+              }
+            },
+            {
+              "ResultPropertyName": "R_外部ユーザーフラグ"
+            },
+            {
+              "ResultPropertyName": "R_ユーザー名"
+            },
+            {
+              "ResultPropertyName": "R_所属会社名"
+            },
+            {
+              "ResultPropertyName": "R_メールアドレス"
+            }
+          ],
+          "RefreshAfterFinish": true,
+          "CheckDataValidation": true
+        },
+        {
+          "$type": "Forguncy.Model.UpdateDataTableCommand, ServerDesignerCommon",
+          "TableName": "t_object_wait_documents",
+          "ShowConfirm": false,
+          "RowsToUpdate": 1,
+          "RowsToUpdateCondition": {
+            "$type": "ForguncyDataAccess.TextCESqlCondition, ForguncyDataAccess",
+            "CompareType": 8,
+            "ColumnBindingInfo": {
+              "TableName": "t_object_wait_documents",
+              "ColumnName": "wait_document_id",
+              "GUID": "9445c4fe-c47b-4ce3-9615-6772037d6e11"
+            },
+            "Value": {
+              "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+              "SerializeProperty": "=P_資料待ちIDs"
+            }
+          },
+          "UpdateBindingValues": [
+            {
+              "BindingInfo": {
+                "TableName": "t_object_wait_documents",
+                "ColumnName": "scheduled_sending_date",
+                "GUID": "a18e5240-a8a8-446f-9c48-df783cec68de"
+              }
+            },
+            {
+              "BindingInfo": {
+                "TableName": "t_object_wait_documents",
+                "ColumnName": "send_limite_date",
+                "GUID": "7da88f2c-69a2-470d-8686-f930e802a1d6"
+              }
+            },
+            {
+              "BindingInfo": {
+                "TableName": "t_object_wait_documents",
+                "ColumnName": "remind_schedule_date",
+                "GUID": "359bf6c0-d8ef-4924-af32-e532d3bc2755"
+              }
+            },
+            {
+              "BindingInfo": {
+                "TableName": "t_object_wait_documents",
+                "ColumnName": "send_date_undecided_flg",
+                "GUID": "69e00d81-9f8a-4d98-8964-43ef70e7235b"
+              },
+              "Value": "1"
+            },
+            {
+              "BindingInfo": {
+                "TableName": "t_object_wait_documents",
+                "ColumnName": "last_updated_label",
+                "GUID": "47af0ea9-b0a2-4f15-8dbe-8857aa1a310a"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=ラベル名"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

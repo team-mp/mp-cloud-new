@@ -1,7 +1,7 @@
 {
   "PageType": 0,
-  "ColumnCount": 138,
-  "RowCount": 89,
+  "ColumnCount": 139,
+  "RowCount": 91,
   "Formulas": {
     "24,122": "IF(DQ25=0,\"\",DQ25)",
     "24,97": "IF(CR25=0,\"\",CR25)",
@@ -22,8 +22,8 @@
     "22,97": "IF(CR23=0,\"\",CR23)",
     "22,95": "IFERROR(IF(CC23>0,ODATA(\"m_user?$select=mail_address&$filter=user_id eq \"&IF(ISBLANK(CC23),\"null\",CC23)),\"\"),\"\")",
     "21,97": "IF(CR22=0,\"\",CR22)",
-    "63,80": "IF(S64=1,1,IF(N66=1,2,IF(BA67=1,3,IF(BK67=1,4,IF(N68=1,5,IF(S65=1,6,\"\"))))))",
-    "66,80": "IF(AND(OR(元_保証確認区分>0,CC55<>CH55),CC55<>\"\",DZ6=1,EA6=1,CI67=0,CO67=0),1,0)",
+    "65,80": "IF(CC69=0,0,IF(S66=1,1,IF(N68=1,2,IF(BA69=1,3,IF(BK69=1,4,IF(N70=1,5,IF(S67=1,6,\"\")))))))",
+    "68,80": "IF(AND(OR(元_保証確認区分>0,CC57<>CH57),CC57<>\"\",DZ6=1,EA6=1,CI69=0,CO69=0),1,0)",
     "21,95": "IFERROR(IF(CC22>0,ODATA(\"m_user?$select=mail_address&$filter=user_id eq \"&IF(ISBLANK(CC22),\"null\",CC22)),\"\"),\"\")",
     "20,97": "IF(CR21=0,\"\",CR21)",
     "20,120": "IFERROR(IF(DB21>0,ODATA(\"m_user?$select=mail_address&$filter=user_id eq \"&IF(ISBLANK(DB21),\"null\",DB21)),\"\"),\"\")",
@@ -42,15 +42,15 @@
     "17,120": "IF(DB16>0,IFERROR(ODATA(\"m_user?$select=連絡先番号&$filter=user_id eq \"&IF(ISBLANK(DB16),\"null\",DB16)),\"\"),\"\")",
     "17,122": "IF(DQ18=0,\"\",DQ18)",
     "11,126": "IF(AND(DL10=1,VALUE(DW6)=0,VALUE(DZ6)=1,VALUE(EA6)=1),1,0)",
-    "54,90": "IFERROR(ODATA(\"m_product?$select=housing_type&$filter=product_id eq \"&IF(ISBLANK(CC55),\"null\",CC55)),\"\")",
+    "56,90": "IFERROR(ODATA(\"m_product?$select=housing_type&$filter=product_id eq \"&IF(ISBLANK(CC57),\"null\",CC57)),\"\")",
     "45,21": "V42&AT42&V44",
-    "79,80": "COUNTIF(CC59,\"<>\")",
+    "81,80": "COUNTIF(CC61,\"<>\")",
     "7,85": "IFERROR(ODATA(\"m_user?$select=active_flg&$filter=user_id eq \"&IF(ISBLANK(CC8),\"null\",CC8)),0)"
   },
   "ArrayFormulas": {
-    "5,126,1,6": "IFERROR(ODATA(\"m_order_type?$select=groud_survey_flg,site_survey_flg,object_overview_display_flg,analyze_flg,warranty_flg,warranty_type_id&$filter=order_type_id eq \"&IF(ISBLANK(CC6),\"null\",CC6)),0)",
+    "5,126,1,7": "IFERROR(ODATA(\"m_order_type?$select=groud_survey_flg,site_survey_flg,object_overview_display_flg,analyze_flg,warranty_flg,warranty_type_id,design_ground_pressure_display_flg&$filter=order_type_id eq \"&IF(ISBLANK(CC6),\"null\",CC6)),0)",
     "23,126,1,2": "IFERROR(ODATA(\"m_customer_default?$select=warranty_period_specify_flg,specify_warranty_period&$filter=customer_id eq \"&IF(ISBLANK(CR12),\"null\",CR12)),\"\")",
-    "5,133,1,2": "IFERROR(ODATA(\"m_order_type?$select=groud_survey_flg,analyze_flg&$filter=order_type_id eq \"&IF(ISBLANK(元_申込タイプID),\"null\",元_申込タイプID)),\"\")"
+    "5,134,1,2": "IFERROR(ODATA(\"m_order_type?$select=groud_survey_flg,analyze_flg&$filter=order_type_id eq \"&IF(ISBLANK(元_申込タイプID),\"null\",元_申込タイプID)),\"\")"
   },
   "CustomNames": [
     {
@@ -67,7 +67,7 @@
     },
     {
       "Name": "申込タイプ変更フラグ",
-      "Formula": "申込内容_詳細!$CI$80"
+      "Formula": "申込内容_詳細!$CI$82"
     },
     {
       "Name": "町名番地",
@@ -83,7 +83,7 @@
     },
     {
       "Name": "物件更新ボタン",
-      "Formula": "申込内容_詳細!$CU$80"
+      "Formula": "申込内容_詳細!$CU$82"
     },
     {
       "Name": "物件名",
@@ -96,6 +96,14 @@
     {
       "Name": "編集モード",
       "Formula": "申込内容_詳細!$DB$4"
+    },
+    {
+      "Name": "建物概要表示フラグ",
+      "Formula": "申込内容_詳細!$DY$6"
+    },
+    {
+      "Name": "設計接地圧表示フラグ",
+      "Formula": "申込内容_詳細!$EC$6"
     }
   ]
 }

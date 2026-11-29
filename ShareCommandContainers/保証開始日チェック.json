@@ -1,0 +1,275 @@
+{
+  "ID": "58318b08-7970-41bd-bed1-97d997ffe9f5",
+  "Name": "保証開始日チェック",
+  "Params": [
+    {
+      "ID": "cdacf2fa-0f2e-4dcf-a9a6-b4c8c465f325",
+      "Name": "P_保証開始日"
+    },
+    {
+      "ID": "ecec38cb-84da-4318-ad1e-2c20808c52d2",
+      "Name": "P_設計審査フラグ"
+    },
+    {
+      "ID": "be351166-463b-46de-ab95-d5a6d19b9e12",
+      "Name": "P_設計審査日"
+    },
+    {
+      "ID": "52262b4c-0039-4472-9f13-ea5afda33db6",
+      "Name": "P_施工審査日"
+    },
+    {
+      "ID": "414f45bf-64ee-4a3d-9ccd-246e2e8f345b",
+      "Name": "P_解析確定日"
+    }
+  ],
+  "Commands": [
+    {
+      "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+      "ParameterName": "保証開始日文字列",
+      "ParameterValue": {
+        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+        "SerializeProperty": "=TEXT(P_保証開始日,\"yyyy/mm/dd\")"
+      },
+      "ID": "d5a33202a6c44c048255c5c9a1b7655e"
+    },
+    {
+      "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+      "ParameterName": "設計審査日文字列",
+      "ParameterValue": {
+        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+        "SerializeProperty": "=IF(P_設計審査日<>\"\",TEXT(P_設計審査日,\"yyyy/mm/dd\"),\"\")"
+      },
+      "ID": "2ba068a4c240408bb83effb3edb349bd"
+    },
+    {
+      "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+      "ParameterName": "施工審査日文字列",
+      "ParameterValue": {
+        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+        "SerializeProperty": "=IF(P_施工審査日<>\"\",TEXT(P_施工審査日,\"yyyy/mm/dd\"),\"\")"
+      },
+      "ID": "5d6a146b04fa41aab3cf4879a9cb7d5f"
+    },
+    {
+      "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+      "ParameterName": "解析確定日文字列",
+      "ParameterValue": {
+        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+        "SerializeProperty": "=IF(P_解析確定日<>\"\",TEXT(P_解析確定日,\"yyyy/mm/dd\"),\"\")"
+      },
+      "ID": "0242963ec1fb4a7b9cb63d3528bc5511"
+    },
+    {
+      "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+      "ConditionAndCommandPairList": [
+        {
+          "Condition": {
+            "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+            "param": {
+              "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+              "cellLocations": [
+                {
+                  "SerializeProperty": "=P_設計審査フラグ"
+                }
+              ]
+            },
+            "value": "1"
+          },
+          "CommandList": [
+            {
+              "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+              "ConditionAndCommandPairList": [
+                {
+                  "Condition": {
+                    "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+                    "SubConditions": [
+                      {
+                        "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                        "param": {
+                          "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                          "cellLocations": [
+                            {
+                              "SerializeProperty": "=P_設計審査日"
+                            }
+                          ]
+                        },
+                        "value": "%Null%",
+                        "compareType": 1
+                      },
+                      {
+                        "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                        "param": {
+                          "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                          "cellLocations": [
+                            {
+                              "SerializeProperty": "=保証開始日文字列"
+                            }
+                          ]
+                        },
+                        "value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "=設計審査日文字列"
+                        },
+                        "compareType": 4
+                      }
+                    ]
+                  },
+                  "CommandList": [
+                    {
+                      "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                      "MessageFormula": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=\"設計審査日：\"&設計審査日文字列&CHAR(10)&\"保証開始日は、設計審査日より前の日付を指定することはできません\""
+                      }
+                    },
+                    {
+                      "$type": "SetFocusCommand.SetFocusCommand, SetFocusCommand",
+                      "TargetCell": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=P_保証開始日"
+                      }
+                    },
+                    {
+                      "$type": "Forguncy.Model.RunJavaScriptCommand, ServerDesignerCommon",
+                      "JavaScript": "return false;",
+                      "ID": "0a63deeeee574e30bd03f1165c039967"
+                    }
+                  ],
+                  "ID": "d88af8ed-1555-4858-8d86-7e36ec74c8cd"
+                },
+                {
+                  "Condition": {
+                    "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+                    "SubConditions": [
+                      {
+                        "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                        "param": {
+                          "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                          "cellLocations": [
+                            {
+                              "SerializeProperty": "=P_施工審査日"
+                            }
+                          ]
+                        },
+                        "value": "%Null%",
+                        "compareType": 1
+                      },
+                      {
+                        "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                        "param": {
+                          "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                          "cellLocations": [
+                            {
+                              "SerializeProperty": "=保証開始日文字列"
+                            }
+                          ]
+                        },
+                        "value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "=施工審査日文字列"
+                        },
+                        "compareType": 4
+                      }
+                    ]
+                  },
+                  "CommandList": [
+                    {
+                      "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                      "MessageFormula": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=\"施工審査日：\"&施工審査日文字列&CHAR(10)&\"保証開始日は、施工審査日より前の日付を指定することはできません\""
+                      }
+                    },
+                    {
+                      "$type": "SetFocusCommand.SetFocusCommand, SetFocusCommand",
+                      "TargetCell": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=P_保証開始日"
+                      }
+                    },
+                    {
+                      "$type": "Forguncy.Model.RunJavaScriptCommand, ServerDesignerCommon",
+                      "JavaScript": "return false;",
+                      "ID": "db351ba45c444063b78bc60bfd40f095"
+                    }
+                  ],
+                  "ID": "915baa82-9f8c-4eec-a3b4-f33e5b790547"
+                }
+              ]
+            }
+          ],
+          "ID": "8f169ea6-8b5e-4d47-8c30-900feed665db"
+        },
+        {
+          "CommandList": [
+            {
+              "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+              "ConditionAndCommandPairList": [
+                {
+                  "Condition": {
+                    "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+                    "SubConditions": [
+                      {
+                        "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                        "param": {
+                          "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                          "cellLocations": [
+                            {
+                              "SerializeProperty": "=P_解析確定日"
+                            }
+                          ]
+                        },
+                        "value": "%Null%",
+                        "compareType": 1
+                      },
+                      {
+                        "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                        "param": {
+                          "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                          "cellLocations": [
+                            {
+                              "SerializeProperty": "=保証開始日文字列"
+                            }
+                          ]
+                        },
+                        "value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "=解析確定日文字列"
+                        },
+                        "compareType": 4
+                      }
+                    ]
+                  },
+                  "CommandList": [
+                    {
+                      "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                      "MessageFormula": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=\"解析確定日：\"&解析確定日文字列&CHAR(10)&\"保証開始日は、解析確定日より前の日付を指定することはできません\""
+                      }
+                    },
+                    {
+                      "$type": "SetFocusCommand.SetFocusCommand, SetFocusCommand",
+                      "TargetCell": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=P_保証開始日"
+                      }
+                    },
+                    {
+                      "$type": "Forguncy.Model.RunJavaScriptCommand, ServerDesignerCommon",
+                      "JavaScript": "return false;",
+                      "ID": "1a9b9875451742749d2f9f44f0558704"
+                    }
+                  ],
+                  "ID": "1f9e7d75-b9fa-4419-b844-954c10ed8046"
+                }
+              ]
+            }
+          ],
+          "ID": "99655cff-a063-4c97-832b-b3b41c14e9a7"
+        }
+      ]
+    }
+  ]
+}

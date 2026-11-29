@@ -26,6 +26,10 @@
           "DataValidationInfo": {}
         },
         {
+          "Name": "P_送付予定日未定フラグ",
+          "DataValidationInfo": {}
+        },
+        {
           "Name": "P_コメント",
           "DataValidationInfo": {}
         },
@@ -85,7 +89,7 @@
             "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
             "SerializeProperty": "=LEN(P_送付予定資料)-LEN(SUBSTITUTE(P_送付予定資料,\",\",\"\"))+1"
           },
-          "ID": "c9e9ef1a2d4c4bec8e1c021b0b3dd7d2"
+          "ID": "5e62a05a7f314b84907933da152e2b69"
         },
         {
           "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
@@ -98,17 +102,12 @@
         },
         {
           "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
-          "ParameterName": "送付待ち資料名",
-          "ID": "877e82bda760467dbe43e67987a6422f"
-        },
-        {
-          "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
           "ParameterName": "申込情報",
           "TableValue": {
             "TableName": "t_object_order",
             "BindingInfos": [
               {
-                "GUID": "468bdde4-23d0-47a1-a24d-5ff624d76262",
+                "GUID": "702ed8ea-30a7-442f-b941-ed820ee66a40",
                 "BindingInfo": {
                   "TableName": "t_object_order",
                   "ColumnName": "object_order_id",
@@ -132,7 +131,199 @@
             },
             "NullFormulaValueQueryPolicy": 0
           },
-          "ID": "9c8f011c2fb14aa89a3338012fe8bb36"
+          "ID": "d13a8ed3f37a474f859ff7802fba98d2"
+        },
+        {
+          "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+          "ParameterName": "V_リマインド予定日",
+          "ID": "014b79bbcc5f475e9522b879dea95da8"
+        },
+        {
+          "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+          "ConditionAndCommandPairList": [
+            {
+              "Condition": {
+                "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                "param": {
+                  "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                  "ParamObject": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=P_送付期限日"
+                  }
+                },
+                "value": "%Null%",
+                "compareType": 1
+              },
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+                  "ServerCommandName": "営業日取得",
+                  "Parameters": [
+                    {
+                      "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                      "ParamName": "P_指定日",
+                      "Value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=P_送付期限日"
+                      }
+                    },
+                    {
+                      "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                      "ParamName": "P_日数",
+                      "Value": "-1"
+                    }
+                  ],
+                  "ResultErrorCodeTo": {
+                    "SerializeProperty": "リターンコード"
+                  },
+                  "ResultMessageTo": {
+                    "SerializeProperty": "リターンメッセージ"
+                  },
+                  "ReturnPropertiesTo": [
+                    {
+                      "ResultPropertyName": "R_営業日",
+                      "ResultTo": {
+                        "SerializeProperty": "V_リマインド予定日"
+                      },
+                      "Remark": "営業日計算後の日付が返却される"
+                    }
+                  ],
+                  "RefreshAfterFinish": true,
+                  "CheckDataValidation": true
+                },
+                {
+                  "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+                  "ConditionAndCommandPairList": [
+                    {
+                      "Condition": {
+                        "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                        "param": {
+                          "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                          "ParamObject": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=リターンコード"
+                          }
+                        },
+                        "value": "0",
+                        "compareType": 1
+                      },
+                      "CommandList": [
+                        {
+                          "$type": "Forguncy.Model.ReturnCommand, ServerDesignerCommon",
+                          "ErrorCode": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=リターンコード"
+                          },
+                          "Message": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=リターンメッセージ"
+                          },
+                          "CustomReturns": [
+                            {
+                              "ReturnPropertyName": "R_最終資料待ちID"
+                            }
+                          ]
+                        }
+                      ],
+                      "ID": "250d3605-9a20-4e36-936e-5aae11c2024c"
+                    }
+                  ]
+                }
+              ],
+              "ID": "c3314ff4-165f-47d3-832c-45cc94497697"
+            },
+            {
+              "Condition": {
+                "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                "param": {
+                  "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                  "ParamObject": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=P_送付予定日"
+                  }
+                },
+                "value": "%Null%",
+                "compareType": 1
+              },
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+                  "ServerCommandName": "営業日取得",
+                  "Parameters": [
+                    {
+                      "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                      "ParamName": "P_指定日",
+                      "Value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=P_送付予定日"
+                      }
+                    },
+                    {
+                      "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                      "ParamName": "P_日数",
+                      "Value": "-1"
+                    }
+                  ],
+                  "ResultErrorCodeTo": {
+                    "SerializeProperty": "リターンコード"
+                  },
+                  "ResultMessageTo": {
+                    "SerializeProperty": "リターンメッセージ"
+                  },
+                  "ReturnPropertiesTo": [
+                    {
+                      "ResultPropertyName": "R_営業日",
+                      "ResultTo": {
+                        "SerializeProperty": "V_リマインド予定日"
+                      },
+                      "Remark": "営業日計算後の日付が返却される"
+                    }
+                  ],
+                  "RefreshAfterFinish": true,
+                  "CheckDataValidation": true
+                },
+                {
+                  "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+                  "ConditionAndCommandPairList": [
+                    {
+                      "Condition": {
+                        "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                        "param": {
+                          "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                          "ParamObject": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=リターンコード"
+                          }
+                        },
+                        "value": "0",
+                        "compareType": 1
+                      },
+                      "CommandList": [
+                        {
+                          "$type": "Forguncy.Model.ReturnCommand, ServerDesignerCommon",
+                          "ErrorCode": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=リターンコード"
+                          },
+                          "Message": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=リターンメッセージ"
+                          },
+                          "CustomReturns": [
+                            {
+                              "ReturnPropertyName": "R_最終資料待ちID"
+                            }
+                          ]
+                        }
+                      ],
+                      "ID": "e7d94c32-02d5-4d0b-9479-d4dd1d6e3ca1"
+                    }
+                  ]
+                }
+              ],
+              "ID": "df6ca3f4-6653-41a7-aa30-8195c25e8347"
+            }
+          ]
         },
         {
           "$type": "Forguncy.Model.LoopCommand, ServerDesignerCommon",
@@ -178,10 +369,10 @@
                         "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
                         "SerializeProperty": "=検索文字列"
                       },
-                      "ID": "ed51202763ae4b108dc94934cffee5a8"
+                      "ID": "9926fb53988a4ca790b489c2ee90e50b"
                     }
                   ],
-                  "ID": "a3222f2c-d6c2-4b44-9df7-212350900ddc"
+                  "ID": "d6f0b50d-d619-4056-a10c-778f0206f6c1"
                 },
                 {
                   "CommandList": [
@@ -192,7 +383,7 @@
                         "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
                         "SerializeProperty": "=LEFT(検索文字列,カンマ文字位置-1)"
                       },
-                      "ID": "4f08af3df30b4d1a9cd2b1eb5ad79a95"
+                      "ID": "b3de53a4c88944399f6b89c662ee84c0"
                     },
                     {
                       "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
@@ -201,57 +392,12 @@
                         "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
                         "SerializeProperty": "=MID(検索文字列,カンマ文字位置+1,1000)"
                       },
-                      "ID": "4e1fd337bfd94884915ae5c33700a000"
+                      "ID": "a50c0a8d212248848942f240bda8b3c5"
                     }
                   ],
-                  "ID": "23282bd6-5c19-499b-989c-db808a336451"
+                  "ID": "29454549-813e-44b5-8e7f-051abeb98111"
                 }
               ]
-            },
-            {
-              "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
-              "ConditionAndCommandPairList": [
-                {
-                  "Condition": {
-                    "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
-                    "param": {
-                      "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
-                      "ParamObject": {
-                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                        "SerializeProperty": "=送付待ち資料名"
-                      }
-                    },
-                    "value": "%Null%"
-                  },
-                  "CommandList": [
-                    {
-                      "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
-                      "ParameterName": "送付待ち資料名",
-                      "ParameterValue": {
-                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                        "SerializeProperty": "=\"・\"&資料名"
-                      },
-                      "ID": "48d46d01000a41b1805a235016edd0b7"
-                    }
-                  ],
-                  "ID": "b5672952-893c-4912-839a-b343fbf5255e"
-                },
-                {
-                  "CommandList": [
-                    {
-                      "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
-                      "ParameterName": "送付待ち資料名",
-                      "ParameterValue": {
-                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                        "SerializeProperty": "=送付待ち資料名&CHAR(10)&\"・\"&資料名"
-                      },
-                      "ID": "e85b59783e4f45a99c46598713526053"
-                    }
-                  ],
-                  "ID": "0c0a1d98-af9e-42a0-a251-04663c19b9f6"
-                }
-              ],
-              "Comments": "改行「・」付きで文字列生成"
             },
             {
               "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
@@ -272,7 +418,7 @@
                   }
                 }
               },
-              "ID": "1bbd5289b53b426b8edb86865975e1ae"
+              "ID": "44d9f08a15504ab39ef54db22a0858f5"
             },
             {
               "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
@@ -326,7 +472,7 @@
                       "Comments": "資料マスタのファイル属性IDをセット"
                     }
                   ],
-                  "ID": "f75ac0b1-09af-47fb-ba51-342e81d9b5b2"
+                  "ID": "288e5836-797a-4a17-89a0-db1e81c34460"
                 },
                 {
                   "CommandList": [
@@ -363,7 +509,7 @@
                       "Comments": "その他資料をセット"
                     }
                   ],
-                  "ID": "0831cf09-9ce9-4973-a107-2515d2ddf625"
+                  "ID": "a97798dc-2400-4b26-ba5a-124236c53a59"
                 }
               ]
             },
@@ -388,7 +534,7 @@
                       "BindingInfo": {
                         "TableName": "t_object_wait_documents",
                         "ColumnName": "object_order_id",
-                        "GUID": "d265b14e-b1f2-44ac-9c10-2136dbd0fe10"
+                        "GUID": "951d6208-4a6a-4bd9-8b23-51a4d7207326"
                       },
                       "Value": {
                         "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -399,7 +545,7 @@
                       "BindingInfo": {
                         "TableName": "t_object_wait_documents",
                         "ColumnName": "target_customer_id",
-                        "GUID": "f733b09f-31a3-48f8-b65c-1ab6b8988135"
+                        "GUID": "9ba53d0f-9522-4cde-87c7-b3cf129c357c"
                       },
                       "Value": {
                         "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -410,7 +556,7 @@
                       "BindingInfo": {
                         "TableName": "t_object_wait_documents",
                         "ColumnName": "file_attribute_id",
-                        "GUID": "05e043fb-9d9a-43f9-815e-5f2b1d8ad259"
+                        "GUID": "f3613538-a7a2-4915-b9b7-8db85e89d4be"
                       },
                       "Value": {
                         "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -421,7 +567,7 @@
                       "BindingInfo": {
                         "TableName": "t_object_wait_documents",
                         "ColumnName": "document_name",
-                        "GUID": "7d378f3a-641c-4043-8eab-0995c7714164"
+                        "GUID": "262a143b-b03c-4c3b-8c3f-5bd550f2b7f8"
                       },
                       "Value": {
                         "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -431,19 +577,8 @@
                     {
                       "BindingInfo": {
                         "TableName": "t_object_wait_documents",
-                        "ColumnName": "sorce_document_list_name",
-                        "GUID": "b898a8a9-b2cf-4b91-a80a-00356847413f"
-                      },
-                      "Value": {
-                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                        "SerializeProperty": "=送付待ち資料名"
-                      }
-                    },
-                    {
-                      "BindingInfo": {
-                        "TableName": "t_object_wait_documents",
                         "ColumnName": "post_type_id",
-                        "GUID": "0fbe5f8e-7149-4cf3-a955-33c730a9b30a"
+                        "GUID": "615ae256-9230-4325-a1a2-90a86ef6eade"
                       },
                       "Value": {
                         "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -454,7 +589,7 @@
                       "BindingInfo": {
                         "TableName": "t_object_wait_documents",
                         "ColumnName": "scheduled_sending_date",
-                        "GUID": "7e9ac307-ac08-4e72-b687-f048d5ad7208"
+                        "GUID": "156f27e0-eb66-4e2d-9fbd-0b571592590c"
                       },
                       "Value": {
                         "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -465,7 +600,7 @@
                       "BindingInfo": {
                         "TableName": "t_object_wait_documents",
                         "ColumnName": "send_limite_date",
-                        "GUID": "f05196d1-1fcb-4cc7-a3ac-3bb643fca668"
+                        "GUID": "53eca2f6-4124-45bb-bd05-024fb97f0ee2"
                       },
                       "Value": {
                         "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -475,8 +610,30 @@
                     {
                       "BindingInfo": {
                         "TableName": "t_object_wait_documents",
+                        "ColumnName": "send_date_undecided_flg",
+                        "GUID": "10406341-202e-4091-a417-674a07ad22b7"
+                      },
+                      "Value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=P_送付予定日未定フラグ"
+                      }
+                    },
+                    {
+                      "BindingInfo": {
+                        "TableName": "t_object_wait_documents",
+                        "ColumnName": "remind_schedule_date",
+                        "GUID": "4a2d4041-6d0c-470f-8224-c5c56a3e27d2"
+                      },
+                      "Value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=V_リマインド予定日"
+                      }
+                    },
+                    {
+                      "BindingInfo": {
+                        "TableName": "t_object_wait_documents",
                         "ColumnName": "wait_comment",
-                        "GUID": "10f0479c-ea9c-45a6-8eec-08f1433802bf"
+                        "GUID": "9f56af61-f366-45d5-9686-6023d8bcef16"
                       },
                       "Value": {
                         "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -487,7 +644,7 @@
                       "BindingInfo": {
                         "TableName": "t_object_wait_documents",
                         "ColumnName": "first_entry_label",
-                        "GUID": "059146e3-9c52-4b54-b169-a35480448a4d"
+                        "GUID": "074f84d2-cd65-4395-b98b-1229166bc7e1"
                       },
                       "Value": {
                         "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -557,7 +714,7 @@
                   ]
                 }
               ],
-              "ID": "dde1ed8f-5ec7-4326-ab72-c58b116f537c"
+              "ID": "f90c90bc-e312-4f93-96c0-13d317a1470d"
             }
           ]
         },

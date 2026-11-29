@@ -1,0 +1,283 @@
+{
+  "Name": "資料待ちリマインド定時配信",
+  "Enabled": true,
+  "Triggers": [
+    {
+      "$type": "Forguncy.SaveLoad.DailyScheduleTriggerSaveData, ServerDesignerCommon",
+      "StartDateTime": 46337.42013888889,
+      "ScheduleRunInDebugServer": false
+    }
+  ],
+  "Commands": [
+    {
+      "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+      "ServerCommandName": "営業日判定",
+      "Parameters": [
+        {
+          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+          "ParamName": "P_指定日",
+          "Value": {
+            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+            "SerializeProperty": "=TODAY()"
+          }
+        }
+      ],
+      "ResultErrorCodeTo": {
+        "SerializeProperty": "リターンコード"
+      },
+      "ResultMessageTo": {
+        "SerializeProperty": "リターンメッセージ"
+      },
+      "ReturnPropertiesTo": [
+        {
+          "ResultPropertyName": "R_営業日判定フラグ",
+          "ResultTo": {
+            "SerializeProperty": "R_営業日判定フラグ"
+          },
+          "Remark": "0:非営業日　1:営業日"
+        }
+      ],
+      "RefreshAfterFinish": true,
+      "CheckDataValidation": true
+    },
+    {
+      "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+      "ConditionAndCommandPairList": [
+        {
+          "Condition": {
+            "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+            "param": {
+              "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+              "ParamObject": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=R_営業日判定フラグ"
+              }
+            },
+            "value": "1"
+          },
+          "CommandList": [
+            {
+              "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+              "ParameterName": "自動処理タスク",
+              "TableValue": {
+                "TableName": "m_autojob_task",
+                "TableValueType": 1,
+                "BindingInfos": [
+                  {
+                    "GUID": "87dbff75-bca0-46b3-bfb8-de94da57e735",
+                    "BindingInfo": {
+                      "TableName": "m_autojob_task",
+                      "ColumnName": "task_id",
+                      "GUID": "6200d954-d181-4d09-a05d-fd85c83f6786"
+                    },
+                    "ColumnName": "タスクID"
+                  }
+                ],
+                "SqlCondition": {
+                  "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                  "ColumnBindingInfo": {
+                    "TableName": "m_autojob_task",
+                    "ColumnName": "wait_document_remind_flg",
+                    "GUID": "b1c70968-da54-4193-be03-7e3bd0f9e3bd"
+                  },
+                  "Value": "1"
+                },
+                "NullFormulaValueQueryPolicy": 0
+              },
+              "ID": "b1818b9242734852af4526e1714f92b2"
+            },
+            {
+              "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+              "ParameterName": "資料待ちサマリ",
+              "TableValue": {
+                "TableName": "t_object_wait_documents",
+                "BindingInfos": [
+                  {
+                    "GUID": "f12c789a-33da-480e-b1c8-6426dc5d48c9",
+                    "BindingInfo": {
+                      "TableName": "t_object_wait_documents",
+                      "ColumnName": "remind_schedule_date",
+                      "GUID": "b0921714-196b-4026-aa9e-8f9f5668f8c8"
+                    },
+                    "ColumnName": "リマインド予定日"
+                  },
+                  {
+                    "GUID": "b627398e-c5c9-4624-a18d-60ad37aec4f9",
+                    "BindingInfo": {
+                      "TableName": "t_object_wait_documents",
+                      "ColumnName": "post_type_id",
+                      "GUID": "b58ede10-2db4-4470-9013-653601a3ce9f"
+                    },
+                    "ColumnName": "宛先区分"
+                  },
+                  {
+                    "GUID": "eda8567f-2b89-4d58-b120-f5f98a08366c",
+                    "BindingInfo": {
+                      "TableName": "t_object_wait_documents",
+                      "ColumnName": "target_customer_id",
+                      "GUID": "8fedf3da-69ca-4d0e-a382-e3f32534cbd3"
+                    },
+                    "ColumnName": "対象顧客ID"
+                  },
+                  {
+                    "GUID": "b3f171f3-89ff-45f7-8703-7e40806b554b",
+                    "BindingInfo": {
+                      "TableName": "t_object_wait_documents",
+                      "ColumnName": "object_order_id",
+                      "GUID": "95fba6ce-2729-476e-bbaa-df77c00a7f9b",
+                      "RelationBinding": {
+                        "RelatedTable": "t_object_order",
+                        "RelatedColumn": "object_order_id",
+                        "DisplayColumn": "最小申込ID"
+                      }
+                    },
+                    "ColumnName": "最小申込ID"
+                  },
+                  {
+                    "GUID": "5376354e-99ae-4f06-8ca2-67a2acb01072",
+                    "BindingInfo": {
+                      "TableName": "t_object_wait_documents",
+                      "ColumnName": "object_order_id",
+                      "GUID": "662bb589-681c-402e-aad5-d1ae402cd66a",
+                      "RelationBinding": {
+                        "RelatedTable": "t_object_order",
+                        "RelatedColumn": "object_order_id",
+                        "DisplayColumn": "申込IDs"
+                      }
+                    },
+                    "ColumnName": "申込IDs"
+                  },
+                  {
+                    "GUID": "a1c3007f-6b55-4804-a312-ed55a2707a0b",
+                    "BindingInfo": {
+                      "TableName": "t_object_wait_documents",
+                      "ColumnName": "object_order_id",
+                      "GUID": "37681c41-0670-428a-af45-5005a03d9c0d",
+                      "RelationBinding": {
+                        "RelatedTable": "t_object_order",
+                        "RelatedColumn": "object_order_id",
+                        "DisplayColumn": "object_id",
+                        "NextRelationBinding": {
+                          "RelatedTable": "t_object",
+                          "RelatedColumn": "object_id",
+                          "DisplayColumn": "parent_object_id"
+                        }
+                      }
+                    },
+                    "ColumnName": "親物件ID"
+                  }
+                ],
+                "SqlCondition": {
+                  "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+                  "SubConditions": [
+                    {
+                      "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                      "CompareType": 5,
+                      "ColumnBindingInfo": {
+                        "TableName": "t_object_wait_documents",
+                        "ColumnName": "remind_schedule_date",
+                        "GUID": "212acc1a-4d65-4868-a4bb-f5bb83b3faeb"
+                      },
+                      "Value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=TODAY()"
+                      }
+                    },
+                    {
+                      "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                      "ColumnBindingInfo": {
+                        "TableName": "t_object_wait_documents",
+                        "ColumnName": "receipt_flg",
+                        "GUID": "0e90c19a-6c5e-4540-b647-470ea5509c00"
+                      },
+                      "Value": "0"
+                    }
+                  ]
+                },
+                "OrderBySqlCondition": {
+                  "OrderByColumns": [
+                    {
+                      "ColumnBindingInfo": {
+                        "TableName": "t_object_wait_documents",
+                        "ColumnName": "target_customer_id",
+                        "GUID": "d85cea07-7b1b-4d09-b414-a635cc90237b"
+                      },
+                      "Order": 0
+                    }
+                  ]
+                }
+              },
+              "ID": "1f24490823234a92b1bcd4e8879d8ab5"
+            },
+            {
+              "$type": "Forguncy.Model.LoopCommand, ServerDesignerCommon",
+              "LoopInfo": {
+                "$type": "Forguncy.Model.CountLoopInfo, ServerDesignerCommon",
+                "LoopCount": {
+                  "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                  "SerializeProperty": "=資料待ちサマリ"
+                },
+                "LoopItemParamName": "Item"
+              },
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.UpdateDataTableCommand, ServerDesignerCommon",
+                  "TableName": "t_autojob_task",
+                  "UpdateType": "add",
+                  "ShowConfirm": false,
+                  "UpdateBindingValues": [
+                    {
+                      "BindingInfo": {
+                        "TableName": "t_autojob_task",
+                        "ColumnName": "task_id",
+                        "GUID": "cd50408f-9105-434b-b8e9-cea975a4924a"
+                      },
+                      "Value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=自動処理タスク.タスクID"
+                      }
+                    },
+                    {
+                      "BindingInfo": {
+                        "TableName": "t_autojob_task",
+                        "ColumnName": "parent_object_order_id",
+                        "GUID": "3971529b-a46b-4af4-996e-86e9ec3661f0"
+                      },
+                      "Value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=Item.最小申込ID"
+                      }
+                    },
+                    {
+                      "BindingInfo": {
+                        "TableName": "t_autojob_task",
+                        "ColumnName": "object_order_ids",
+                        "GUID": "62938419-a69e-4ea3-aae6-841b4247b110"
+                      },
+                      "Value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=Item.申込IDs"
+                      }
+                    },
+                    {
+                      "BindingInfo": {
+                        "TableName": "t_autojob_task",
+                        "ColumnName": "autojob_entry_datetime",
+                        "GUID": "0c08a8f9-6c35-4253-af22-16d154b30b82"
+                      },
+                      "Value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=NOW()"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "ID": "35c99e27-be64-49bb-b7cc-6d3a9d9761e8"
+        }
+      ]
+    }
+  ]
+}

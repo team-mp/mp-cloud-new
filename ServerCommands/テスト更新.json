@@ -13,32 +13,116 @@
   "Commands": [
     {
       "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
-      "ParameterName": "申込情報",
+      "ParameterName": "解析保留",
       "TableValue": {
-        "TableName": "t_object_order",
+        "TableName": "t_object_analysis",
         "BindingInfos": [
           {
-            "GUID": "cf9aa11f-f238-4f52-832f-9debcfae7d3d",
+            "GUID": "d04192a4-83cb-4be9-abfd-4cd221c32451",
             "BindingInfo": {
-              "TableName": "t_object_order",
+              "TableName": "t_object_analysis",
+              "ColumnName": "analysis_id",
+              "GUID": "8bcc449e-d7f4-4b0a-93ea-db9aa553b480"
+            },
+            "ColumnName": "解析ID"
+          },
+          {
+            "GUID": "9c27a40c-dd79-4c3e-a06a-95228664af04",
+            "BindingInfo": {
+              "TableName": "t_object_analysis",
               "ColumnName": "object_order_id",
-              "GUID": "adf1467d-40ce-4d37-8f01-8246ebd1d10c"
+              "GUID": "77ad103e-4fad-48d6-a364-3ad1d4be9e2a"
             },
             "ColumnName": "申込ID"
+          },
+          {
+            "GUID": "17dbf785-919c-4a65-b589-799a7d5b3f36",
+            "BindingInfo": {
+              "TableName": "t_object_analysis",
+              "ColumnName": "object_order_id",
+              "GUID": "7b722625-dc8c-47e1-b9f8-b419bb3c0459",
+              "RelationBinding": {
+                "RelatedTable": "t_object_order",
+                "RelatedColumn": "object_order_id",
+                "DisplayColumn": "order_date"
+              }
+            },
+            "ColumnName": "申込日"
           }
         ],
         "SqlCondition": {
-          "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
-          "CompareType": 3,
-          "ColumnBindingInfo": {
-            "TableName": "t_object_order",
-            "ColumnName": "object_order_id",
-            "GUID": "21c8ef53-d2ff-4559-9e34-b27869702130"
-          },
-          "Value": "219500"
+          "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+          "SubConditions": [
+            {
+              "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+              "ColumnBindingInfo": {
+                "TableName": "t_object_analysis",
+                "ColumnName": "analysis_status_id",
+                "GUID": "06f0b771-e8bd-479a-841c-4a24b857567a",
+                "RelationBinding": {
+                  "RelatedTable": "m_analysis_status",
+                  "RelatedColumn": "analysis_status_id",
+                  "DisplayColumn": "analysis_pending_flg"
+                }
+              },
+              "Value": "1"
+            },
+            {
+              "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+              "ColumnBindingInfo": {
+                "TableName": "t_object_analysis",
+                "ColumnName": "analysis_ext_id",
+                "GUID": "14980fb7-d10a-43cf-ae8e-81904fb33741",
+                "RelationBinding": {
+                  "RelatedTable": "t_object_analysis_ext",
+                  "RelatedColumn": "analysis_ext_id",
+                  "DisplayColumn": "original_analysis_planned_date"
+                }
+              },
+              "Value": "%Null%"
+            },
+            {
+              "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+              "ColumnBindingInfo": {
+                "TableName": "t_object_analysis",
+                "ColumnName": "object_order_id",
+                "GUID": "710f193c-a5e8-473c-bbc2-7caa63d207bb",
+                "RelationBinding": {
+                  "RelatedTable": "t_object_order",
+                  "RelatedColumn": "object_order_id",
+                  "DisplayColumn": "order_type_id",
+                  "NextRelationBinding": {
+                    "RelatedTable": "m_order_type",
+                    "RelatedColumn": "order_type_id",
+                    "DisplayColumn": "groud_survey_flg"
+                  }
+                }
+              },
+              "Value": "0"
+            },
+            {
+              "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+              "ColumnBindingInfo": {
+                "TableName": "t_object_analysis",
+                "ColumnName": "object_order_id",
+                "GUID": "f5690c71-7ad5-4749-9d40-20347b70926b",
+                "RelationBinding": {
+                  "RelatedTable": "t_object_order",
+                  "RelatedColumn": "object_order_id",
+                  "DisplayColumn": "order_type_id",
+                  "NextRelationBinding": {
+                    "RelatedTable": "m_order_type",
+                    "RelatedColumn": "order_type_id",
+                    "DisplayColumn": "analyze_flg"
+                  }
+                }
+              },
+              "Value": "1"
+            }
+          ]
         }
       },
-      "ID": "90a9c66e482e4c79a99e1490b921dcef"
+      "ID": "e4e5cb04011e42a7bd15d7b09413ac09"
     },
     {
       "$type": "Forguncy.Model.LoopCommand, ServerDesignerCommon",
@@ -46,15 +130,23 @@
         "$type": "Forguncy.Model.CountLoopInfo, ServerDesignerCommon",
         "LoopCount": {
           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-          "SerializeProperty": "=申込情報"
+          "SerializeProperty": "=解析保留"
         },
         "LoopItemParamName": "Item"
       },
       "CommandList": [
         {
           "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
-          "ServerCommandName": "最新申込ステータス更新処理",
+          "ServerCommandName": "解析予定日取得",
           "Parameters": [
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_依頼日",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item.申込日"
+              }
+            },
             {
               "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
               "ParamName": "P_申込ID",
@@ -62,18 +154,74 @@
                 "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
                 "SerializeProperty": "=Item.申込ID"
               }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_解析ID",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item.解析ID"
+              }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_新規解析フラグ",
+              "Value": "1"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_調査後解析フラグ"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_再解析フラグ"
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_保留後解析フラグ"
             }
           ],
           "ReturnPropertiesTo": [
             {
-              "ResultPropertyName": "R_申込ステータス更新フラグ"
-            },
-            {
-              "ResultPropertyName": "R_更新済み申込ステータスID"
+              "ResultPropertyName": "R_解析予定日",
+              "ResultTo": {
+                "SerializeProperty": "V_解析予定日"
+              }
             }
           ],
           "RefreshAfterFinish": true,
           "CheckDataValidation": true
+        },
+        {
+          "$type": "Forguncy.Model.UpdateDataTableCommand, ServerDesignerCommon",
+          "TableName": "t_object_analysis_ext",
+          "ShowConfirm": false,
+          "RowsToUpdate": 1,
+          "RowsToUpdateCondition": {
+            "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+            "ColumnBindingInfo": {
+              "TableName": "t_object_analysis_ext",
+              "ColumnName": "analysis_id",
+              "GUID": "ee9427a3-d365-4349-a9d8-2b346350f517"
+            },
+            "Value": {
+              "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+              "SerializeProperty": "=Item.解析ID"
+            }
+          },
+          "UpdateBindingValues": [
+            {
+              "BindingInfo": {
+                "TableName": "t_object_analysis_ext",
+                "ColumnName": "original_analysis_planned_date",
+                "GUID": "28675d25-4031-41fb-861a-8edd3ed99811"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=V_解析予定日"
+              }
+            }
+          ]
         }
       ]
     }

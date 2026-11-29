@@ -1,0 +1,284 @@
+{
+  "Name": "改良工事進捗確認リスト生成処理",
+  "Enabled": true,
+  "Triggers": [
+    {
+      "$type": "Forguncy.SaveLoad.InvokeTriggerSaveData, ServerDesignerCommon",
+      "Parameters": [
+        {
+          "Name": "P_対象事業者ID",
+          "DataValidationInfo": {}
+        },
+        {
+          "Name": "P_対象事業者名",
+          "DataValidationInfo": {}
+        },
+        {
+          "Name": "P_検索ワード1",
+          "DataValidationInfo": {}
+        },
+        {
+          "Name": "P_検索ワード2",
+          "DataValidationInfo": {}
+        },
+        {
+          "Name": "P_ダウンロードフラグ",
+          "DataValidationInfo": {}
+        }
+      ]
+    }
+  ],
+  "Commands": [
+    {
+      "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+      "ParameterName": "エクスポートファイル名",
+      "ParameterValue": {
+        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+        "SerializeProperty": "=\"【改良工事進捗状況のご確認】\"&P_対象事業者名&\"様_\"&TEXT(TODAY(),\"yyyymmdd\")"
+      },
+      "ID": "89d8f83aa1ea48f6ba2e677fa66b1906"
+    },
+    {
+      "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+      "ServerCommandName": "ファイル名文字列変換",
+      "Parameters": [
+        {
+          "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+          "ParamName": "P_変換元文字列",
+          "Value": {
+            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+            "SerializeProperty": "=エクスポートファイル名"
+          }
+        }
+      ],
+      "ReturnPropertiesTo": [
+        {
+          "ResultPropertyName": "R_変換後文字列",
+          "ResultTo": {
+            "SerializeProperty": "エクスポートファイル名"
+          }
+        }
+      ],
+      "RefreshAfterFinish": true,
+      "CheckDataValidation": true
+    },
+    {
+      "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+      "ConditionAndCommandPairList": [
+        {
+          "Condition": {
+            "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+            "param": {
+              "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+              "ParamObject": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=P_ダウンロードフラグ"
+              }
+            },
+            "value": "1"
+          },
+          "CommandList": [
+            {
+              "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+              "ServerCommandName": "個人フォルダパス取得",
+              "ReturnPropertiesTo": [
+                {
+                  "ResultPropertyName": "R_個人フォルダパス名",
+                  "ResultTo": {
+                    "SerializeProperty": "個人フォルダパス名"
+                  },
+                  "Remark": "サーバーのフォルダパスを返却"
+                },
+                {
+                  "ResultPropertyName": "P_個人フォルダ名",
+                  "Remark": "ユーザーIDを返却"
+                }
+              ],
+              "RefreshAfterFinish": true,
+              "CheckDataValidation": true
+            },
+            {
+              "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+              "ParameterName": "エクスポートファイルフルパス名",
+              "ParameterValue": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=個人フォルダパス名&エクスポートファイル名"
+              },
+              "ID": "17b6a34f1c004c74b04a6d7717a7e7ad"
+            }
+          ],
+          "ID": "383e70e0-8fa4-49ea-adc9-b7140275eb78"
+        },
+        {
+          "CommandList": [
+            {
+              "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+              "ParameterName": "環境設定",
+              "TableValue": {
+                "TableName": "m_environment",
+                "TableValueType": 1,
+                "BindingInfos": [
+                  {
+                    "GUID": "8c85b092-5ea6-4fb5-85ec-08a96cca1703",
+                    "BindingInfo": {
+                      "TableName": "m_environment",
+                      "ColumnName": "app_name",
+                      "GUID": "8c15572e-e779-449a-9bee-19e18811ea6d"
+                    },
+                    "ColumnName": "アプリ名"
+                  },
+                  {
+                    "GUID": "dd31f338-cddc-4a06-a7f1-8bcb0c54fdab",
+                    "BindingInfo": {
+                      "TableName": "m_environment",
+                      "ColumnName": "file_temp_path",
+                      "GUID": "3b26548c-f980-4759-b419-a29da39cc951"
+                    },
+                    "ColumnName": "ファイルTempパス"
+                  }
+                ],
+                "SqlCondition": {
+                  "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                  "ColumnBindingInfo": {
+                    "TableName": "m_environment",
+                    "ColumnName": "environment_id",
+                    "GUID": "6f66130a-2343-4173-86d0-6c73cf02ac14"
+                  },
+                  "Value": "1"
+                }
+              },
+              "ID": "edb69015cc1446e89fed89f408066342"
+            },
+            {
+              "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+              "ParameterName": "保存先Tempパス名",
+              "ParameterValue": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=環境設定.ファイルTempパス&環境設定.アプリ名&\"\\Temp\\\""
+              },
+              "ID": "57a3c156c66342a885f260aeacd0c5ba"
+            },
+            {
+              "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+              "ParameterName": "ファイル接頭乱数",
+              "ParameterValue": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=TEXT(RANDBETWEEN(0,99999999),\"00000000\")&\"-\"&TEXT(RANDBETWEEN(0,9999),\"0000\")&\"-\"&TEXT(RANDBETWEEN(0,9999),\"0000\")&\"-\"&TEXT(RANDBETWEEN(0,9999),\"0000\")&\"-\"&TEXT(RANDBETWEEN(0,999999999999),\"000000000000\")"
+              },
+              "ID": "ad4e5b1e6d2243439902c65e3d0438b2"
+            },
+            {
+              "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+              "ParameterName": "Tempファイル名",
+              "ParameterValue": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=ファイル接頭乱数&\"_\"&エクスポートファイル名"
+              },
+              "ID": "38bbbbd77c11498881a06c0b0def0d9b"
+            },
+            {
+              "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+              "ParameterName": "エクスポートファイルフルパス名",
+              "ParameterValue": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=保存先Tempパス名&Tempファイル名"
+              },
+              "ID": "43c2662037f64f09af85d346ac976a89"
+            }
+          ],
+          "ID": "e32beb0a-842b-494e-8960-cb1081668ed6"
+        }
+      ]
+    },
+    {
+      "$type": "Forguncy.Model.ExportPageToExcelCommand, ServerDesignerCommon",
+      "TargetPageName": "改良工事進捗確認リスト",
+      "ServerExportFileName": {
+        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+        "SerializeProperty": "=エクスポートファイルフルパス名"
+      },
+      "ExportCellValueInfos": [
+        {
+          "CellName": "対象事業者ID",
+          "CellValue": {
+            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+            "SerializeProperty": "=P_対象事業者ID"
+          }
+        },
+        {
+          "CellName": "対象事業者名",
+          "CellValue": {
+            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+            "SerializeProperty": "=P_対象事業者名"
+          }
+        },
+        {
+          "CellName": "検索ワード1",
+          "CellValue": {
+            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+            "SerializeProperty": "=P_検索ワード1"
+          }
+        },
+        {
+          "CellName": "検索ワード2",
+          "CellValue": {
+            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+            "SerializeProperty": "=P_検索ワード2"
+          }
+        }
+      ]
+    },
+    {
+      "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+      "ConditionAndCommandPairList": [
+        {
+          "Condition": {
+            "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+            "param": {
+              "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+              "ParamObject": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=P_ダウンロードフラグ"
+              }
+            },
+            "value": "1"
+          },
+          "CommandList": [
+            {
+              "$type": "OperateFilesCommand.DownloadFileCommand, OperateFilesCommand",
+              "FilePath": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=エクスポートファイルフルパス名&\".xlsx\""
+              }
+            }
+          ],
+          "ID": "a8af37af-b2bd-4a24-a760-36f8f8361fe9"
+        },
+        {
+          "CommandList": [
+            {
+              "$type": "Forguncy.Model.ReturnCommand, ServerDesignerCommon",
+              "CustomReturns": [
+                {
+                  "ReturnPropertyName": "R_Tempファイルパス名",
+                  "Value": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=Tempファイル名&\".xlsx|\""
+                  },
+                  "Remark": "ForguncyのTempフォルダに出力されたファイルパス名"
+                }
+              ]
+            }
+          ],
+          "ID": "bade62a8-4abf-417f-9db2-de44a56c141a"
+        }
+      ]
+    }
+  ],
+  "ReturnProperties": [
+    {
+      "Name": "R_Tempファイルパス名",
+      "Remark": "ForguncyのTempフォルダに出力されたファイルパス名"
+    }
+  ]
+}

@@ -1,94 +1,77 @@
 {
-  "Name": "判定書自動送信処理",
+  "Name": "タスク_調査自動手配処理",
   "Enabled": true,
   "Triggers": [
     {
-      "$type": "Forguncy.SaveLoad.ScheduleTriggerSaveData, ServerDesignerCommon",
-      "Interval": 10.0,
-      "TimeUnit": 1,
-      "StartDateTime": 46154.0,
-      "ScheduleRunInDebugServer": false
+      "$type": "Forguncy.SaveLoad.InvokeTriggerSaveData, ServerDesignerCommon"
     }
   ],
   "Commands": [
     {
       "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
-      "ParameterName": "解析情報",
+      "ParameterName": "調査手配情報",
       "TableValue": {
-        "TableName": "t_object_analysis",
+        "TableName": "t_object_survey_arrange",
         "BindingInfos": [
           {
-            "GUID": "ba87f82c-b728-4d63-aa05-06c8157e2ab6",
+            "GUID": "e80d3be0-66c0-4a76-8ef5-3fbc313b53b4",
             "BindingInfo": {
-              "TableName": "t_object_analysis",
-              "ColumnName": "analysis_id",
-              "GUID": "27e753c4-26bc-4160-af77-b1a566ac87e7"
+              "TableName": "t_object_survey_arrange",
+              "ColumnName": "survey_customer_id",
+              "GUID": "b9dab488-9599-4221-b564-de24986f4e19"
             },
-            "ColumnName": "解析ID"
+            "ColumnName": "調査会社ID"
+          },
+          {
+            "GUID": "5b5500cb-c3ae-479d-a973-6611e41b1037",
+            "BindingInfo": {
+              "TableName": "t_object_survey_arrange",
+              "ColumnName": "survey_id",
+              "GUID": "c5d2f28b-a199-436e-b87f-bff34bc23e81",
+              "RelationBinding": {
+                "RelatedTable": "t_object_survey",
+                "RelatedColumn": "survey_id",
+                "DisplayColumn": "object_order_id",
+                "NextRelationBinding": {
+                  "RelatedTable": "t_object_order",
+                  "RelatedColumn": "object_order_id",
+                  "DisplayColumn": "object_id",
+                  "NextRelationBinding": {
+                    "RelatedTable": "t_object",
+                    "RelatedColumn": "object_id",
+                    "DisplayColumn": "parent_object_id"
+                  }
+                }
+              }
+            },
+            "ColumnName": "親物件ID"
+          },
+          {
+            "GUID": "cdc80c2f-246c-479f-ab62-8e53e3553465",
+            "BindingInfo": {
+              "TableName": "t_object_survey_arrange",
+              "ColumnName": "調査手配IDs",
+              "GUID": "ccf162cf-cefb-4975-92d1-695bfcbcd1e0"
+            },
+            "ColumnName": "調査手配IDs"
           }
         ],
         "SqlCondition": {
-          "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
-          "SubConditions": [
-            {
-              "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
-              "ColumnBindingInfo": {
-                "TableName": "t_object_analysis",
-                "ColumnName": "analysis_status_id",
-                "GUID": "b0d35b2d-57d1-4476-81fc-3c2419b4ef3e",
-                "RelationBinding": {
-                  "RelatedTable": "m_analysis_status",
-                  "RelatedColumn": "analysis_status_id",
-                  "DisplayColumn": "auto_send_wait_flg"
-                }
-              },
-              "Value": "1"
-            },
-            {
-              "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
-              "SubConditions": [
-                {
-                  "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
-                  "ColumnBindingInfo": {
-                    "TableName": "t_object_analysis",
-                    "ColumnName": "analysis_ext_id",
-                    "GUID": "05e3f901-743d-478c-9772-4407f80f9b19",
-                    "RelationBinding": {
-                      "RelatedTable": "t_object_analysis_ext",
-                      "RelatedColumn": "analysis_ext_id",
-                      "DisplayColumn": "autojob_error_id"
-                    }
-                  },
-                  "Value": "%Null%",
-                  "LeftBracket": 1
-                },
-                {
-                  "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
-                  "ColumnBindingInfo": {
-                    "TableName": "t_object_analysis",
-                    "ColumnName": "analysis_ext_id",
-                    "GUID": "cc2a8ed5-8d53-4544-9fdf-5cb28ba240c3",
-                    "RelationBinding": {
-                      "RelatedTable": "t_object_analysis_ext",
-                      "RelatedColumn": "analysis_ext_id",
-                      "DisplayColumn": "autojob_error_id",
-                      "NextRelationBinding": {
-                        "RelatedTable": "t_autojob_error",
-                        "RelatedColumn": "autojob_error_id",
-                        "DisplayColumn": "error_content"
-                      }
-                    }
-                  },
-                  "Value": "データベースの操作に失敗しました。",
-                  "RightBracket": 1
-                }
-              ],
-              "RelationType": 1
+          "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+          "ColumnBindingInfo": {
+            "TableName": "t_object_survey_arrange",
+            "ColumnName": "survey_arrange_status_id",
+            "GUID": "eab1fa48-e51d-4771-89bc-e876a7045ba5",
+            "RelationBinding": {
+              "RelatedTable": "m_survey_arrange_status",
+              "RelatedColumn": "survey_arrange_status_id",
+              "DisplayColumn": "auto_arrange_wait_flg"
             }
-          ]
+          },
+          "Value": "1"
         }
       },
-      "ID": "801e87e20f2d46aaa435f4c8ca7a5a89"
+      "ID": "edfa8e6d54974cf4b48927ef597389e7"
     },
     {
       "$type": "Forguncy.Model.LoopCommand, ServerDesignerCommon",
@@ -96,21 +79,21 @@
         "$type": "Forguncy.Model.CountLoopInfo, ServerDesignerCommon",
         "LoopCount": {
           "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-          "SerializeProperty": "=解析情報"
+          "SerializeProperty": "=調査手配情報"
         },
         "LoopItemParamName": "Item"
       },
       "CommandList": [
         {
           "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
-          "ServerCommandName": "判定書自動送信処理",
+          "ServerCommandName": "調査自動手配処理",
           "Parameters": [
             {
               "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
-              "ParamName": "P_解析ID",
+              "ParamName": "P_調査手配IDs",
               "Value": {
                 "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                "SerializeProperty": "=Item.解析ID"
+                "SerializeProperty": "=Item.調査手配IDs"
               }
             }
           ],
@@ -150,7 +133,7 @@
                       "BindingInfo": {
                         "TableName": "t_autojob_error",
                         "ColumnName": "error_content",
-                        "GUID": "20578ca4-1ebd-4b5f-b3e4-6423a782ebdc"
+                        "GUID": "eb89ea9c-f485-4145-82d3-b699df505f45"
                       },
                       "Value": {
                         "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -161,7 +144,7 @@
                       "BindingInfo": {
                         "TableName": "t_autojob_error",
                         "ColumnName": "error_datetime",
-                        "GUID": "b6a79ac1-f3b0-487d-b8ef-9a63ef7ba4af"
+                        "GUID": "8ab58886-8294-4f28-907c-81d1fe465bbc"
                       },
                       "Value": {
                         "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -173,27 +156,28 @@
                 },
                 {
                   "$type": "Forguncy.Model.UpdateDataTableCommand, ServerDesignerCommon",
-                  "TableName": "t_object_analysis_ext",
+                  "TableName": "t_object_survey_arrange",
                   "ShowConfirm": false,
                   "RowsToUpdate": 1,
                   "RowsToUpdateCondition": {
-                    "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                    "$type": "ForguncyDataAccess.TextCESqlCondition, ForguncyDataAccess",
+                    "CompareType": 8,
                     "ColumnBindingInfo": {
-                      "TableName": "t_object_analysis_ext",
-                      "ColumnName": "analysis_id",
-                      "GUID": "877645cc-0134-4dde-bac3-442b5e45c706"
+                      "TableName": "t_object_survey_arrange",
+                      "ColumnName": "survey_arrange_id",
+                      "GUID": "4a4c6c02-b4c8-40d7-8c9b-69890c65092f"
                     },
                     "Value": {
                       "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                      "SerializeProperty": "=Item.解析ID"
+                      "SerializeProperty": "=Item.調査手配IDs"
                     }
                   },
                   "UpdateBindingValues": [
                     {
                       "BindingInfo": {
-                        "TableName": "t_object_analysis_ext",
+                        "TableName": "t_object_survey_arrange",
                         "ColumnName": "autojob_error_id",
-                        "GUID": "6a2f83a0-0633-42d7-b335-c9d561ec81b2"
+                        "GUID": "0d48807a-306a-4835-872c-b525530ee5cc"
                       },
                       "Value": {
                         "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -203,7 +187,7 @@
                   ]
                 }
               ],
-              "ID": "0ffbc759-437f-404b-a4bf-2a1aa542e43a"
+              "ID": "3542a9c2-6181-47af-871c-a0320e9ab50c"
             }
           ]
         }

@@ -543,7 +543,7 @@
                   "ID": "25782f7d38234e2ab22acb766895f7c3"
                 }
               ],
-              "ID": "d6e3192c-de0f-4f59-bfbd-3283a0401c7b"
+              "ID": "cc222938-21b5-4595-b40c-81c5048b77f5"
             },
             {
               "Condition": {
@@ -564,7 +564,7 @@
                   "ID": "dc2e21c03c15499db54ee575dfbb5806"
                 }
               ],
-              "ID": "778d61b9-cc43-4967-bf27-f6f62dbf6775"
+              "ID": "136b1db0-615b-4f27-a395-6eeb248b8288"
             }
           ]
         },
@@ -733,7 +733,7 @@
                   "ID": "b657e81d03b54bbaa8025f03afea4bff"
                 }
               ],
-              "ID": "7d6ac622-96c7-4e36-9334-a85bd6cc0305"
+              "ID": "28141ce0-24f7-42ae-9826-67d3b333e56c"
             },
             {
               "Condition": {
@@ -754,7 +754,125 @@
                   "ID": "e528ab3ea972402aab9a9f915ae52264"
                 }
               ],
-              "ID": "8cf4934f-55aa-4fc9-9769-09d0f72d62df"
+              "ID": "93438511-781b-4531-99af-d0c2387b3c2e"
+            }
+          ]
+        },
+        {
+          "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+          "ConditionAndCommandPairList": [
+            {
+              "Condition": {
+                "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+                "SubConditions": [
+                  {
+                    "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                    "param": {
+                      "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                      "ParamObject": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=P_敷測予定開始日"
+                      }
+                    },
+                    "value": "%Null%",
+                    "compareType": 1
+                  },
+                  {
+                    "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                    "param": {
+                      "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                      "ParamObject": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=P_役調予定開始日"
+                      }
+                    },
+                    "value": "%Null%",
+                    "compareType": 1
+                  }
+                ],
+                "RelationType": 1
+              },
+              "CommandList": [
+                {
+                  "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+                  "ParameterName": "V_予定日",
+                  "ParameterValue": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=IF(P_敷測予定開始日<>\"\",P_敷測予定開始日,P_役調予定開始日)"
+                  },
+                  "ID": "83146149768c41d7aaf0efc4c449f554"
+                },
+                {
+                  "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+                  "ServerCommandName": "資料待ち期限日自動更新",
+                  "Parameters": [
+                    {
+                      "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                      "ParamName": "P_申込IDs",
+                      "Value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=P_申込ID"
+                      }
+                    },
+                    {
+                      "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                      "ParamName": "P_予定日",
+                      "Value": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=V_予定日"
+                      }
+                    },
+                    {
+                      "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                      "ParamName": "P_更新区分",
+                      "Value": "2",
+                      "Remark": "1:調査\r\n2:測量\r\n3:転圧"
+                    }
+                  ],
+                  "ResultErrorCodeTo": {
+                    "SerializeProperty": "リターンコード"
+                  },
+                  "ResultMessageTo": {
+                    "SerializeProperty": "リターンメッセージ"
+                  },
+                  "RefreshAfterFinish": true,
+                  "CheckDataValidation": true
+                },
+                {
+                  "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+                  "ConditionAndCommandPairList": [
+                    {
+                      "Condition": {
+                        "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                        "param": {
+                          "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                          "ParamObject": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=リターンコード"
+                          }
+                        },
+                        "value": "0",
+                        "compareType": 1
+                      },
+                      "CommandList": [
+                        {
+                          "$type": "Forguncy.Model.ReturnCommand, ServerDesignerCommon",
+                          "ErrorCode": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=リターンコード"
+                          },
+                          "Message": {
+                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                            "SerializeProperty": "=リターンメッセージ"
+                          }
+                        }
+                      ],
+                      "ID": "57d848b9-b379-4b00-8b15-bad6f6cd6a0e"
+                    }
+                  ]
+                }
+              ],
+              "ID": "dc099adb-012c-45c1-9cf4-2b30b8c7a5d8"
             }
           ]
         },
@@ -782,7 +900,7 @@
                     "TableValueType": 1,
                     "BindingInfos": [
                       {
-                        "GUID": "05d5ac19-ae66-4e48-a72e-fbac97260ed9",
+                        "GUID": "557e422e-4a57-4cfd-8267-49e3303a79be",
                         "BindingInfo": {
                           "TableName": "m_surveying_status",
                           "ColumnName": "order_status_id",
@@ -804,7 +922,7 @@
                       }
                     }
                   },
-                  "ID": "fa7471cb4b0b423692c1b00d1adeba11"
+                  "ID": "bb7713ae9d3a4a09ad13c4a240088420"
                 },
                 {
                   "$type": "Forguncy.Model.UpdateDataTableCommand, ServerDesignerCommon",
@@ -1431,13 +1549,13 @@
                           }
                         }
                       ],
-                      "ID": "f438570a-d0b6-4bda-88a6-a6ebf9fcde61"
+                      "ID": "a24723cc-2cc5-4e68-8829-fbb57126b1cf"
                     }
                   ]
                 }
               ],
               "Comments": "新規登録",
-              "ID": "05d33c30-d1e2-4c5c-a9b2-c8d399db2fef"
+              "ID": "43544965-42fb-4b66-b649-5314708ba0d1"
             },
             {
               "CommandList": [
@@ -1796,7 +1914,7 @@
                           }
                         }
                       ],
-                      "ID": "c7e160eb-97a2-40f4-96c2-b972e1931213"
+                      "ID": "be9b125f-c229-4cfa-8f5f-666ee773ba14"
                     }
                   ]
                 },
@@ -2506,7 +2624,7 @@
                           ]
                         }
                       ],
-                      "ID": "ff13f4db-1dc7-4aa3-9e55-43e2453097df"
+                      "ID": "0c89ffce-6c1f-4c64-a5f0-4b29cbfd756b"
                     }
                   ]
                 },
@@ -2656,7 +2774,7 @@
                                   "Comments": "支払先ID未登録商品を更新する"
                                 }
                               ],
-                              "ID": "c5beb335-3c0f-47e9-a141-573d89949b30"
+                              "ID": "10b90fd0-3a85-41e2-a591-0eab7801780e"
                             },
                             {
                               "Condition": {
@@ -2791,7 +2909,7 @@
                                   "Comments": "変更後の支払先IDを設定する"
                                 }
                               ],
-                              "ID": "d9ae94fa-0acc-4a66-a293-b157da85bc35"
+                              "ID": "2bdfa0ad-6636-45e2-8db7-695b080f2fec"
                             }
                           ]
                         },
@@ -3017,7 +3135,7 @@
                                       }
                                     }
                                   ],
-                                  "ID": "b4c12ab0-b411-4065-8f52-fe6592ab70cc"
+                                  "ID": "61d5afda-0fbe-4b0c-9df9-9a929319dc2a"
                                 },
                                 {
                                   "CommandList": [
@@ -3112,13 +3230,13 @@
                                               ]
                                             }
                                           ],
-                                          "ID": "7b1f8484-8bfd-4f03-b978-74dee2cb67dd"
+                                          "ID": "41818f34-5efd-4a62-a813-86a2f9a1dfda"
                                         }
                                       ],
                                       "Comments": "マスタ原価を設定する"
                                     }
                                   ],
-                                  "ID": "0fae2472-69fb-4380-a040-7e21bba7a866"
+                                  "ID": "0b605314-ac73-416d-8a40-ddd193a3e29b"
                                 }
                               ]
                             },
@@ -3211,7 +3329,7 @@
                                       }
                                     }
                                   ],
-                                  "ID": "04f1be9d-e133-4fe2-bada-c4f6af523b2e"
+                                  "ID": "0416660b-bfa0-4421-a53d-25a7c58890ae"
                                 }
                               ]
                             }
@@ -3219,7 +3337,7 @@
                           "Comments": "外注原価を取得"
                         }
                       ],
-                      "ID": "505cd8c0-9f87-4a3f-abc5-d4b811024971"
+                      "ID": "1402d179-a1e9-45cd-bb4a-fb53cb6801c5"
                     }
                   ]
                 },
@@ -3369,7 +3487,7 @@
                                   "Comments": "支払先ID未登録商品を更新する"
                                 }
                               ],
-                              "ID": "d438a628-11c8-477a-92b7-1dff6aa7c6b4"
+                              "ID": "ec3b132c-6697-4eae-ae85-7658a69915f9"
                             },
                             {
                               "Condition": {
@@ -3504,7 +3622,7 @@
                                   "Comments": "変更後の支払先IDを設定する"
                                 }
                               ],
-                              "ID": "ccdfd6b5-d0e9-46e4-ba35-c14fee56e551"
+                              "ID": "e8231fda-af58-42df-9ade-c1fd6ad95a2d"
                             }
                           ]
                         },
@@ -3730,7 +3848,7 @@
                                       }
                                     }
                                   ],
-                                  "ID": "b3f22370-d0fa-490b-82af-83d0b47a0154"
+                                  "ID": "99af3310-2810-43ae-a6bb-579f70ea9c33"
                                 },
                                 {
                                   "CommandList": [
@@ -3825,13 +3943,13 @@
                                               ]
                                             }
                                           ],
-                                          "ID": "f88c2343-7387-4107-bc3e-e5e31d7cdd86"
+                                          "ID": "0b63bccf-c704-46a7-a3f3-589991f11d5f"
                                         }
                                       ],
                                       "Comments": "マスタ原価を設定する"
                                     }
                                   ],
-                                  "ID": "9ea07549-80b4-4106-a06a-3d31b42e7eae"
+                                  "ID": "056e8bee-f8e1-451a-9401-0d17efa65b1f"
                                 }
                               ]
                             },
@@ -3924,7 +4042,7 @@
                                       }
                                     }
                                   ],
-                                  "ID": "58fad4a0-0100-4d94-9021-6cf20f189659"
+                                  "ID": "ed7f4be9-2fec-4ad9-9f26-58b5d4dedba7"
                                 }
                               ]
                             }
@@ -3932,130 +4050,12 @@
                           "Comments": "外注原価を取得"
                         }
                       ],
-                      "ID": "edb13403-eb84-41b5-aa03-8f6097c20962"
-                    }
-                  ]
-                },
-                {
-                  "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
-                  "ConditionAndCommandPairList": [
-                    {
-                      "Condition": {
-                        "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
-                        "SubConditions": [
-                          {
-                            "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
-                            "param": {
-                              "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
-                              "ParamObject": {
-                                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                                "SerializeProperty": "=P_敷測予定開始日"
-                              }
-                            },
-                            "value": {
-                              "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                              "SerializeProperty": "=元の測量情報.敷測予定開始日"
-                            },
-                            "compareType": 1
-                          },
-                          {
-                            "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
-                            "param": {
-                              "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
-                              "ParamObject": {
-                                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                                "SerializeProperty": "=P_役調予定開始日"
-                              }
-                            },
-                            "value": {
-                              "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                              "SerializeProperty": "=元の測量情報.役調予定開始日"
-                            },
-                            "compareType": 1
-                          }
-                        ],
-                        "RelationType": 1
-                      },
-                      "CommandList": [
-                        {
-                          "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
-                          "ParameterName": "V_予定日",
-                          "ParameterValue": {
-                            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                            "SerializeProperty": "=IF(P_敷測予定開始日<>\"\",P_敷測予定開始日,P_役調予定開始日)"
-                          },
-                          "ID": "acd46c5660a145a8b8ff6d37ecdc9b61"
-                        },
-                        {
-                          "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
-                          "ServerCommandName": "調査測量資料待ち期限日更新",
-                          "Parameters": [
-                            {
-                              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
-                              "ParamName": "P_申込IDs",
-                              "Value": {
-                                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                                "SerializeProperty": "=P_申込ID"
-                              }
-                            },
-                            {
-                              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
-                              "ParamName": "P_予定日",
-                              "Value": {
-                                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                                "SerializeProperty": "=V_予定日"
-                              }
-                            }
-                          ],
-                          "ResultErrorCodeTo": {
-                            "SerializeProperty": "リターンコード"
-                          },
-                          "ResultMessageTo": {
-                            "SerializeProperty": "リターンメッセージ"
-                          },
-                          "RefreshAfterFinish": true,
-                          "CheckDataValidation": true
-                        },
-                        {
-                          "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
-                          "ConditionAndCommandPairList": [
-                            {
-                              "Condition": {
-                                "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
-                                "param": {
-                                  "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
-                                  "ParamObject": {
-                                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                                    "SerializeProperty": "=リターンコード"
-                                  }
-                                },
-                                "value": "0",
-                                "compareType": 1
-                              },
-                              "CommandList": [
-                                {
-                                  "$type": "Forguncy.Model.ReturnCommand, ServerDesignerCommon",
-                                  "ErrorCode": {
-                                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                                    "SerializeProperty": "=リターンコード"
-                                  },
-                                  "Message": {
-                                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
-                                    "SerializeProperty": "=リターンメッセージ"
-                                  }
-                                }
-                              ],
-                              "ID": "b115fcf6-bca5-45fa-9f1e-c1ae70453799"
-                            }
-                          ]
-                        }
-                      ],
-                      "ID": "189314cc-00f5-40c3-89db-5053e87ac57a"
+                      "ID": "00ec2328-9b1c-4eed-8e37-393d105c1c1c"
                     }
                   ]
                 }
               ],
-              "ID": "19444219-4ea5-4fb0-9780-c4635997f690"
+              "ID": "51202905-41d9-4e2e-9282-328c9a1f059a"
             }
           ]
         },

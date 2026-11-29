@@ -1,0 +1,140 @@
+{
+  "Name": "営業日判定",
+  "Enabled": true,
+  "Triggers": [
+    {
+      "$type": "Forguncy.SaveLoad.InvokeTriggerSaveData, ServerDesignerCommon",
+      "Parameters": [
+        {
+          "Name": "P_指定日",
+          "DataValidationInfo": {}
+        }
+      ]
+    }
+  ],
+  "Commands": [
+    {
+      "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+      "ParameterName": "曜日",
+      "ParameterValue": {
+        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+        "SerializeProperty": "=WEEKDAY(P_指定日)"
+      },
+      "ID": "425e0fa46b844debbca70b2ccac7da4f"
+    },
+    {
+      "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+      "ConditionAndCommandPairList": [
+        {
+          "Condition": {
+            "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+            "param": {
+              "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+              "ParamObject": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=曜日"
+              }
+            },
+            "value": "1,7",
+            "compareType": 12
+          },
+          "CommandList": [
+            {
+              "$type": "Forguncy.Model.ReturnCommand, ServerDesignerCommon",
+              "ErrorCode": "0",
+              "CustomReturns": [
+                {
+                  "ReturnPropertyName": "R_営業日判定フラグ",
+                  "Value": "0",
+                  "Remark": "0:非営業日　1:営業日"
+                }
+              ]
+            }
+          ],
+          "ID": "e7b7338e-f428-4d96-a0b7-c63501f85813"
+        },
+        {
+          "CommandList": [
+            {
+              "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+              "ParameterName": "休業日登録件数",
+              "TableValue": {
+                "TableName": "m_company_holiday",
+                "TableValueType": 3,
+                "SqlCondition": {
+                  "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                  "ColumnBindingInfo": {
+                    "TableName": "m_company_holiday",
+                    "ColumnName": "holiday",
+                    "GUID": "d640a88d-ab5d-4980-bba7-4d1a66e97de9"
+                  },
+                  "Value": {
+                    "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                    "SerializeProperty": "=P_指定日"
+                  }
+                }
+              },
+              "ID": "a5ad91b127844f55a7253271313ae0b6"
+            },
+            {
+              "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+              "ConditionAndCommandPairList": [
+                {
+                  "Condition": {
+                    "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                    "param": {
+                      "$type": "Forguncy.Model.IfConditionServerSiteParam, ServerDesignerCommon",
+                      "ParamObject": {
+                        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                        "SerializeProperty": "=休業日登録件数"
+                      }
+                    },
+                    "value": "0",
+                    "compareType": 2
+                  },
+                  "CommandList": [
+                    {
+                      "$type": "Forguncy.Model.ReturnCommand, ServerDesignerCommon",
+                      "ErrorCode": "0",
+                      "CustomReturns": [
+                        {
+                          "ReturnPropertyName": "R_営業日判定フラグ",
+                          "Value": "0",
+                          "Remark": "0:非営業日　1:営業日"
+                        }
+                      ]
+                    }
+                  ],
+                  "ID": "1c008834-c8e3-4ec6-929a-966b9014def4"
+                },
+                {
+                  "CommandList": [
+                    {
+                      "$type": "Forguncy.Model.ReturnCommand, ServerDesignerCommon",
+                      "ErrorCode": "0",
+                      "CustomReturns": [
+                        {
+                          "ReturnPropertyName": "R_営業日判定フラグ",
+                          "Value": "1",
+                          "Remark": "0:非営業日　1:営業日"
+                        }
+                      ]
+                    }
+                  ],
+                  "ID": "a5235995-a610-424a-a30f-429570605efa"
+                }
+              ]
+            }
+          ],
+          "ID": "ca4ec2e5-671b-48cb-ad38-de78264198b2"
+        }
+      ]
+    }
+  ],
+  "ReturnProperties": [
+    {
+      "Name": "R_営業日判定フラグ",
+      "Remark": "0:非営業日　1:営業日"
+    }
+  ]
+}
