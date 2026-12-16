@@ -1,7 +1,7 @@
 {
   "PageType": 0,
   "ColumnCount": 67,
-  "RowCount": 61,
+  "RowCount": 73,
   "Formulas": {
     "27,39": "IFERROR(ODATA(\"t_object_construction_estimate/$count?$filter=object_order_id eq \"&IF(ISBLANK(AN6),\"null\",AN6)&\" and construction_customer_id eq \"&IF(ISBLANK(AU20),\"null\",AU20)&\" and construction_method_id eq \"&IF(ISBLANK(AN20),\"null\",AN20)),0)",
     "11,60": "追加変更理由",
@@ -9,7 +9,8 @@
     "26,9": "IF(VALUE(BB33)=1,\"申込事業者より「見積書提出は必須」とのご指定がございます。\"&CHAR(10)&\"設計書と見積書をあわせてご送付くださいますようご協力をお願いたします。\",\"\")",
     "46,39": "TEXTJOINIF(\",\",TRUE,AN42,1,AR42)",
     "19,59": "IFERROR(ODATA(\"t_object_construction_estimate?$select=construction_estimate_id&$filter=object_order_id eq \"&IF(ISBLANK(AN6),\"null\",AN6)&\" and construction_customer_id eq \"&IF(ISBLANK(AU20),\"null\",AU20)&\" and construction_method_id eq \"&IF(ISBLANK(AN20),\"null\",AN20)&\"&$top=1&$orderby=construction_estimate_id asc\"),\"\")",
-    "13,39": "COUNTIF(AX10,\"<>\")"
+    "13,39": "COUNTIF(AX10,\"<>\")",
+    "66,53": "TEXTJOIN(\",\",TRUE,BC28,AU67)"
   },
   "CustomNames": [
     {

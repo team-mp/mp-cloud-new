@@ -6,7 +6,7 @@
       "DatabaseColumnType": "text",
       "MaxLength": -1,
       "Name": "年月",
-      "ColumnType": "System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e"
+      "ColumnType": "System.String, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e"
     }
   ],
   "ExternalDatabaseInfo": {
@@ -15,7 +15,7 @@
     "ConnectionId": "PostgreSQL1",
     "SourceTableName": "v_year_months",
     "SourceTableSchema": "public",
-    "CreateViewSql": " SELECT to_char(('2018-06-01'::date + ((n || ' months'::text))::interval), 'YYYY/MM'::text) AS \"年月\"\n   FROM generate_series(0, 99) t(n)\n  WHERE (('2018-06-01'::date + ((n || ' months'::text))::interval) <= ((date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) + '1 mon'::interval) - '1 day'::interval));",
+    "CreateViewSql": " SELECT to_char(('2018-06-01'::date + ((n)::double precision * '1 mon'::interval)), 'YYYY/MM'::text) AS \"年月\"\n   FROM generate_series(0, 200) t(n)\n  WHERE (('2018-06-01'::date + ((n)::double precision * '1 mon'::interval)) < (date_trunc('month'::text, (CURRENT_DATE)::timestamp with time zone) + '1 mon'::interval))\n  ORDER BY n;",
     "ViewInfo": {
       "ViewName": "v_year_months",
       "QueryColumns": [

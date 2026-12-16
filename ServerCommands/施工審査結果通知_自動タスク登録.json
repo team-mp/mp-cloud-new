@@ -1,0 +1,164 @@
+{
+  "Name": "施工審査結果通知_自動タスク登録",
+  "Enabled": true,
+  "Triggers": [
+    {
+      "$type": "Forguncy.SaveLoad.PostRequestTriggerSaveData, ServerDesignerCommon",
+      "Permission": {
+        "PermissionData": {
+          "$type": "Forguncy.RbacPermission.Core.Impl.ServerCommand.ServerCommandPermissionData, Forguncy.RbacPermission.Core",
+          "permissionResource": {
+            "$type": "Forguncy.RbacPermission.Core.Impl.ServerCommand.ServerCommandPermissionResource, Forguncy.RbacPermission.Core"
+          },
+          "permissionBindings": [
+            {
+              "$type": "Forguncy.RbacPermission.Core.Impl.ServerCommand.ServerCommandPermissionBinding, Forguncy.RbacPermission.Core",
+              "roleNames": [
+                "FGC_LoginUser"
+              ]
+            }
+          ]
+        }
+      },
+      "Parameters": [
+        {
+          "Name": "P_工事ID",
+          "DataValidationInfo": {}
+        },
+        {
+          "Name": "P_申込ID",
+          "DataValidationInfo": {}
+        }
+      ]
+    }
+  ],
+  "Commands": [
+    {
+      "$type": "Forguncy.Model.ServerTransactionCommand, ServerDesignerCommon",
+      "CommandList": [
+        {
+          "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+          "ServerCommandName": "登録更新ラベル取得",
+          "Parameters": [
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_ユーザーID"
+            }
+          ],
+          "ReturnPropertiesTo": [
+            {
+              "ResultPropertyName": "R_ラベル名",
+              "ResultTo": {
+                "SerializeProperty": "最終更新ラベル"
+              }
+            },
+            {
+              "ResultPropertyName": "R_外部ユーザーフラグ"
+            },
+            {
+              "ResultPropertyName": "R_ユーザー名"
+            },
+            {
+              "ResultPropertyName": "R_所属会社名"
+            },
+            {
+              "ResultPropertyName": "R_メールアドレス"
+            }
+          ],
+          "RefreshAfterFinish": true,
+          "CheckDataValidation": true
+        },
+        {
+          "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+          "ParameterName": "自動処理タスク",
+          "TableValue": {
+            "TableName": "m_autojob_task",
+            "TableValueType": 1,
+            "BindingInfos": [
+              {
+                "GUID": "e90732ed-5e0e-4326-b04f-5748abd58bfd",
+                "BindingInfo": {
+                  "TableName": "m_autojob_task",
+                  "ColumnName": "task_id",
+                  "GUID": "a7bccd85-077d-4b2d-9b8a-48ee3e8a26ac"
+                },
+                "ColumnName": "タスクID"
+              }
+            ],
+            "SqlCondition": {
+              "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+              "ColumnBindingInfo": {
+                "TableName": "m_autojob_task",
+                "ColumnName": "construction_review_notice_flg",
+                "GUID": "84ed676d-997f-4601-b6d1-667f8cc9f4a9"
+              },
+              "Value": "1"
+            },
+            "NullFormulaValueQueryPolicy": 0
+          },
+          "ID": "de7125e0bdf24accadbc7599888f0622"
+        },
+        {
+          "$type": "Forguncy.Model.UpdateDataTableCommand, ServerDesignerCommon",
+          "TableName": "t_autojob_task",
+          "UpdateType": "add",
+          "ShowConfirm": false,
+          "UpdateBindingValues": [
+            {
+              "BindingInfo": {
+                "TableName": "t_autojob_task",
+                "ColumnName": "task_id",
+                "GUID": "a2d6ff71-e9f4-465c-8fe3-2d25416d7846"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=自動処理タスク.タスクID"
+              }
+            },
+            {
+              "BindingInfo": {
+                "TableName": "t_autojob_task",
+                "ColumnName": "autojob_entry_datetime",
+                "GUID": "b491d4e4-4068-4011-a1b7-047ea748b41b"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=NOW()"
+              }
+            },
+            {
+              "BindingInfo": {
+                "TableName": "t_autojob_task",
+                "ColumnName": "autojob_entry_user_id",
+                "GUID": "93c5b219-46ce-409c-a033-18354955c918"
+              },
+              "Value": "%CurrentUser.user_id%"
+            },
+            {
+              "BindingInfo": {
+                "TableName": "t_autojob_task",
+                "ColumnName": "parent_object_order_id",
+                "GUID": "8a288233-b669-49c6-989f-5f123be1ba4d"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=P_申込ID"
+              }
+            },
+            {
+              "BindingInfo": {
+                "TableName": "t_autojob_task",
+                "ColumnName": "construction_id",
+                "GUID": "75145cb6-4d59-40b0-8c66-a89601d91ecd"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=P_工事ID"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -5,8 +5,9 @@
   "Formulas": {
     "5,45": "IFERROR(ODATA(\"m_customer?$select=main_office_flg&$filter=customer_id eq \"&IF(ISBLANK(L2),\"null\",L2)),0)",
     "3,11": "IF(L2>0,ODATA(\"m_customer?$select=住所&$filter=customer_id eq \"&IF(ISBLANK(L2),\"null\",L2)),\"\")",
-    "2,53": "参照関連付け顧客IDs",
-    "5,53": "参照管理顧客IDs"
+    "8,53": "参照管理顧客IDs",
+    "5,53": "参照関連付け顧客IDs",
+    "2,53": "顧客ID"
   },
   "CustomNames": [
     {

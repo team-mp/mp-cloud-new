@@ -1,11 +1,12 @@
 {
   "PageType": 0,
   "ColumnCount": 67,
-  "RowCount": 37,
+  "RowCount": 48,
   "Formulas": {
     "15,39": "ODATA(\"t_object_construction/$count?$filter=construction_id eq \"&IF(ISBLANK(BB4),\"null\",BB4)&\" and construction_customer_id eq \"&IF(ISBLANK(AN19),\"null\",AN19)&\" and construction_method_id eq \"&IF(ISBLANK(AU19),\"null\",AU19)&\" and construction_report_receipt_date ne null\")",
     "24,60": "TEXTJOINIF(\",\",TRUE,AN25,1,AR25)",
-    "12,39": "COUNTIF(AX9,\"<>\")"
+    "12,39": "COUNTIF(AX9,\"<>\")",
+    "42,53": "TEXTJOIN(\",\",TRUE,BD30,AU43)"
   },
   "CustomNames": [
     {

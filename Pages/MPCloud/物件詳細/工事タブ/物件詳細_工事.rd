@@ -31,7 +31,7 @@
     "34,117": "TEXTJOIN(\",\",TRUE,CH24)",
     "38,156": "IF(EB39<>EU39,1,0)",
     "38,155": "IF(EA39<>ET39,1,0)",
-    "38,154": "IF(DZ39<>ES39,1,0)",
+    "38,154": "IFERROR(IF(VALUE(DZ39)<>VALUE(ES39),1,0),0)",
     "38,126": "IF(DV39<>\"\",\"最終更新日時：\"&DV39,\"\")",
     "38,123": "\"工事ファイル(\"&DS39&\")\"",
     "38,122": "IFERROR(ODATA(\"v_construction_file_count?$select=ファイル数&$filter=工事ID eq \"&IF(ISBLANK(CF39),\"null\",CF39)),0)",

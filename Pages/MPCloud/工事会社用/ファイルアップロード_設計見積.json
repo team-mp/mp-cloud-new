@@ -239,7 +239,43 @@
           "DesignLengthInPixel": 20.0
         }
       },
+      "59": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
       "60": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 25.0
+        }
+      },
+      "61": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 5.0
+        }
+      },
+      "62": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 32.0
+        }
+      },
+      "63": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 20.0
+        }
+      },
+      "64": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 25.0
+        }
+      },
+      "68": {
+        "GridRowColumnDefinition": {
+          "DesignLengthInPixel": 25.0,
+          "Mode": 1
+        }
+      },
+      "72": {
         "GridRowColumnDefinition": {
           "DesignLengthInPixel": 20.0
         }
@@ -264,10 +300,9 @@
       50,
       51,
       52,
-      59,
-      60
+      72
     ],
-    "Count": 61,
+    "Count": 73,
     "DefaultSize": 25.0
   },
   "Cols": {
@@ -404,6 +439,7 @@
     "26,9": "見積書送付は必須とのご指定がございます。",
     "26,39": "▼工法登録済み件数",
     "26,46": "▼元見積備考",
+    "26,53": "▼外部規程参照（工事会社）",
     "29,2": "施工可能日",
     "29,15": "～",
     "31,9": "※施工可能日は、参考情報として対象の事業者様にお伝えするものです。",
@@ -434,7 +470,16 @@
     "54,39": "ファイル属性ID",
     "54,42": "添付ファイル",
     "54,45": "変換ファイル",
-    "54,48": "公開フラグ"
+    "54,48": "公開フラグ",
+    "60,2": "審査結果通知",
+    "60,7": "＊",
+    "60,9": "設計審査が完了した場合、審査結果のメール通知について以下より選択してください",
+    "64,9": "以下より、通知先ユーザーを選択してください（複数選択可）",
+    "65,39": "▼選択ユーザーIDs",
+    "65,46": "▼ログインユーザーID",
+    "65,53": "▼既定ユーザーIDs",
+    "66,46": "%CurrentUser.user_id%",
+    "70,9": "この審査結果通知の設定を既定値に登録する"
   },
   "Formulas": {
     "27,39": "IFERROR(ODATA(\"t_object_construction_estimate/$count?$filter=object_order_id eq \"&IF(ISBLANK(AN6),\"null\",AN6)&\" and construction_customer_id eq \"&IF(ISBLANK(AU20),\"null\",AU20)&\" and construction_method_id eq \"&IF(ISBLANK(AN20),\"null\",AN20)),0)",
@@ -443,7 +488,8 @@
     "26,9": "IF(VALUE(BB33)=1,\"申込事業者より「見積書提出は必須」とのご指定がございます。\"&CHAR(10)&\"設計書と見積書をあわせてご送付くださいますようご協力をお願いたします。\",\"\")",
     "46,39": "TEXTJOINIF(\",\",TRUE,AN42,1,AR42)",
     "19,59": "IFERROR(ODATA(\"t_object_construction_estimate?$select=construction_estimate_id&$filter=object_order_id eq \"&IF(ISBLANK(AN6),\"null\",AN6)&\" and construction_customer_id eq \"&IF(ISBLANK(AU20),\"null\",AU20)&\" and construction_method_id eq \"&IF(ISBLANK(AN20),\"null\",AN20)&\"&$top=1&$orderby=construction_estimate_id asc\"),\"\")",
-    "13,39": "COUNTIF(AX10,\"<>\")"
+    "13,39": "COUNTIF(AX10,\"<>\")",
+    "66,53": "TEXTJOIN(\",\",TRUE,BC28,AU67)"
   },
   "AttachInfos": {
     "1,2": {
@@ -509,7 +555,7 @@
           "ColumnBindingInfo": {
             "TableName": "m_file_attribute",
             "ColumnName": "file_class_id",
-            "GUID": "89b093df-4c00-46e6-b55f-40defcf086a9",
+            "GUID": "c9e838b5-7d64-4e10-8861-6167f1d7d519",
             "RelationBinding": {
               "RelatedTable": "m_file_class",
               "RelatedColumn": "file_class_id",
@@ -527,7 +573,7 @@
               "ColumnBindingInfo": {
                 "TableName": "m_file_attribute",
                 "ColumnName": "sort_no",
-                "GUID": "6330cc79-e38e-4ebb-acdb-84a15dda4859"
+                "GUID": "1938b3b9-39cf-4851-ac2b-5d7a60391a81"
               },
               "Order": 0
             }
@@ -805,7 +851,7 @@
                     ]
                   }
                 ],
-                "ID": "ec44d773-a749-4466-8433-7ba5aaba47b8"
+                "ID": "03f438c0-7271-44a3-bc85-92951d5e8c80"
               },
               {
                 "CommandList": [
@@ -848,7 +894,7 @@
                     ]
                   }
                 ],
-                "ID": "8432913f-b4da-4bd4-86f5-f26bad09b36e"
+                "ID": "0c7173a0-92dc-4092-9749-7829755af225"
               }
             ]
           }
@@ -945,6 +991,46 @@
           "RelatedTable": "t_object_construction_estimate_ext",
           "RelatedColumn": "construction_estimate_ext_id",
           "DisplayColumn": "estimate_note"
+        }
+      }
+    },
+    "27,53": {
+      "CellComment": {
+        "Comments": "設計審査通知既定フラグ"
+      },
+      "BindingInfo": {
+        "TableName": "t_object_construction_estimate",
+        "ColumnName": "construction_customer_id",
+        "GUID": "88dc695e-ae7c-4354-88d3-4798b95ff33f",
+        "RelationBinding": {
+          "RelatedTable": "m_customer",
+          "RelatedColumn": "customer_id",
+          "DisplayColumn": "customer_outrule_id",
+          "NextRelationBinding": {
+            "RelatedTable": "m_customer_outrule",
+            "RelatedColumn": "customer_outrule_id",
+            "DisplayColumn": "design_review_default_notice_flg"
+          }
+        }
+      }
+    },
+    "27,54": {
+      "CellComment": {
+        "Comments": "設計審査通知既定ユーザーIDs"
+      },
+      "BindingInfo": {
+        "TableName": "t_object_construction_estimate",
+        "ColumnName": "construction_customer_id",
+        "GUID": "e271e969-0c1b-4031-99a7-ff58c258c20a",
+        "RelationBinding": {
+          "RelatedTable": "m_customer",
+          "RelatedColumn": "customer_id",
+          "DisplayColumn": "customer_outrule_id",
+          "NextRelationBinding": {
+            "RelatedTable": "m_customer_outrule",
+            "RelatedColumn": "customer_outrule_id",
+            "DisplayColumn": "design_review_notice_user_ids"
+          }
         }
       }
     },
@@ -1111,7 +1197,7 @@
                     "UpdateRowType": 2
                   }
                 ],
-                "ID": "c07e3842-b3f7-4e8c-8415-2e7cbfced3d3"
+                "ID": "d5f5e638-db68-4976-887b-0cfebf6cc8fd"
               },
               {
                 "Condition": {
@@ -1140,7 +1226,7 @@
                     "UpdateRowType": 2
                   }
                 ],
-                "ID": "317e0e48-f0b3-48e3-9489-b2620178d8e8"
+                "ID": "806b0279-ed52-442c-b061-164671065430"
               }
             ]
           }
@@ -1163,7 +1249,7 @@
               "ColumnBindingInfo": {
                 "TableName": "t_object_attachment",
                 "ColumnName": "object_order_id",
-                "GUID": "18711414-521b-4ad7-9657-01c939c965e5"
+                "GUID": "1e2c032b-9bbb-41f1-bc27-7b582f847f2d"
               },
               "Value": {
                 "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -1175,7 +1261,7 @@
               "ColumnBindingInfo": {
                 "TableName": "t_object_attachment",
                 "ColumnName": "construction_estimate_id",
-                "GUID": "fe6fe385-edd5-4154-9269-0fd2a2b101d2"
+                "GUID": "6a91e180-45ea-49a8-93c5-d3f182ef2fbd"
               },
               "Value": {
                 "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
@@ -1187,7 +1273,7 @@
               "ColumnBindingInfo": {
                 "TableName": "t_object_attachment",
                 "ColumnName": "publish_flg",
-                "GUID": "e4a193e4-60d3-46e3-b8c5-458f16c60d0a"
+                "GUID": "aaf946b2-350a-4bca-9f7e-9aba6bdbf38a"
               },
               "Value": "1"
             },
@@ -1196,7 +1282,7 @@
               "ColumnBindingInfo": {
                 "TableName": "t_object_attachment",
                 "ColumnName": "active_flg",
-                "GUID": "8e74504a-c7c1-4e9a-acfe-8a63348375ec"
+                "GUID": "3b07c01d-62a6-44fa-ae90-8bf51943a650"
               },
               "Value": "1"
             }
@@ -1209,7 +1295,7 @@
               "ColumnBindingInfo": {
                 "TableName": "t_object_attachment",
                 "ColumnName": "attachment_id",
-                "GUID": "ab4c9e33-353e-4517-9f4a-efdb6c26a9b6"
+                "GUID": "5662ebc2-b056-4012-912f-1acb9e8c64a5"
               },
               "Order": 0
             }
@@ -1311,7 +1397,7 @@
                               "UpdateRowType": 3
                             }
                           ],
-                          "ID": "70ae5f92-0116-4826-b685-72938393f65e"
+                          "ID": "908fd212-4e8e-4f97-adf6-90789cc7e3a2"
                         },
                         {
                           "CommandList": [
@@ -1327,12 +1413,12 @@
                               "UpdateRowType": 3
                             }
                           ],
-                          "ID": "b2f6e84d-417d-448c-8546-6ff4a0b29ad9"
+                          "ID": "8cfafb1b-e88d-4ffa-9cb4-b07a0b809472"
                         }
                       ]
                     }
                   ],
-                  "ID": "5f39ac8c-8ec0-4d43-9104-c2dfb6438ae1"
+                  "ID": "7c58514d-5a34-41dd-8943-79b5b05265bd"
                 }
               ]
             }
@@ -1416,7 +1502,7 @@
                     ]
                   }
                 ],
-                "ID": "83c06eae-48a6-4a2d-b587-d81264d92018"
+                "ID": "1a0e976a-8490-4141-bcbf-1ebda17e0dd6"
               },
               {
                 "CommandList": [
@@ -1445,7 +1531,7 @@
                     ]
                   }
                 ],
-                "ID": "1923b28d-8544-47a6-a776-5a4917a53c19"
+                "ID": "40819b35-16cd-4a70-9b95-79cec1315b69"
               }
             ]
           }
@@ -1496,7 +1582,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "0a8174b4-e4da-41c0-9f67-dc61acc343e5"
+                "ID": "be347cdb-0e09-45ae-86f0-1c8bd209ad0a"
               }
             ]
           },
@@ -1532,7 +1618,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "8044307d-0672-4977-9721-e4efb0b19e9e"
+                "ID": "da752eed-66d6-4b47-b393-d1e63da7b4e6"
               }
             ]
           },
@@ -1568,7 +1654,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "91ef58ce-4f53-413c-9931-a57d2099c3d6"
+                "ID": "c8aac71f-4aac-4312-9057-daf32818c066"
               }
             ]
           },
@@ -1604,7 +1690,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "68fce0e8-6bc2-4bef-91cf-517533274d26"
+                "ID": "dee899ca-a39f-4734-8a65-b9a79f50fefa"
               }
             ]
           },
@@ -1657,7 +1743,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "8e0ee412-adc1-4aac-b40a-f4341806b3df"
+                "ID": "880f6790-3513-4ddb-a3e5-8bc10e3c3912"
               }
             ]
           },
@@ -1710,7 +1796,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "57c2eead-f613-4e56-a125-01ed238d7464"
+                "ID": "eb43bb87-8292-450a-a430-33f96ab77e7d"
               }
             ]
           },
@@ -1764,7 +1850,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "63db5031-459d-4161-9283-3d9c338cd52d"
+                "ID": "661f08d4-b172-4e11-a08f-2203b748cd42"
               }
             ]
           },
@@ -1818,7 +1904,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "f2912b30-fe52-4c1b-8e8e-02541277e6bc"
+                "ID": "833f7001-ee25-4038-a359-8aa24405ee85"
               }
             ]
           },
@@ -1871,7 +1957,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "33fad51b-5239-43c4-ae7a-0dd22a794f03"
+                "ID": "c0d9e27d-cf16-4bc7-a165-f97cbe4d4783"
               }
             ]
           },
@@ -1929,7 +2015,79 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "2a7fcfc6-a72b-4d57-8d6a-7182602efcd8"
+                "ID": "2162b926-ff11-42ff-985e-ad2b246f4304"
+              }
+            ]
+          },
+          {
+            "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+            "ConditionAndCommandPairList": [
+              {
+                "Condition": {
+                  "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                  "param": {
+                    "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                    "cellLocations": [
+                      {
+                        "SerializeProperty": "=ファイルアップロード_設計見積!J63"
+                      }
+                    ]
+                  },
+                  "value": "%Null%"
+                },
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                    "MessageFormula": "メール通知設定が選択されていません"
+                  },
+                  {
+                    "$type": "SetFocusCommand.SetFocusCommand, SetFocusCommand",
+                    "TargetCell": {
+                      "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                      "SerializeProperty": "=ファイルアップロード_設計見積!J63"
+                    }
+                  },
+                  {
+                    "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
+                  }
+                ],
+                "ID": "e5e46a09-1189-45c9-8f4a-052a3fc09f17"
+              }
+            ]
+          },
+          {
+            "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+            "ConditionAndCommandPairList": [
+              {
+                "Condition": {
+                  "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                  "param": {
+                    "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                    "cellLocations": [
+                      {
+                        "SerializeProperty": "=ファイルアップロード_設計見積!AN67"
+                      }
+                    ]
+                  },
+                  "value": "%Null%"
+                },
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                    "MessageFormula": "通知先ユーザーを選択してください\r\n※通知不要が選択されても確認が必要な場合メールは通知されます"
+                  },
+                  {
+                    "$type": "SetFocusCommand.SetFocusCommand, SetFocusCommand",
+                    "TargetCell": {
+                      "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                      "SerializeProperty": "=ファイルアップロード_設計見積!J65"
+                    }
+                  },
+                  {
+                    "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
+                  }
+                ],
+                "ID": "1cd08a18-03b4-464b-9db1-8ebf00f3395c"
               }
             ]
           },
@@ -1989,7 +2147,7 @@
                             "ID": "28e0f1e562e44e6bb157ca4cdc3273ba"
                           }
                         ],
-                        "ID": "a230e66d-20b1-4970-aa45-5b3d6c6f6060"
+                        "ID": "786a4530-15a0-4f92-884e-991c2c314f12"
                       },
                       {
                         "CommandList": [
@@ -1997,12 +2155,12 @@
                             "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                           }
                         ],
-                        "ID": "c9b66ab0-c9fa-48b1-a706-a85c2bda2bb0"
+                        "ID": "64efa253-402b-4404-8e2c-00553cfb8934"
                       }
                     ]
                   }
                 ],
-                "ID": "6254f8d0-5c47-4f76-9bf8-95b1349eff5c"
+                "ID": "fc2522aa-04f4-492e-b855-19d1908d6427"
               }
             ]
           },
@@ -2079,7 +2237,7 @@
                                     "ID": "28e0f1e562e44e6bb157ca4cdc3273ba"
                                   }
                                 ],
-                                "ID": "f5bad875-aafa-4d67-8bd0-debd346631fb"
+                                "ID": "e18fb0af-5eb6-4a3a-8d5d-c1349fcd87ce"
                               },
                               {
                                 "CommandList": [
@@ -2087,17 +2245,17 @@
                                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                                   }
                                 ],
-                                "ID": "b7731a24-8a5d-4ea2-a58d-2a9914d788b5"
+                                "ID": "96a21809-0572-4c79-bcc4-9169e116df85"
                               }
                             ]
                           }
                         ],
-                        "ID": "113446d3-e817-4287-98f6-b75a09caac84"
+                        "ID": "8a25b5ba-85f4-469e-802c-8a5164a38421"
                       }
                     ]
                   }
                 ],
-                "ID": "9d491b94-d8e6-4d87-804e-6c3ecc551e3f"
+                "ID": "66c40f83-306c-4512-892e-382a34c57412"
               }
             ]
           },
@@ -2153,7 +2311,7 @@
                             "ID": "2471aab5725940b4a7dc39edc39a8d6e"
                           }
                         ],
-                        "ID": "ee02c39d-57fe-496e-bb50-062c66b1af80"
+                        "ID": "b8656330-8399-45fa-85b0-6f2be1f4d9f8"
                       },
                       {
                         "CommandList": [
@@ -2161,12 +2319,12 @@
                             "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                           }
                         ],
-                        "ID": "a6305684-619c-400f-bbf1-a882df856101"
+                        "ID": "98f55cb2-794d-435d-80e9-f5df6a082d8b"
                       }
                     ]
                   }
                 ],
-                "ID": "3b6b5840-5816-4784-84b2-277a5b6b1f0b"
+                "ID": "37d7d2de-74f6-4f92-b750-e814ec45e12c"
               }
             ]
           },
@@ -2224,7 +2382,7 @@
                     "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
                   }
                 ],
-                "ID": "d7ce4d36-122f-42b5-9486-df3ed856ebd1"
+                "ID": "4a240567-a60a-4f38-96af-1c7800b41a8d"
               }
             ]
           },
@@ -2298,7 +2456,7 @@
                         ]
                       }
                     ],
-                    "ID": "d738a75d-77d2-4cfc-a8bb-93eeb069e9e0"
+                    "ID": "44b8f1b0-92ca-4bb2-a7dc-345e5b42b51b"
                   }
                 ]
               }
@@ -2475,6 +2633,22 @@
                             "Column": "公開フラグ"
                           }
                         ]
+                      },
+                      {
+                        "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                        "ParamName": "P_設計審査通知フラグ",
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "=ファイルアップロード_設計見積!J63"
+                        }
+                      },
+                      {
+                        "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                        "ParamName": "P_設計審査通知ユーザーIDs",
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "=ファイルアップロード_設計見積!AN67"
+                        }
                       }
                     ],
                     "ResultErrorCodeTo": {
@@ -2552,7 +2726,7 @@
                                     "ID": "e43a3d93595d4f618e90de438a6428c3"
                                   }
                                 ],
-                                "ID": "24856aa0-afe7-4dcf-b089-dda4d0b6d6ad"
+                                "ID": "454c5604-73d4-4806-839b-b7393982d339"
                               },
                               {
                                 "CommandList": [
@@ -2566,7 +2740,7 @@
                                     "ID": "f1c649342e844bd0870cbb09957e92c2"
                                   }
                                 ],
-                                "ID": "f5f8d310-dc34-4d63-b357-cbfe9031f60c"
+                                "ID": "dca39be9-243e-42cb-a907-9c78374f0e79"
                               }
                             ]
                           },
@@ -2597,7 +2771,7 @@
                             ]
                           }
                         ],
-                        "ID": "b51aff61-5180-4aba-b698-f9ce613355d5"
+                        "ID": "5fa77e10-5ad5-4a42-9de8-3c475aeeffb8"
                       },
                       {
                         "CommandList": [
@@ -2612,12 +2786,12 @@
                             }
                           }
                         ],
-                        "ID": "64a1a490-a7b9-457a-a8c4-7c3026468a9e"
+                        "ID": "8887078b-7045-4117-aca4-cd142149d143"
                       }
                     ]
                   }
                 ],
-                "ID": "6c9e85d4-b140-4a10-8e4b-adee86a0609b"
+                "ID": "1d63fbe2-e47f-4e2b-9496-64b67705d81c"
               }
             ]
           }
@@ -2680,6 +2854,243 @@
     },
     "55,48": {
       "NameUsedInJavaScript": "公開フラグ"
+    },
+    "62,9": {
+      "CellType": {
+        "$type": "Forguncy.RadioGroupCellType, ServerDesignerCommon",
+        "Style": 3,
+        "PrimaryColor": "#FF00B050",
+        "CellDefaultValue": {
+          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+          "SerializeProperty": "=IF(ファイルアップロード_設計見積!BB28<>\"\",ファイルアップロード_設計見積!BB28,\"\")"
+        },
+        "IsSameWidth": true,
+        "Items": [
+          {
+            "Value": "0",
+            "DisplayValue": "承認の場合は通知不要"
+          },
+          {
+            "Value": "1",
+            "DisplayValue": "すべての通知を受け取る"
+          }
+        ]
+      }
+    },
+    "62,26": {
+      "CellType": {
+        "$type": "Forguncy.ImageCellType, ServerDesignerCommon",
+        "ToolTip": "通知不要が選択されても審査時に確認事項があった場合はメール通知をいたします",
+        "TemplateKey": "余白2",
+        "ImagePath": "Application/124_help_1.svg",
+        "BuiltIn": true,
+        "UseCellForeColor": true
+      }
+    },
+    "64,9": {
+      "CellType": {
+        "$type": "Forguncy.HyperlinkCellType, ServerDesignerCommon",
+        "Text": "以下より、通知先ユーザーを選択してください（複数選択可）",
+        "ClickMode": 1
+      }
+    },
+    "65,9": {
+      "CellType": {
+        "$type": "Forguncy.UserControlPageCellType, ServerDesignerCommon",
+        "UserControlPageName": "メール通知先選択",
+        "PropertyValues": [
+          {
+            "Name": "対象顧客ID",
+            "Value": {
+              "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+              "SerializeProperty": "=ファイルアップロード_設計見積!AU20"
+            }
+          },
+          {
+            "Name": "既定ユーザーIDs",
+            "Value": {
+              "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+              "SerializeProperty": "=ファイルアップロード_設計見積!BB67"
+            }
+          },
+          {
+            "Name": "選択ユーザーIDs",
+            "Value": {
+              "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+              "SerializeProperty": "=ファイルアップロード_設計見積!AN67"
+            }
+          }
+        ]
+      }
+    },
+    "70,9": {
+      "CellType": {
+        "$type": "Forguncy.HyperlinkCellType, ServerDesignerCommon",
+        "CommandList": [
+          {
+            "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+            "ConditionAndCommandPairList": [
+              {
+                "Condition": {
+                  "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                  "param": {
+                    "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                    "cellLocations": [
+                      {
+                        "SerializeProperty": "=ファイルアップロード_設計見積!J63"
+                      }
+                    ]
+                  },
+                  "value": "%Null%"
+                },
+                "CommandList": [
+                  {
+                    "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                    "MessageFormula": "メール通知設定が選択されていません"
+                  },
+                  {
+                    "$type": "SetFocusCommand.SetFocusCommand, SetFocusCommand",
+                    "TargetCell": {
+                      "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                      "SerializeProperty": "=ファイルアップロード_設計見積!J63"
+                    }
+                  },
+                  {
+                    "$type": "Forguncy.Model.StopCommand, ServerDesignerCommon"
+                  }
+                ],
+                "ID": "16e4a054-adc9-4af8-9e27-f7625ac50cd5"
+              }
+            ]
+          },
+          {
+            "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+            "ConditionAndCommandPairList": [
+              {
+                "ConfirmDialogSettings": {
+                  "Title": "確認",
+                  "FormulaText": "この審査結果通知を既定値とします。\r\n※次回この内容が初期表示されます。\r\n登録します。よろしいですか？",
+                  "YesButtonText": "はい",
+                  "NoButtonText": "いいえ",
+                  "ConfirmIcon": 1
+                },
+                "CommandList": [
+                  {
+                    "$type": "LoadingCommand.StartLoadingCommand, LoadingCommand",
+                    "LoadingText": "お待ちください",
+                    "LoadingTextColor": "Background 1 0"
+                  },
+                  {
+                    "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+                    "ServerCommandName": "設計審査通知既定値登録",
+                    "Parameters": [
+                      {
+                        "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                        "ParamName": "P_工事会社ID",
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "=ファイルアップロード_設計見積!AU20"
+                        }
+                      },
+                      {
+                        "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                        "ParamName": "P_設計審査通知既定フラグ",
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "=ファイルアップロード_設計見積!J63"
+                        }
+                      },
+                      {
+                        "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+                        "ParamName": "P_設計審査通知既定ユーザーIDs",
+                        "Value": {
+                          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                          "SerializeProperty": "=ファイルアップロード_設計見積!AN67"
+                        }
+                      }
+                    ],
+                    "ResultErrorCodeTo": {
+                      "SerializeProperty": "リターンコード"
+                    },
+                    "ResultMessageTo": {
+                      "SerializeProperty": "リターンメッセージ"
+                    },
+                    "CheckDataValidation": false
+                  },
+                  {
+                    "$type": "Forguncy.Model.ConditionCommand, ServerDesignerCommon",
+                    "ConditionAndCommandPairList": [
+                      {
+                        "Condition": {
+                          "$type": "Forguncy.Model.IfCondition, ServerDesignerCommon",
+                          "param": {
+                            "$type": "Forguncy.Model.IfConditionPageElementParam, ServerDesignerCommon",
+                            "cellLocations": [
+                              {
+                                "SerializeProperty": "=ファイルアップロード_設計見積!リターンコード"
+                              }
+                            ]
+                          },
+                          "value": "0"
+                        },
+                        "CommandList": [
+                          {
+                            "$type": "Forguncy.Model.ShareCommand, ServerDesignerCommon",
+                            "ShareCommandContainerRefer": {
+                              "ShareCommandContainerID": "de66a115-ade0-422c-9d10-db03223efd9b"
+                            },
+                            "Params": [
+                              {
+                                "ParamReferObject": {
+                                  "ParamID": "1163bbdf-62b1-43af-9906-e63bfc780ec3",
+                                  "ShareCommandContainerReferObject": {
+                                    "ShareCommandContainerID": "de66a115-ade0-422c-9d10-db03223efd9b"
+                                  }
+                                },
+                                "Value": "既定値に登録しました"
+                              }
+                            ]
+                          }
+                        ],
+                        "ID": "40c63820-b4e8-4fe3-a95e-f4c1d1b67c61"
+                      },
+                      {
+                        "CommandList": [
+                          {
+                            "$type": "LoadingCommand.EndLoadingCommand, LoadingCommand"
+                          },
+                          {
+                            "$type": "Forguncy.Model.ShowMessageCommand, ServerDesignerCommon",
+                            "MessageFormula": {
+                              "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                              "SerializeProperty": "=ファイルアップロード_設計見積!リターンメッセージ"
+                            }
+                          }
+                        ],
+                        "ID": "4d9e213c-eb88-4a44-94f3-5275f0524ca6"
+                      }
+                    ]
+                  }
+                ],
+                "ID": "03ed843e-bf77-4999-9f97-a22eb73e6d36"
+              }
+            ]
+          }
+        ],
+        "Text": "この審査結果通知の設定を既定値に登録する",
+        "ClickMode": 1,
+        "TemplateKey": "_RS_Normal2"
+      }
+    },
+    "70,23": {
+      "CellType": {
+        "$type": "Forguncy.ImageCellType, ServerDesignerCommon",
+        "ToolTip": "既定に登録した場合、次回から同じ内容が表示されます",
+        "TemplateKey": "余白2",
+        "ImagePath": "Application/124_help_1.svg",
+        "BuiltIn": true,
+        "UseCellForeColor": true
+      }
     }
   },
   "StyleDatas": {
@@ -2920,6 +3331,20 @@
         "Formatter": 12,
         "VerticalAlignment": 9,
         "WordWrap": true
+      },
+      {
+        "FontFamily": 1,
+        "Foreground": 23
+      },
+      {
+        "FontFamily": 1,
+        "Foreground": 15,
+        "Formatter": 4,
+        "Underline": false
+      },
+      {
+        "FontFamily": 1,
+        "Underline": false
       }
     ],
     "Types": {
@@ -2946,7 +3371,8 @@
         "Accent 4 80",
         "Text 1 50",
         "Right",
-        "#FF000000"
+        "#FF000000",
+        "Background 1 -25"
       ],
       "Borders": [
         {
@@ -3160,6 +3586,8 @@
       "26,39": 3,
       "26,40": 3,
       "26,41": 3,
+      "26,53": 2,
+      "26,54": 3,
       "26,56": 3,
       "26,57": 3,
       "26,58": 3,
@@ -3168,6 +3596,8 @@
       "27,40": 3,
       "27,41": 3,
       "27,46": 22,
+      "27,53": 5,
+      "27,54": 5,
       "27,56": 3,
       "27,57": 3,
       "27,58": 3,
@@ -3874,71 +4304,383 @@
       "57,50": 3,
       "58,36": 3,
       "58,37": 3,
-      "59,2": 8,
-      "59,3": 8,
-      "59,4": 8,
-      "59,5": 8,
-      "59,6": 8,
-      "59,7": 8,
-      "59,8": 8,
-      "59,9": 8,
-      "59,10": 8,
-      "59,11": 8,
-      "59,12": 8,
-      "59,13": 8,
-      "59,14": 8,
-      "59,15": 8,
-      "59,16": 8,
-      "59,17": 8,
-      "59,18": 8,
-      "59,19": 8,
-      "59,20": 8,
-      "59,21": 8,
-      "59,22": 8,
-      "59,23": 8,
-      "59,24": 8,
-      "59,25": 8,
-      "59,26": 8,
-      "59,27": 8,
-      "59,28": 8,
-      "59,29": 8,
-      "59,36": 8,
-      "59,37": 8,
-      "59,54": 3,
-      "59,55": 3,
-      "59,56": 3,
-      "59,57": 3,
-      "59,58": 3,
-      "60,2": 8,
-      "60,3": 8,
-      "60,4": 8,
-      "60,5": 8,
-      "60,6": 8,
-      "60,7": 8,
-      "60,8": 8,
-      "60,9": 8,
-      "60,10": 8,
-      "60,11": 8,
-      "60,12": 8,
-      "60,13": 8,
-      "60,14": 8,
-      "60,15": 8,
-      "60,16": 8,
-      "60,17": 8,
-      "60,18": 8,
-      "60,19": 8,
-      "60,20": 8,
-      "60,21": 8,
-      "60,22": 8,
-      "60,23": 8,
-      "60,24": 8,
-      "60,25": 8,
-      "60,26": 8,
-      "60,27": 8,
-      "60,28": 8,
-      "60,29": 8,
-      "60,36": 8,
-      "60,37": 8
+      "59,36": 3,
+      "59,37": 3,
+      "60,2": 23,
+      "60,3": 3,
+      "60,4": 3,
+      "60,5": 3,
+      "60,6": 3,
+      "60,7": 9,
+      "60,9": 29,
+      "60,10": 3,
+      "60,11": 3,
+      "60,12": 3,
+      "60,13": 3,
+      "60,14": 3,
+      "60,15": 3,
+      "60,16": 3,
+      "60,17": 3,
+      "60,18": 3,
+      "60,19": 3,
+      "60,20": 3,
+      "60,21": 3,
+      "60,22": 3,
+      "60,23": 3,
+      "60,24": 3,
+      "60,25": 3,
+      "60,26": 3,
+      "60,27": 3,
+      "60,36": 3,
+      "60,37": 3,
+      "61,9": 29,
+      "61,10": 3,
+      "61,11": 3,
+      "61,12": 3,
+      "61,13": 3,
+      "61,14": 3,
+      "61,15": 3,
+      "61,16": 3,
+      "61,17": 3,
+      "61,18": 3,
+      "61,19": 3,
+      "61,20": 3,
+      "61,21": 3,
+      "61,22": 3,
+      "61,23": 3,
+      "61,24": 3,
+      "61,25": 3,
+      "61,26": 3,
+      "61,27": 3,
+      "61,36": 3,
+      "61,37": 3,
+      "62,2": 8,
+      "62,3": 8,
+      "62,4": 8,
+      "62,5": 8,
+      "62,6": 8,
+      "62,7": 8,
+      "62,8": 8,
+      "62,9": 48,
+      "62,26": 3,
+      "62,27": 3,
+      "62,28": 8,
+      "62,29": 8,
+      "62,36": 8,
+      "62,37": 8,
+      "62,54": 3,
+      "62,55": 3,
+      "62,56": 3,
+      "62,57": 3,
+      "62,58": 3,
+      "63,9": 48,
+      "63,10": 48,
+      "63,11": 48,
+      "63,12": 48,
+      "63,13": 48,
+      "63,14": 48,
+      "63,15": 48,
+      "63,16": 48,
+      "63,17": 48,
+      "63,18": 48,
+      "63,19": 48,
+      "63,20": 48,
+      "63,21": 48,
+      "63,22": 48,
+      "63,23": 48,
+      "63,24": 48,
+      "63,25": 48,
+      "63,26": 48,
+      "63,27": 48,
+      "63,54": 3,
+      "63,55": 3,
+      "63,56": 3,
+      "63,57": 3,
+      "63,58": 3,
+      "64,9": 49,
+      "64,10": 3,
+      "64,11": 3,
+      "64,12": 3,
+      "64,13": 3,
+      "64,14": 3,
+      "64,15": 3,
+      "64,16": 3,
+      "64,17": 3,
+      "64,18": 3,
+      "64,19": 3,
+      "64,20": 3,
+      "64,21": 3,
+      "64,22": 3,
+      "64,23": 3,
+      "64,24": 3,
+      "64,25": 3,
+      "64,26": 3,
+      "64,27": 3,
+      "64,28": 3,
+      "64,29": 3,
+      "64,30": 3,
+      "64,31": 3,
+      "64,32": 3,
+      "64,33": 3,
+      "64,34": 3,
+      "64,35": 3,
+      "64,54": 3,
+      "64,55": 3,
+      "64,56": 3,
+      "64,57": 3,
+      "64,58": 3,
+      "65,9": 48,
+      "65,10": 3,
+      "65,11": 3,
+      "65,12": 3,
+      "65,13": 3,
+      "65,14": 3,
+      "65,15": 3,
+      "65,16": 3,
+      "65,17": 3,
+      "65,18": 3,
+      "65,19": 3,
+      "65,20": 3,
+      "65,21": 3,
+      "65,22": 3,
+      "65,23": 3,
+      "65,24": 3,
+      "65,25": 3,
+      "65,26": 3,
+      "65,27": 3,
+      "65,28": 3,
+      "65,29": 3,
+      "65,30": 3,
+      "65,31": 3,
+      "65,32": 3,
+      "65,33": 3,
+      "65,34": 3,
+      "65,35": 3,
+      "65,39": 2,
+      "65,40": 3,
+      "65,41": 3,
+      "65,46": 2,
+      "65,47": 3,
+      "65,48": 3,
+      "65,49": 3,
+      "65,50": 3,
+      "65,51": 3,
+      "65,52": 3,
+      "65,53": 2,
+      "65,54": 3,
+      "65,55": 3,
+      "65,56": 3,
+      "65,57": 3,
+      "65,58": 3,
+      "66,9": 3,
+      "66,10": 3,
+      "66,11": 3,
+      "66,12": 3,
+      "66,13": 3,
+      "66,14": 3,
+      "66,15": 3,
+      "66,16": 3,
+      "66,17": 3,
+      "66,18": 3,
+      "66,19": 3,
+      "66,20": 3,
+      "66,21": 3,
+      "66,22": 3,
+      "66,23": 3,
+      "66,24": 3,
+      "66,25": 3,
+      "66,26": 3,
+      "66,27": 3,
+      "66,28": 3,
+      "66,29": 3,
+      "66,30": 3,
+      "66,31": 3,
+      "66,32": 3,
+      "66,33": 3,
+      "66,34": 3,
+      "66,35": 3,
+      "66,39": 5,
+      "66,40": 3,
+      "66,41": 3,
+      "66,46": 5,
+      "66,47": 3,
+      "66,48": 3,
+      "66,49": 3,
+      "66,50": 3,
+      "66,51": 3,
+      "66,52": 3,
+      "66,53": 5,
+      "66,54": 3,
+      "66,55": 3,
+      "66,56": 3,
+      "66,57": 3,
+      "66,58": 3,
+      "67,9": 3,
+      "67,10": 3,
+      "67,11": 3,
+      "67,12": 3,
+      "67,13": 3,
+      "67,14": 3,
+      "67,15": 3,
+      "67,16": 3,
+      "67,17": 3,
+      "67,18": 3,
+      "67,19": 3,
+      "67,20": 3,
+      "67,21": 3,
+      "67,22": 3,
+      "67,23": 3,
+      "67,24": 3,
+      "67,25": 3,
+      "67,26": 3,
+      "67,27": 3,
+      "67,28": 3,
+      "67,29": 3,
+      "67,30": 3,
+      "67,31": 3,
+      "67,32": 3,
+      "67,33": 3,
+      "67,34": 3,
+      "67,35": 3,
+      "67,54": 3,
+      "67,55": 3,
+      "67,56": 3,
+      "67,57": 3,
+      "67,58": 3,
+      "68,9": 3,
+      "68,10": 3,
+      "68,11": 3,
+      "68,12": 3,
+      "68,13": 3,
+      "68,14": 3,
+      "68,15": 3,
+      "68,16": 3,
+      "68,17": 3,
+      "68,18": 3,
+      "68,19": 3,
+      "68,20": 3,
+      "68,21": 3,
+      "68,22": 3,
+      "68,23": 3,
+      "68,24": 3,
+      "68,25": 3,
+      "68,26": 3,
+      "68,27": 3,
+      "68,28": 3,
+      "68,29": 3,
+      "68,30": 3,
+      "68,31": 3,
+      "68,32": 3,
+      "68,33": 3,
+      "68,34": 3,
+      "68,35": 3,
+      "68,54": 3,
+      "68,55": 3,
+      "68,56": 3,
+      "68,57": 3,
+      "68,58": 3,
+      "69,9": 48,
+      "69,10": 48,
+      "69,11": 48,
+      "69,12": 48,
+      "69,13": 48,
+      "69,14": 48,
+      "69,15": 48,
+      "69,16": 48,
+      "69,17": 48,
+      "69,18": 48,
+      "69,19": 48,
+      "69,20": 48,
+      "69,21": 48,
+      "69,22": 48,
+      "69,23": 48,
+      "69,24": 48,
+      "69,25": 48,
+      "69,26": 48,
+      "69,27": 48,
+      "69,54": 3,
+      "69,55": 3,
+      "69,56": 3,
+      "69,57": 3,
+      "69,58": 3,
+      "70,9": 50,
+      "70,10": 3,
+      "70,11": 3,
+      "70,12": 3,
+      "70,13": 3,
+      "70,14": 3,
+      "70,15": 3,
+      "70,16": 3,
+      "70,17": 3,
+      "70,18": 3,
+      "70,19": 3,
+      "70,20": 3,
+      "70,21": 3,
+      "70,22": 3,
+      "70,23": 3,
+      "70,24": 48,
+      "70,25": 48,
+      "70,26": 48,
+      "70,27": 48,
+      "70,54": 3,
+      "70,55": 3,
+      "70,56": 3,
+      "70,57": 3,
+      "70,58": 3,
+      "71,9": 48,
+      "71,10": 48,
+      "71,11": 48,
+      "71,12": 48,
+      "71,13": 48,
+      "71,14": 48,
+      "71,15": 48,
+      "71,16": 48,
+      "71,17": 48,
+      "71,18": 48,
+      "71,19": 48,
+      "71,20": 48,
+      "71,21": 48,
+      "71,22": 48,
+      "71,23": 48,
+      "71,24": 48,
+      "71,25": 48,
+      "71,26": 48,
+      "71,27": 48,
+      "71,54": 3,
+      "71,55": 3,
+      "71,56": 3,
+      "71,57": 3,
+      "71,58": 3,
+      "72,2": 8,
+      "72,3": 8,
+      "72,4": 8,
+      "72,5": 8,
+      "72,6": 8,
+      "72,7": 8,
+      "72,8": 8,
+      "72,9": 8,
+      "72,10": 8,
+      "72,11": 8,
+      "72,12": 8,
+      "72,13": 8,
+      "72,14": 8,
+      "72,15": 8,
+      "72,16": 8,
+      "72,17": 8,
+      "72,18": 8,
+      "72,19": 8,
+      "72,20": 8,
+      "72,21": 8,
+      "72,22": 8,
+      "72,23": 8,
+      "72,24": 8,
+      "72,25": 8,
+      "72,26": 8,
+      "72,27": 8,
+      "72,28": 8,
+      "72,29": 8,
+      "72,36": 8,
+      "72,37": 8
     },
     "SheetStyle": {
       "FontFamily": 1
@@ -3988,8 +4730,6 @@
     "41,52,1,6",
     "40,52,1,6",
     "41,9,3,27",
-    "42,39,2,19",
-    "10,39,1,20",
     "50,46,1,3",
     "19,46,1,3",
     "19,39,1,3",
@@ -4006,9 +4746,18 @@
     "54,45,1,3",
     "55,48,1,3",
     "54,48,1,3",
-    "56,39,2,12",
     "19,59,1,3",
-    "27,46,1,3"
+    "27,46,1,3",
+    "65,9,4,27",
+    "70,9,1,14",
+    "66,39,1,3",
+    "66,46,1,3",
+    "66,53,1,3",
+    "62,9,1,17",
+    "10,39,1,20",
+    "42,39,2,19",
+    "56,39,2,12",
+    "64,9,1,27"
   ],
   "PageInfo": {
     "$type": "Forguncy.Model.Pages.NormalPage, ServerDesignerCommon",
@@ -4025,6 +4774,22 @@
             "Value": "1"
           }
         ]
+      },
+      {
+        "$type": "Forguncy.Model.SetCellPropertyCommand, ServerDesignerCommon",
+        "PropertyItemsList": [
+          {
+            "TargetCells": {
+              "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+              "SerializeProperty": "=ファイルアップロード_設計見積!AN67"
+            },
+            "Value": {
+              "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+              "SerializeProperty": "=ファイルアップロード_設計見積!BC28"
+            }
+          }
+        ],
+        "Comments": "選択ユーザーIDsに既定ユーザーIDsをセット"
       },
       {
         "$type": "Forguncy.Model.SetCellPropertyCommand, ServerDesignerCommon",
@@ -4073,7 +4838,7 @@
                 ]
               }
             ],
-            "ID": "c2de96cc-101d-4025-a2cb-3e0372bdd125"
+            "ID": "13075273-4aa1-49d9-b29b-6ac7c4ccd1f1"
           }
         ]
       }
@@ -4209,4 +4974,4 @@
       "Formula": "ファイルアップロード_設計見積!$C$55"
     }
   ]
-}//KsutYdIW7puNVlEx4L084/SzlrrJ67lAcQwaEMGcpMoV1ay7/GvgpkHzK0wUwXHb06zvv1QVD3CvU+dw8tURihq4EjwbGWo5lqZ3hQLhEuEKcayMGvzAkVU4sxVJUWx+3IzKGfXfG/N3XEKlJ8ICEAsRVrVEt/wzlo36SoALMa+zzL7EVrOZ8i9FJsnVOBkR6VjEOjFpMwe0ZTTDfMQ85SnSdnVnjSnyd0j1b98iMZzHXILKj4hgmfEaGQE7zoqzWzyIB/7yVZDTqCm9+d5D5vhZ1VvTgh6eO4E0C1Y55POF9mOnFIC0LFKEfHZtKF9ZhvYluHPTeumIDcOl4d7/omtupgv/m598GT39ZmKX9NL0OnPDuIJZWVHHpGDPHCu9WDnP8DZWEnbWp/tnIiI1b9fEFJA5KIjB0YsRVqPDEkIIAM/pzpryTJG3Or97VdlOi3yolB2Q6ZSVq8mTuuo5GVp3qRD2Mm7QC3JJzP6HMi23wvXTZxTtxlzYYg4pRAcAE4DWodBbgJh1sfSmylrC+MjuE9REvMNgyuUJDr7DBObbVTijFtxnBXTtsEA090OjPmFEVusEm+IHtM1MLovi6/WinwApQUyJrzrhzrpwHKCg37dEBcULL5938jXKwv556BvbdA/mbXRsYgzqUWQ/Gf+fyzNLxV2UGN6oqwDUODMSfEHPpp0GU/wjmKuXEJb/a8rbbPP6r3mFZLo36ShGZf1KaXeZYzrVyi2svjjverSrTSOtAK/4CDy46x/gs3Rcg8SyP9OymHGnPr9xblB3A/EjbCW5s1TmPjVo5Su49pN4iINRe//1BzsqMfs3jURZ5tIXl0keiqRbi/u8mD5AJPC8yCLgtxO50M00o6p9XwUURpV7ub/Ysv33rf/AZ4M2fEHgOrCtsnM17j9Oew8zwQ==|920
+}//o8hSPxjFBhioJeq0mGTEB9ZfHuJaK52y/8I5xePlnGOEdxXuPeZgPKmJy9tZesL46bQLKFaD2wglH3mGQa1CZzLsCeLDRA2CetJ6co5RTz69ymy/DpBtmJlqg+cWnCAMGrJ/0N8CL0hJpvlnHAd3A5Ff1n4xnAcuheVBYkrjn+uBAEXpF05snWggE5pLcIBs16KjWltl+5Q5k6wpOAWBYTb4VpdC8SoYiMzB4Ixhw65MkicHB441oLeCm80+Psiba7LBZ+9JmKNaP6fu8TnebMSqBKTw0sPsAiXg56xyb2U51P3RQrwfDNibhzDYpLOtyqe93oGPO038yt5KWcaXTab+ElPrTNGCmb84Oj/Kv3VOYkraTL0P31upl+cdKu3/EoyJNeLQnga9RAupPkkhqMkmzYrJy6Mf9DVW0BcvxX7NeqAE+azeTwNNq4zmv7RNNBIkF0anIaGnFKLrCwC6Nn8P325lX5qx2QuyuuA0FxIb0aI8+rW3zFBluw6a2h+8dFFEKKlgLnOmTSAVERYC5NS6TS7f1xWITqutogWyCib7ySLmPRT3LOo6h4jeh8g5TYM9bVcr+be9l29h2yCXgc+pJY4difRoBCc/8UH2G3zpWwP0qGzXTMb/2t1/eE4G+r3+8U6QOWts6nt/ZFPYfDsWuWcfhiGdrP8CNt4GP+WR0iznUY4Qv/hC9ykWsHhzxXu3QXL2lirMp47ZUX1yQ9enkQCF0McpPhFzbTB0ERDIMIvK8I5Ywk5Sq7kwe1MuXdCWNLi8wJvqVLgtK9lhHGfhClAtIXW1nyDsrKr3zgzy0CYMZAjyBAHmOULeHiL0Xb/nwx1khaA7VrV0N1jGmV8uEMJPnWkURWTFzhWaXlON9JC2q8fQQc/EqsBITjvU+bh5jNAqohNbX/r5R4n7CA==|920

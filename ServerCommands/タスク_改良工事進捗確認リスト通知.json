@@ -1,0 +1,275 @@
+{
+  "Name": "タスク_改良工事進捗確認リスト通知",
+  "Enabled": true,
+  "Triggers": [
+    {
+      "$type": "Forguncy.SaveLoad.InvokeTriggerSaveData, ServerDesignerCommon"
+    }
+  ],
+  "Commands": [
+    {
+      "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+      "ParameterName": "V_確認依頼日",
+      "ParameterValue": {
+        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+        "SerializeProperty": "=TODAY()"
+      },
+      "ID": "3a3ff7c325c24407812cd1803cc3315f"
+    },
+    {
+      "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+      "ParameterName": "V_確認期限日",
+      "ParameterValue": {
+        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+        "SerializeProperty": "=EDATE(TODAY(),1)"
+      },
+      "ID": "fdfd7012d29e48c1b86e74262d1fea8f"
+    },
+    {
+      "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+      "ParameterName": "V_最終審査日",
+      "ParameterValue": {
+        "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+        "SerializeProperty": "=EOMONTH(TODAY(),-3)"
+      },
+      "ID": "73cbea5c899548e0b4d5d8858d2a5717",
+      "Comments": "3ヶ月前日付"
+    },
+    {
+      "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+      "ParameterName": "改良工事進捗確認事業者",
+      "TableValue": {
+        "TableName": "t_object_construction_estimate",
+        "BindingInfos": [
+          {
+            "GUID": "c924fba2-f234-40a3-aaa2-b11a03b3f117",
+            "BindingInfo": {
+              "TableName": "t_object_construction_estimate",
+              "ColumnName": "object_order_id",
+              "GUID": "02c6f1e0-c334-4bb2-86f6-35f4f04fd2e0",
+              "RelationBinding": {
+                "RelatedTable": "t_object_order",
+                "RelatedColumn": "object_order_id",
+                "DisplayColumn": "対象事業者ID"
+              }
+            },
+            "ColumnName": "対象事業者ID"
+          },
+          {
+            "GUID": "07f56c7c-d532-4c21-982e-792424e92d39",
+            "BindingInfo": {
+              "TableName": "t_object_construction_estimate",
+              "ColumnName": "最終審査日",
+              "GUID": "8b4f55fe-77a7-4f19-b371-0091d812bf0c"
+            },
+            "ColumnName": "最終審査日"
+          }
+        ],
+        "SqlCondition": {
+          "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+          "SubConditions": [
+            {
+              "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+              "ColumnBindingInfo": {
+                "TableName": "t_object_construction_estimate",
+                "ColumnName": "object_order_id",
+                "GUID": "001b5b18-d39f-4f5e-8dce-250114845676",
+                "RelationBinding": {
+                  "RelatedTable": "t_object_order",
+                  "RelatedColumn": "object_order_id",
+                  "DisplayColumn": "active_flg"
+                }
+              },
+              "Value": "1"
+            },
+            {
+              "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+              "ColumnBindingInfo": {
+                "TableName": "t_object_construction_estimate",
+                "ColumnName": "object_order_id",
+                "GUID": "d12fa956-b0d7-4b68-9273-c675ee532952",
+                "RelationBinding": {
+                  "RelatedTable": "t_object_order",
+                  "RelatedColumn": "object_order_id",
+                  "DisplayColumn": "latest_construction_id",
+                  "NextRelationBinding": {
+                    "RelatedTable": "t_object_construction",
+                    "RelatedColumn": "construction_id",
+                    "DisplayColumn": "construction_status_id",
+                    "NextRelationBinding": {
+                      "RelatedTable": "m_construction_status",
+                      "RelatedColumn": "construction_status_id",
+                      "DisplayColumn": "order_wait_flg"
+                    }
+                  }
+                }
+              },
+              "Value": "1"
+            },
+            {
+              "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+              "CompareType": 5,
+              "ColumnBindingInfo": {
+                "TableName": "t_object_construction_estimate",
+                "ColumnName": "最終審査日",
+                "GUID": "bcaaae63-5965-4b3a-9c60-bc522f1fc503"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=V_最終審査日"
+              }
+            },
+            {
+              "$type": "ForguncyDataAccess.RelationSqlCondition, ForguncyDataAccess",
+              "SubConditions": [
+                {
+                  "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                  "ColumnBindingInfo": {
+                    "TableName": "t_object_construction_estimate",
+                    "ColumnName": "construction_estimate_status_id",
+                    "GUID": "55d83cd3-5103-4717-b74d-79547a1bbd45",
+                    "RelationBinding": {
+                      "RelatedTable": "m_construction_estimate_status",
+                      "RelatedColumn": "construction_estimate_status_id",
+                      "DisplayColumn": "examination_complete_flg"
+                    }
+                  },
+                  "Value": "1",
+                  "LeftBracket": 1
+                },
+                {
+                  "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+                  "ColumnBindingInfo": {
+                    "TableName": "t_object_construction_estimate",
+                    "ColumnName": "construction_estimate_status_id",
+                    "GUID": "ed505493-8966-49b3-b197-b96072eb0df7",
+                    "RelationBinding": {
+                      "RelatedTable": "m_construction_estimate_status",
+                      "RelatedColumn": "construction_estimate_status_id",
+                      "DisplayColumn": "order_wait_flg"
+                    }
+                  },
+                  "Value": "1",
+                  "RightBracket": 1
+                }
+              ],
+              "RelationType": 1
+            }
+          ]
+        }
+      },
+      "ID": "269713538b844de3bc9a7b1227eee14f"
+    },
+    {
+      "$type": "Forguncy.Model.LoopCommand, ServerDesignerCommon",
+      "LoopInfo": {
+        "$type": "Forguncy.Model.CountLoopInfo, ServerDesignerCommon",
+        "LoopCount": {
+          "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+          "SerializeProperty": "=改良工事進捗確認事業者"
+        },
+        "LoopItemParamName": "Item"
+      },
+      "CommandList": [
+        {
+          "$type": "Forguncy.Model.RequestServerCommand, ServerDesignerCommon",
+          "ServerCommandName": "改良工事進捗確認リストメール送信",
+          "Parameters": [
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_対象事業者ID",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item.対象事業者ID"
+              }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_確認期限日",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=V_確認期限日"
+              }
+            },
+            {
+              "$type": "Forguncy.Model.RequestServerCommandObjectParam, ServerDesignerCommon",
+              "ParamName": "P_最終審査日",
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=V_最終審査日"
+              }
+            }
+          ],
+          "ResultErrorCodeTo": {
+            "SerializeProperty": "リターンコード"
+          },
+          "ResultMessageTo": {
+            "SerializeProperty": "リターンメッセージ"
+          },
+          "ReturnPropertiesTo": [
+            {
+              "ResultPropertyName": "R_送信完了フラグ",
+              "ResultTo": {
+                "SerializeProperty": "R_送信完了フラグ"
+              }
+            }
+          ],
+          "RefreshAfterFinish": true,
+          "CheckDataValidation": true
+        },
+        {
+          "$type": "Forguncy.Model.UpdateDataTableCommand, ServerDesignerCommon",
+          "TableName": "t_construction_progress_history",
+          "UpdateType": "add",
+          "ShowConfirm": false,
+          "UpdateBindingValues": [
+            {
+              "BindingInfo": {
+                "TableName": "t_construction_progress_history",
+                "ColumnName": "confirm_request_date",
+                "GUID": "0e09c0aa-460a-49ab-943e-4bb64ba04003"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=V_確認依頼日"
+              }
+            },
+            {
+              "BindingInfo": {
+                "TableName": "t_construction_progress_history",
+                "ColumnName": "check_due_date",
+                "GUID": "277a0734-1f37-499e-82be-5418b19f8069"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=V_確認期限日"
+              }
+            },
+            {
+              "BindingInfo": {
+                "TableName": "t_construction_progress_history",
+                "ColumnName": "target_customer_id",
+                "GUID": "f055b41e-f98f-4134-93e1-1da215fb44f0"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=Item.対象事業者ID"
+              }
+            },
+            {
+              "BindingInfo": {
+                "TableName": "t_construction_progress_history",
+                "ColumnName": "send_complete_flg",
+                "GUID": "35e3c441-2e37-4e29-8338-bf860535aaec"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=R_送信完了フラグ"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

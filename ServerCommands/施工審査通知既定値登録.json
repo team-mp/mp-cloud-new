@@ -1,0 +1,88 @@
+{
+  "Name": "施工審査通知既定値登録",
+  "Enabled": true,
+  "Triggers": [
+    {
+      "$type": "Forguncy.SaveLoad.PostRequestTriggerSaveData, ServerDesignerCommon",
+      "Permission": {
+        "PermissionData": {
+          "$type": "Forguncy.RbacPermission.Core.Impl.ServerCommand.ServerCommandPermissionData, Forguncy.RbacPermission.Core",
+          "permissionResource": {
+            "$type": "Forguncy.RbacPermission.Core.Impl.ServerCommand.ServerCommandPermissionResource, Forguncy.RbacPermission.Core"
+          },
+          "permissionBindings": [
+            {
+              "$type": "Forguncy.RbacPermission.Core.Impl.ServerCommand.ServerCommandPermissionBinding, Forguncy.RbacPermission.Core",
+              "roleNames": [
+                "FGC_LoginUser"
+              ]
+            }
+          ]
+        }
+      },
+      "Parameters": [
+        {
+          "Name": "P_工事会社ID",
+          "DataValidationInfo": {}
+        },
+        {
+          "Name": "P_施工審査通知既定フラグ",
+          "DataValidationInfo": {}
+        },
+        {
+          "Name": "P_施工審査通知既定ユーザーIDs",
+          "DataValidationInfo": {}
+        }
+      ]
+    }
+  ],
+  "Commands": [
+    {
+      "$type": "Forguncy.Model.ServerTransactionCommand, ServerDesignerCommon",
+      "CommandList": [
+        {
+          "$type": "Forguncy.Model.UpdateDataTableCommand, ServerDesignerCommon",
+          "TableName": "m_customer_outrule",
+          "ShowConfirm": false,
+          "RowsToUpdate": 1,
+          "RowsToUpdateCondition": {
+            "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+            "ColumnBindingInfo": {
+              "TableName": "m_customer_outrule",
+              "ColumnName": "customer_id",
+              "GUID": "17abd544-ab97-4c64-af2d-11279245019f"
+            },
+            "Value": {
+              "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+              "SerializeProperty": "=P_工事会社ID"
+            }
+          },
+          "UpdateBindingValues": [
+            {
+              "BindingInfo": {
+                "TableName": "m_customer_outrule",
+                "ColumnName": "construction_review_default_notice_flg",
+                "GUID": "6a7ace6f-36d8-4c60-9b58-e9f57c9f8545"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=P_施工審査通知既定フラグ"
+              }
+            },
+            {
+              "BindingInfo": {
+                "TableName": "m_customer_outrule",
+                "ColumnName": "construction_review_notice_user_ids",
+                "GUID": "2471cbe5-e926-4184-9be2-7c47afc14121"
+              },
+              "Value": {
+                "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+                "SerializeProperty": "=P_施工審査通知既定ユーザーIDs"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

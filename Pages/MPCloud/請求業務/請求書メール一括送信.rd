@@ -6,7 +6,7 @@
     "2,4": "BQ15&\"件の通知先が検出されました。\"",
     "14,68": "COUNTIF(T3,\"<>\")",
     "2,27": "TEXT(X3,\"yyyy年mm月\")",
-    "8,82": "\"<a href=\"&ダウンロードリンクURL&\"?type=1&filekey=\"&filekey&\">\"&ダウンロードリンクURL&\"?type=1&filekey=\"&filekey&\"</a>\""
+    "8,82": "ダウンロードリンクURL&\"?type=1&filekey=\"&filekey"
   },
   "CustomNames": [
     {

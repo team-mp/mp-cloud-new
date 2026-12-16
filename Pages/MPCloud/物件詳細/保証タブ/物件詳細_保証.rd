@@ -6,14 +6,14 @@
     "11,58": "CG16",
     "11,19": "IF(CC16=0,\"\",CC16)",
     "28,120": "ODATA(\"m_warranty_status?$select=warranty_status_id&$filter=warranty_check_flg eq 1\")",
-    "16,89": "$DD$16-ROW(CJ17)+1",
+    "21,92": "IF(CN22=1,\"処理済み\",IF(CN22=9,\"依頼取り下げ\",\"発行依頼中\"))",
     "11,28": "CD16",
-    "21,90": "IF(CL22=1,\"処理済み\",IF(CL22=9,\"依頼取り下げ\",\"発行依頼中\"))",
+    "20,100": "COUNTIF(CK22,\"<>\")",
     "40,80": "COUNT(CD36)",
     "11,42": "CE16",
-    "15,107": "COUNTIF(CJ17,\"<>\")",
-    "16,97": "\"添付(\"&CS17&\")\"",
-    "21,87": "$CU$21-ROW(CI22)+1",
+    "21,89": "$CW$21-ROW(CK22)+1",
+    "16,99": "\"添付(\"&CU17&\")\"",
+    "16,91": "$DF$16-ROW(CL17)+1",
     "35,118": "\"保証ファイル(\"&DN36&\")\"",
     "35,114": "IF($CC$41=CG36,1,0)",
     "35,121": "IF(DQ36<>\"\",\"最終更新日時：\"&DQ36,\"\")",
@@ -22,13 +22,14 @@
     "13,9": "DD7",
     "35,117": "IFERROR(ODATA(\"v_warranty_file_count?$select=地盤保証書数&$filter=保証ID eq \"&IF(ISBLANK(CD36),\"null\",CD36)),0)",
     "35,84": "$CC$41-ROW(CC36)+1",
-    "20,98": "COUNTIF(CI22,\"<>\")",
+    "15,109": "COUNTIF(CL17,\"<>\")",
     "6,101": "IF(OR(CC7=1,CJ7=1,CQ7=1),1,0)",
-    "16,96": "IFERROR(ODATA(\"v_insurance_file_count?$select=付保証明書数&$filter=付保ID eq \"&IF(ISBLANK(CI17),\"null\",CI17)),0)",
-    "35,115": "IF(OR(DA36=1,DB36=1,DC36=1),1,0)"
+    "16,98": "IFERROR(ODATA(\"v_insurance_file_count?$select=付保証明書数&$filter=付保ID eq \"&IF(ISBLANK(CK17),\"null\",CK17)),0)",
+    "35,115": "IF(OR(DA36=1,DB36=1,DC36=1),1,0)",
+    "13,28": "CH16"
   },
   "ArrayFormulas": {
-    "15,80,1,5": "ODATA(\"v_group_customer_default?$select=既定保証期間,保証書原本郵送フラグ,郵送手数料フラグ,郵送方法ID,付保証明書必要フラグ&$filter=グループID eq \"&IF(ISBLANK(CK32),\"null\",CK32)&\" and 顧客ID eq \"&IF(ISBLANK(CC32),\"null\",CC32))"
+    "15,80,1,6": "ODATA(\"v_group_customer_default?$select=既定保証期間,保証書原本郵送フラグ,郵送手数料フラグ,郵送方法ID,付保証明書必要フラグ,保証時工事報告書添付フラグ&$filter=グループID eq \"&IF(ISBLANK(CK32),\"null\",CK32)&\" and 顧客ID eq \"&IF(ISBLANK(CC32),\"null\",CC32))"
   },
   "CustomNames": [
     {
@@ -69,7 +70,11 @@
     },
     {
       "Name": "付保ビュー最新化フラグ",
-      "Formula": "物件詳細_保証!$DJ$16"
+      "Formula": "物件詳細_保証!$DL$16"
+    },
+    {
+      "Name": "保証時工事報告書添付フラグ",
+      "Formula": "物件詳細_保証!$AC$14"
     }
   ]
 }

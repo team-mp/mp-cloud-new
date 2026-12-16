@@ -1,0 +1,73 @@
+{
+  "Name": "改良工事進捗確認リスト定期配信",
+  "Enabled": true,
+  "Triggers": [
+    {
+      "$type": "Forguncy.SaveLoad.OneTimeScheduleTriggerSaveData, ServerDesignerCommon",
+      "StartDateTime": 45978.0,
+      "ScheduleRunInDebugServer": false
+    }
+  ],
+  "Commands": [
+    {
+      "$type": "Forguncy.Model.Commands.SetParameterCommand, ServerDesignerCommon",
+      "ParameterName": "自動処理タスク",
+      "TableValue": {
+        "TableName": "m_autojob_task",
+        "TableValueType": 1,
+        "BindingInfos": [
+          {
+            "GUID": "d7df4fa3-904a-48ed-af8d-8a0671f752b3",
+            "BindingInfo": {
+              "TableName": "m_autojob_task",
+              "ColumnName": "task_id",
+              "GUID": "f639e9f7-deca-4791-ba41-8e3c2b9e2d0b"
+            },
+            "ColumnName": "タスクID"
+          }
+        ],
+        "SqlCondition": {
+          "$type": "ForguncyDataAccess.GeneralCESqlCondition, ForguncyDataAccess",
+          "ColumnBindingInfo": {
+            "TableName": "m_autojob_task",
+            "ColumnName": "construction_progress_check_notice_flg",
+            "GUID": "edd82cf0-b612-40ac-a752-6403e8a547c9"
+          },
+          "Value": "1"
+        },
+        "NullFormulaValueQueryPolicy": 0
+      },
+      "ID": "5d102ca8576646ce93d30b7bf7d90cf0"
+    },
+    {
+      "$type": "Forguncy.Model.UpdateDataTableCommand, ServerDesignerCommon",
+      "TableName": "t_autojob_task",
+      "UpdateType": "add",
+      "ShowConfirm": false,
+      "UpdateBindingValues": [
+        {
+          "BindingInfo": {
+            "TableName": "t_autojob_task",
+            "ColumnName": "task_id",
+            "GUID": "0528356c-7fc8-4f63-8dd0-9a92f78818a2"
+          },
+          "Value": {
+            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+            "SerializeProperty": "=自動処理タスク.タスクID"
+          }
+        },
+        {
+          "BindingInfo": {
+            "TableName": "t_autojob_task",
+            "ColumnName": "autojob_entry_datetime",
+            "GUID": "397cc3b7-ffdc-48c5-8abc-3b356b0da00e"
+          },
+          "Value": {
+            "$type": "Forguncy.Model.FormulaReferObject, ServerDesignerCommon",
+            "SerializeProperty": "=NOW()"
+          }
+        }
+      ]
+    }
+  ]
+}
